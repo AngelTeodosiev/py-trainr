@@ -87,11 +87,14 @@ docs/                             # spec, UX, content model, tasks
 ```
 npm install
 npm run dev          # local dev server
-npm run build        # production build
+npm run build        # production build (runs the typecheck first)
+npm run preview      # serve the production build
+npm run typecheck    # tsc, no emit
 npm test             # Vitest
 npm run test:e2e     # Playwright
 npm run validate     # validate content against JSON Schemas
-npm run lint
+npm run lint         # ESLint + Prettier check
+npm run format       # Prettier write
 ```
 
 Keep these scripts working. If you add or rename one, update this section.
