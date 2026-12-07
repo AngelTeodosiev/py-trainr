@@ -18,8 +18,13 @@ content/
   i18n/en/lessons/01-first-steps/01-hello.json
   i18n/fr/lessons/01-first-steps/01-hello.json
   i18n/<lang>/ui.json                           # interface strings
+  i18n/<lang>/modules.json                      # module titles
   fixtures/<name>.json                          # test-only lessons, not in course.json
 ```
+
+Languages: `bg` (the source) is required for every lesson and module title; `en` is required too (the build
+fails without it); a missing `fr` file or key is a warning and falls back to `en`. Lesson text falls back
+in the order selected language → `en` → `bg`.
 
 Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`. Fixture id = `fixtures/<name>`;
 fixtures are reachable at `#/lesson/fixtures/<name>` and their text is optional.
@@ -32,11 +37,17 @@ fixtures are reachable at `#/lesson/fixtures/<name>` and their text is optional.
   "modules": [
     {
       "id": "01-first-steps",
-      "titleKey": "modules.firstSteps",
       "lessons": ["01-first-steps/01-hello", "01-first-steps/02-comments"]
     }
   ]
 }
+```
+
+`course.json` holds only ids and order. Module titles are content, translated per language in
+`content/i18n/<lang>/modules.json`, keyed by module id:
+
+```json
+{ "01-first-steps": "Първи стъпки", "02-variables": "Променливи и типове" }
 ```
 
 ## 3. Language-neutral lesson
