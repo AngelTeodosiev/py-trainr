@@ -1,5 +1,5 @@
 {
-  "id": "06-functions/03-return",
+  "id": "fixtures/function-return",
   "concept": "return",
   "timeoutMs": 2000,
   "starterCode": "def sq(x):\n    pass\n",
@@ -13,5 +13,6 @@
       { "args": [0], "expected": 0, "hidden": true }
     ]
   },
-  "solution": "def sq(x):\n    return x * x\n"
+  "solution": "def sq(x):\n    return x * x\n",
+  "mistakes": ["def sq(x):\n    return x * 2\n", "def sq(x):\n    print(x * x)\n"]
 }

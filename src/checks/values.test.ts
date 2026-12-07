@@ -40,8 +40,30 @@ describe("valuesEqual (Python == for JSON values)", () => {
     expect(valuesEqual({ a: 1 }, [1])).toBe(false);
   });
 
-  it("never equates opaque Python values (tuples, sets, objects)", () => {
-    expect(valuesEqual([1, 2], { $opaque: "(1, 2)" })).toBe(false);
-    expect(valuesEqual("(1, 2)", { $opaque: "(1, 2)" })).toBe(false);
+  it("never equates opaque Python values (objects, NaN, huge ints)", () => {
+    expect(valuesEqual([1, 2], { $opaque: "<obj>" })).toBe(false);
+    expect(valuesEqual("nan", { $opaque: "nan" })).toBe(false);
+  });
+
+  it("never equates a tuple or set with a plain list, like Python", () => {
+    expect(valuesEqual([1, 2], { $tuple: [1, 2] })).toBe(false);
+    expect(valuesEqual([1, 2], { $set: [1, 2] })).toBe(false);
+  });
+});
+
+describe("valuesEqual with expectedType", () => {
+  it("tuple: same items in the same order", () => {
+    expect(valuesEqual([1, "a"], { $tuple: [1, "a"] }, "tuple")).toBe(true);
+    expect(valuesEqual([1, 2], { $tuple: [2, 1] }, "tuple")).toBe(false);
+    expect(valuesEqual([1, 2], [1, 2], "tuple")).toBe(false);
+    expect(valuesEqual([0.3], { $tuple: [0.1 + 0.2] }, "tuple")).toBe(true);
+  });
+
+  it("set: same items in any order, duplicates in expected ignored", () => {
+    expect(valuesEqual(["b", "a", "n"], { $set: ["n", "a", "b"] }, "set")).toBe(true);
+    expect(valuesEqual(["a", "a"], { $set: ["a"] }, "set")).toBe(true);
+    expect(valuesEqual(["a"], { $set: ["a", "b"] }, "set")).toBe(false);
+    expect(valuesEqual([], { $set: [] }, "set")).toBe(true);
+    expect(valuesEqual(["a"], ["a"], "set")).toBe(false);
   });
 });

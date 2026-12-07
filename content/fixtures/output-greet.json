@@ -1,0 +1,16 @@
+{
+  "id": "fixtures/output-greet",
+  "concept": "output with per-case stdin",
+  "starterCode": "name = input()\n",
+  "stdin": "Ana\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "Ana\n", "expected": "Hello, Ana!\n" },
+      { "stdin": "Bo\n", "expected": "Hello, Bo!\n" },
+      { "stdin": "Mia Rose\n", "expected": "Hello, Mia Rose!\n", "hidden": true }
+    ]
+  },
+  "solution": "name = input()\nprint(\"Hello, \" + name + \"!\")\n",
+  "mistakes": ["print(\"Hello, Ana!\")\n", "name = input()\nprint(\"Hello,\", name, \"!\")\n"]
+}

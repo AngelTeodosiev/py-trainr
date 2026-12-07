@@ -1,9 +1,17 @@
-// Types for the language-neutral lesson model (docs/content-model.md §3, §5).
-// Phase 1 implements the `output` and `function` check types only.
+// Types for the content model (docs/content-model.md). JSON Schemas in content/schema/ are the
+// source of truth for validation; these types mirror them for the app.
 
 /** Any value that can appear in lesson JSON. */
 export type JsonValue =
-  null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
+  | null
+  | boolean
+  | number
+  | string
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+
+/** JSON has no tuple or set; with expectedType, `expected` is written as an array. */
+export type ExpectedType = "tuple" | "set";
 
 export interface OutputCase {
   stdin?: string;
@@ -20,6 +28,7 @@ export interface FunctionCase {
   args?: JsonValue[];
   kwargs?: Record<string, JsonValue>;
   expected: JsonValue;
+  expectedType?: ExpectedType;
   hidden?: boolean;
 }
 
@@ -29,7 +38,38 @@ export interface FunctionCheck {
   cases: FunctionCase[];
 }
 
-export type CheckConfig = OutputCheck | FunctionCheck;
+export type ClassStep =
+  | {
+      call: string;
+      args?: JsonValue[];
+      kwargs?: Record<string, JsonValue>;
+      expected?: JsonValue;
+      expectedType?: ExpectedType;
+    }
+  | { attr: string; expected: JsonValue; expectedType?: ExpectedType };
+
+export interface ClassCase {
+  init?: { args?: JsonValue[]; kwargs?: Record<string, JsonValue> };
+  steps: ClassStep[];
+  hidden?: boolean;
+}
+
+export interface ClassCheck {
+  type: "class";
+  name: string;
+  cases: ClassCase[];
+}
+
+export interface CustomCheck {
+  type: "custom";
+  /** Python run after the user's code in the same namespace; each top-level assert is one case. */
+  test: string;
+}
+
+export type CheckConfig = OutputCheck | FunctionCheck | ClassCheck | CustomCheck;
+
+/** Checks evaluated by the Python harness (everything except `output`). */
+export type PythonCheck = FunctionCheck | ClassCheck | CustomCheck;
 
 export interface Lesson {
   id: string;
@@ -39,4 +79,27 @@ export interface Lesson {
   stdin?: string;
   check: CheckConfig;
   solution: string;
+  mistakes?: string[];
+}
+
+export interface LessonText {
+  title: string;
+  theory: string;
+  analogy?: string;
+  example: { code: string; explanation: string };
+  task: string;
+  hints: [string, string];
+  solutionExplanation: string;
+  whyItMatters: string;
+}
+
+export interface CourseModule {
+  id: string;
+  titleKey: string;
+  lessons: string[];
+}
+
+export interface Course {
+  schemaVersion: 1;
+  modules: CourseModule[];
 }

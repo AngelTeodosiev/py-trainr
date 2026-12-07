@@ -1,0 +1,19 @@
+{
+  "id": "fixtures/set-unique-letters",
+  "concept": "returning a set",
+  "starterCode": "def unique_letters(word):\n    pass\n",
+  "check": {
+    "type": "function",
+    "name": "unique_letters",
+    "cases": [
+      { "args": ["banana"], "expected": ["b", "a", "n"], "expectedType": "set" },
+      { "kwargs": { "word": "aaa" }, "expected": ["a"], "expectedType": "set" },
+      { "args": [""], "expected": [], "expectedType": "set", "hidden": true }
+    ]
+  },
+  "solution": "def unique_letters(word):\n    return set(word)\n",
+  "mistakes": [
+    "def unique_letters(word):\n    return list(set(word))\n",
+    "def unique_letters(word):\n    return set(word[1:])\n"
+  ]
+}

@@ -1,19 +1,10 @@
 // The Pyodide Web Worker. All user Python code runs here, never on the main thread.
-import type { FunctionCheck } from "../content/types";
-import { checkCode, runCode, type PythonBridge, type RawFunctionRun, type RawRun } from "./engine";
-import harnessSource from "./harness.py?raw";
+import { createBridge, type PyodideLike } from "./bridge";
+import { checkCode, runCode, type PythonBridge } from "./engine";
 import type { WorkerRequest, WorkerResponse } from "./protocol";
 import { PYODIDE_INDEX_URL } from "./pyodideVersion";
 
-// Minimal slice of the Pyodide API we use; avoids a type-only npm dependency.
-interface PyCallable {
-  (...args: string[]): string;
-}
-interface Pyodide {
-  runPython(code: string): unknown;
-  globals: { get(name: string): unknown };
-}
-type LoadPyodide = (options: { indexURL: string }) => Promise<Pyodide>;
+type LoadPyodide = (options: { indexURL: string }) => Promise<PyodideLike>;
 
 // Typed view of the worker global scope (the DOM and WebWorker libs cannot be mixed).
 const scope = self as unknown as {
@@ -26,24 +17,16 @@ const now = () => performance.now();
 
 let bridgePromise: Promise<PythonBridge> | undefined;
 
-async function createBridge(): Promise<PythonBridge> {
+async function loadBridge(): Promise<PythonBridge> {
   // The URL is a runtime value so Vite leaves the CDN import alone.
   const module = (await import(/* @vite-ignore */ `${PYODIDE_INDEX_URL}pyodide.mjs`)) as {
     loadPyodide: LoadPyodide;
   };
-  const pyodide = await module.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
-  pyodide.runPython(harnessSource);
-  const run = pyodide.globals.get("ptr_run") as PyCallable;
-  const callFunction = pyodide.globals.get("ptr_call_function") as PyCallable;
-  return {
-    run: (code, stdin) => JSON.parse(run(code, stdin)) as RawRun,
-    callFunction: (code, stdin, check: FunctionCheck) =>
-      JSON.parse(callFunction(code, stdin, JSON.stringify(check))) as RawFunctionRun,
-  };
+  return createBridge(await module.loadPyodide({ indexURL: PYODIDE_INDEX_URL }));
 }
 
 function load(): Promise<PythonBridge> {
-  bridgePromise ??= createBridge();
+  bridgePromise ??= loadBridge();
   return bridgePromise;
 }
 
