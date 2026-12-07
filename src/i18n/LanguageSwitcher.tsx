@@ -26,7 +26,8 @@ export function LanguageSwitcher() {
           type="button"
           lang={lang}
           aria-pressed={lang === current}
-          aria-label={i18n.getFixedT(lang)("language.name")}
+          // The visible code comes first so the accessible name contains it (WCAG 2.5.3).
+          aria-label={`${lang.toUpperCase()}, ${i18n.getFixedT(lang)("language.name")}`}
           data-testid={`language-${lang}`}
           onClick={() => void setLanguage(lang)}
         >
