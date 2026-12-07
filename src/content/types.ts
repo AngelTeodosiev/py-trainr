@@ -3,12 +3,7 @@
 
 /** Any value that can appear in lesson JSON. */
 export type JsonValue =
-  | null
-  | boolean
-  | number
-  | string
-  | JsonValue[]
-  | { [key: string]: JsonValue };
+  null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
 /** JSON has no tuple or set; with expectedType, `expected` is written as an array. */
 export type ExpectedType = "tuple" | "set";

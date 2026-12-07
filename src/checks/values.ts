@@ -15,7 +15,10 @@ export type EncodedValue =
   | { $dict: Record<string, EncodedValue> }
   | { $opaque: string };
 
-function tagged<K extends string>(value: unknown, tag: K): unknown[] | Record<string, unknown> | undefined {
+function tagged<K extends string>(
+  value: unknown,
+  tag: K,
+): unknown[] | Record<string, unknown> | undefined {
   if (typeof value !== "object" || value === null || Array.isArray(value) || !(tag in value)) {
     return undefined;
   }
@@ -57,11 +60,19 @@ export function valuesEqual(
 ): boolean {
   if (expectedType === "tuple") {
     const items = tagged(actual, "$tuple");
-    return Array.isArray(expected) && Array.isArray(items) && listsEqual(expected, items as EncodedValue[]);
+    return (
+      Array.isArray(expected) &&
+      Array.isArray(items) &&
+      listsEqual(expected, items as EncodedValue[])
+    );
   }
   if (expectedType === "set") {
     const items = tagged(actual, "$set");
-    return Array.isArray(expected) && Array.isArray(items) && setsEqual(expected, items as EncodedValue[]);
+    return (
+      Array.isArray(expected) &&
+      Array.isArray(items) &&
+      setsEqual(expected, items as EncodedValue[])
+    );
   }
 
   const expectedNumber = asNumber(expected);

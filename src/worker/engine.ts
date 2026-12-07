@@ -143,7 +143,9 @@ export function checkOutput(
     const actual = raw.error ? `${raw.stdout}${describeError(raw.error)}` : raw.stdout;
     const input = caseStdin.trimEnd();
     cases.push({
-      label: input ? `Test ${index + 1} (input: ${input.replace(/\n/g, " ⏎ ")})` : `Test ${index + 1}`,
+      label: input
+        ? `Test ${index + 1} (input: ${input.replace(/\n/g, " ⏎ ")})`
+        : `Test ${index + 1}`,
       expected: config.expected,
       actual,
       passed: !raw.error && outputsMatch(config.expected, raw.stdout),

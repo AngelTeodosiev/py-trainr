@@ -15,7 +15,8 @@ import Ajv2020 from "ajv/dist/2020.js";
 /** Lesson texts must exist in these languages (Phase 2: Bulgarian only; Phase 3 adds en, fr). */
 const REQUIRED_LANGS = ["bg"];
 
-const root = fileURLToPath(new URL("../content/", import.meta.url));
+// Optional argument: another content folder (used by the validator's own test).
+const root = process.argv[2] ?? fileURLToPath(new URL("../content/", import.meta.url));
 const errors = [];
 const rel = (file) => relative(root, file).split(sep).join("/");
 const fail = (file, message) => errors.push(`${rel(file)}: ${message}`);
@@ -38,7 +39,14 @@ for (const file of listJson(root)) {
   }
 }
 
-const ajv = new Ajv2020({ allErrors: true, strict: true, allowUnionTypes: true });
+// Strict, except strictRequired: `oneOf: [{required: [...]}]` (output checks) names properties
+// that are declared one level up, which is valid JSON Schema.
+const ajv = new Ajv2020({
+  allErrors: true,
+  strict: true,
+  strictRequired: false,
+  allowUnionTypes: true,
+});
 const schemas = {};
 for (const name of ["course", "lesson", "lesson-text", "ui"]) {
   const schema = parsed.get(`schema/${name}.schema.json`);
@@ -110,8 +118,10 @@ if (!parsed.has("course.json")) {
   }
   for (const [id, path] of lessons) {
     const isFixture = id.startsWith("fixtures/");
-    if (isFixture && inCourse.has(id)) errors.push(`course.json: fixture "${id}" must not be listed`);
-    if (!isFixture && !inCourse.has(id)) errors.push(`${path}: lesson is not listed in course.json`);
+    if (isFixture && inCourse.has(id))
+      errors.push(`course.json: fixture "${id}" must not be listed`);
+    if (!isFixture && !inCourse.has(id))
+      errors.push(`${path}: lesson is not listed in course.json`);
   }
 }
 

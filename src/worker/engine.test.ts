@@ -53,7 +53,13 @@ function fakeCases(fn: (x: number) => number): RawCheckRun {
 }
 
 describe("casePassed", () => {
-  const base: RawCase = { label: "", expectedRepr: "", actualRepr: "", raised: false, hidden: false };
+  const base: RawCase = {
+    label: "",
+    expectedRepr: "",
+    actualRepr: "",
+    raised: false,
+    hidden: false,
+  };
 
   it("uses the harness verdict when there is one", () => {
     expect(casePassed({ ...base, verdict: true })).toBe(true);
@@ -61,9 +67,9 @@ describe("casePassed", () => {
   });
 
   it("compares values, honouring expectedType", () => {
-    expect(casePassed({ ...base, expected: [1, 2], actual: { $tuple: [1, 2] }, expectedType: "tuple" })).toBe(
-      true,
-    );
+    expect(
+      casePassed({ ...base, expected: [1, 2], actual: { $tuple: [1, 2] }, expectedType: "tuple" }),
+    ).toBe(true);
     expect(casePassed({ ...base, expected: [1, 2], actual: { $tuple: [1, 2] } })).toBe(false);
   });
 
@@ -86,7 +92,12 @@ describe("function check", () => {
     const bridge = bridgeWith({ check: () => fakeCases((x) => x * 2) });
     const result = checkPython(bridge, "code", sqCheck, "", clock);
     expect(result.passed).toBe(false);
-    expect(result.cases[0]).toMatchObject({ label: "sq(3)", expected: "9", actual: "6", passed: false });
+    expect(result.cases[0]).toMatchObject({
+      label: "sq(3)",
+      expected: "9",
+      actual: "6",
+      passed: false,
+    });
     // 0 * 2 == 0, so the hidden edge case still passes.
     expect(result.cases[2]?.passed).toBe(true);
   });
@@ -95,7 +106,13 @@ describe("function check", () => {
     const raw: RawCheckRun = {
       stdout: "",
       stderr: "",
-      error: { kind: "syntax", name: "SyntaxError", message: "invalid syntax", line: 1, traceback: "" },
+      error: {
+        kind: "syntax",
+        name: "SyntaxError",
+        message: "invalid syntax",
+        line: 1,
+        traceback: "",
+      },
       cases: [],
     };
     const result = checkPython(bridgeWith({ check: () => raw }), "code", sqCheck, "", clock);
@@ -119,22 +136,46 @@ describe("custom check", () => {
       stderr: "",
       error: null,
       cases: [
-        { label: "f(1) == 2", expectedRepr: "f(1) == 2", actualRepr: "f(1) == 2", raised: false, hidden: false, verdict: true, kind: "assert" },
+        {
+          label: "f(1) == 2",
+          expectedRepr: "f(1) == 2",
+          actualRepr: "f(1) == 2",
+          raised: false,
+          hidden: false,
+          verdict: true,
+          kind: "assert",
+        },
       ],
     };
-    const result = checkPython(bridgeWith({ check: () => raw }), "code", { type: "custom", test: "assert f(1) == 2" }, "", clock);
+    const result = checkPython(
+      bridgeWith({ check: () => raw }),
+      "code",
+      { type: "custom", test: "assert f(1) == 2" },
+      "",
+      clock,
+    );
     expect(result.passed).toBe(true);
     expect(result.cases[0]?.kind).toBe("assert");
   });
 
   it("never passes with no cases", () => {
-    const result = checkPython(bridgeWith({}), "code", { type: "custom", test: "x = 1" }, "", clock);
+    const result = checkPython(
+      bridgeWith({}),
+      "code",
+      { type: "custom", test: "x = 1" },
+      "",
+      clock,
+    );
     expect(result.passed).toBe(false);
   });
 });
 
 describe("output check", () => {
-  const echo = (stdin: string): RawRun => ({ stdout: `Hello, ${stdin.trim()}!\n`, stderr: "", error: null });
+  const echo = (stdin: string): RawRun => ({
+    stdout: `Hello, ${stdin.trim()}!\n`,
+    stderr: "",
+    error: null,
+  });
 
   it("runs each case with its own stdin", () => {
     const bridge = bridgeWith({ run: (_code, stdin) => echo(stdin) });
@@ -158,7 +199,13 @@ describe("output check", () => {
 
   it("uses the lesson stdin for a single expected output", () => {
     const bridge = bridgeWith({ run: (_code, stdin) => echo(stdin) });
-    const result = checkOutput(bridge, "code", { type: "output", expected: "Hello, Ana!" }, "Ana\n", clock);
+    const result = checkOutput(
+      bridge,
+      "code",
+      { type: "output", expected: "Hello, Ana!" },
+      "Ana\n",
+      clock,
+    );
     expect(result.passed).toBe(true);
   });
 
@@ -195,7 +242,13 @@ describe("runCode", () => {
       run: () => ({
         stdout: "",
         stderr: "",
-        error: { kind: "runtime", name: "MemoryError", message: "", line: null as unknown as number, traceback: "" },
+        error: {
+          kind: "runtime",
+          name: "MemoryError",
+          message: "",
+          line: null as unknown as number,
+          traceback: "",
+        },
       }),
     });
     const result = runCode(bridge, "code", "", clock);

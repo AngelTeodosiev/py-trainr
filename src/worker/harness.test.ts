@@ -73,7 +73,12 @@ describe("function check", () => {
 
   it("shows Expected and Actual as Python reprs", () => {
     const result = check("def sq(x):\n    return x * 2", config);
-    expect(result.cases[0]).toMatchObject({ label: "sq(3)", expected: "9", actual: "6", passed: false });
+    expect(result.cases[0]).toMatchObject({
+      label: "sq(3)",
+      expected: "9",
+      actual: "6",
+      passed: false,
+    });
   });
 
   it("explains a missing function", () => {

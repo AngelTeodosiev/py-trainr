@@ -17,7 +17,11 @@
     "$schema": { "type": "string" },
     "title": { "type": "string", "minLength": 1 },
     "theory": { "type": "string", "minLength": 1, "description": "Markdown, 3–6 sentences." },
-    "analogy": { "type": "string", "minLength": 1, "description": "Optional. Omit when there is no good analogy." },
+    "analogy": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional. Omit when there is no good analogy."
+    },
     "example": {
       "type": "object",
       "additionalProperties": false,
