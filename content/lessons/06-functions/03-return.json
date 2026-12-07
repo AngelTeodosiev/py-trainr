@@ -1,0 +1,17 @@
+{
+  "id": "06-functions/03-return",
+  "concept": "return",
+  "timeoutMs": 2000,
+  "starterCode": "def sq(x):\n    pass\n",
+  "stdin": "",
+  "check": {
+    "type": "function",
+    "name": "sq",
+    "cases": [
+      { "args": [3], "expected": 9 },
+      { "args": [-2], "expected": 4 },
+      { "args": [0], "expected": 0, "hidden": true }
+    ]
+  },
+  "solution": "def sq(x):\n    return x * x\n"
+}

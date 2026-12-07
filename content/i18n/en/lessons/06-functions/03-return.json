@@ -1,0 +1,12 @@
+{
+  "title": "A function that returns a value",
+  "theory": "A function can hand a result back to the code that called it. You do that with `return`. When Python reaches `return`, the function stops and the value after `return` becomes the result of the call. You can then store that result in a variable or use it in an expression. `print` only shows a value on the screen; `return` gives it back so the program can keep working with it.",
+  "example": {
+    "code": "def add(a, b):\n    return a + b\n\ntotal = add(2, 3)\nprint(total)",
+    "explanation": "`add(2, 3)` returns `5`, which is stored in `total` and then printed."
+  },
+  "task": "Write a function `sq(x)` that returns the square of `x`.",
+  "hints": ["Use `return`, not `print`.", "The square of x is `x * x` or `x ** 2`."],
+  "solutionExplanation": "`return x * x` multiplies the number by itself and gives the result back to the caller.",
+  "whyItMatters": "Almost every real program is built from small functions that return results to each other."
+}
