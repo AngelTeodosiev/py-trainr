@@ -1,0 +1,11 @@
+{
+  "id": "01-first-steps/02-print-many",
+  "concept": "several print calls, order of execution",
+  "starterCode": "print(\"1\")\nprint(\"2\")\nprint(\"3\")\nprint(\"Liftoff!\")\n",
+  "check": { "type": "output", "expected": "3\n2\n1\nLiftoff!\n" },
+  "solution": "print(\"3\")\nprint(\"2\")\nprint(\"1\")\nprint(\"Liftoff!\")\n",
+  "mistakes": [
+    "print(\"3 2 1 Liftoff!\")\n",
+    "print(\"Liftoff!\")\nprint(\"3\")\nprint(\"2\")\nprint(\"1\")\n"
+  ]
+}

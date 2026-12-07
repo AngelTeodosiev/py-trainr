@@ -1,0 +1,12 @@
+{
+  "id": "01-first-steps/04-strings",
+  "concept": "strings and quotes",
+  "starterCode": "# Line 1: It's 5 o'clock\n\n# Line 2: \"sun\" + \"flower\"\n",
+  "check": { "type": "output", "expected": "It's 5 o'clock\nsunflower\n" },
+  "solution": "print(\"It's 5 o'clock\")\nprint(\"sun\" + \"flower\")\n",
+  "mistakes": [
+    "print('It's 5 o'clock')\nprint(\"sun\" + \"flower\")\n",
+    "print(\"It's 5 o'clock\")\nprint(\"sun\", \"flower\")\n",
+    "print(\"It's 5 o'clock\")\nprint(\"sun + flower\")\n"
+  ]
+}

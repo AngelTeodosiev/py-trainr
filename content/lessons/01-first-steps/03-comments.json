@@ -1,0 +1,11 @@
+{
+  "id": "01-first-steps/03-comments",
+  "concept": "comments",
+  "starterCode": "print(\"Breakfast\")\nprint(\"Second breakfast\")\nprint(\"Lunch\")\n",
+  "check": { "type": "output", "expected": "Breakfast\nLunch\n" },
+  "solution": "print(\"Breakfast\")\n# print(\"Second breakfast\")\nprint(\"Lunch\")\n",
+  "mistakes": [
+    "print(\"Breakfast\")\nprint(\"# Second breakfast\")\nprint(\"Lunch\")\n",
+    "# print(\"Breakfast\")\nprint(\"Second breakfast\")\nprint(\"Lunch\")\n"
+  ]
+}

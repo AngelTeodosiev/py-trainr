@@ -1,0 +1,8 @@
+{
+  "id": "01-first-steps/01-hello",
+  "concept": "first program, print",
+  "starterCode": "# Write your code below\n",
+  "check": { "type": "output", "expected": "Hello, World!\n" },
+  "solution": "print(\"Hello, World!\")\n",
+  "mistakes": ["print(\"Hello World!\")\n", "print(\"hello, world!\")\n", "print(Hello, World!)\n"]
+}

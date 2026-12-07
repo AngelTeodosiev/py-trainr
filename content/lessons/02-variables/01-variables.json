@@ -1,0 +1,11 @@
+{
+  "id": "02-variables/01-variables",
+  "concept": "variables and assignment",
+  "starterCode": "# Create the variables here\n\n# Print the sentence using the variables\n",
+  "check": { "type": "output", "expected": "Maria likes chess\n" },
+  "solution": "name = \"Maria\"\nhobby = \"chess\"\nprint(name + \" likes \" + hobby)\n",
+  "mistakes": [
+    "name = \"Maria\"\nhobby = \"chess\"\nprint(\"name likes hobby\")\n",
+    "name = \"Maria\"\nhobby = \"chess\"\nprint(name + \"likes\" + hobby)\n"
+  ]
+}

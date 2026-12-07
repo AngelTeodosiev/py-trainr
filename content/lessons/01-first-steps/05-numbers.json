@@ -1,0 +1,12 @@
+{
+  "id": "01-first-steps/05-numbers",
+  "concept": "numbers and arithmetic in print",
+  "starterCode": "# 1. Cost of 3 pizzas and 2 drinks\n\n# 2. Each person's share (4 friends)\n\n# 3. 2 pizzas and 1 drink, bought 3 times\n",
+  "check": { "type": "output", "expected": "42\n10.5\n81\n" },
+  "solution": "print(3 * 12 + 2 * 3)\nprint((3 * 12 + 2 * 3) / 4)\nprint((2 * 12 + 3) * 3)\n",
+  "mistakes": [
+    "print(3 * 12 + 2 * 3)\nprint(3 * 12 + 2 * 3 / 4)\nprint((2 * 12 + 3) * 3)\n",
+    "print(3 * 12 + 2 * 3)\nprint((3 * 12 + 2 * 3) / 4)\nprint(2 * 12 + 3 * 3)\n",
+    "print(\"3 * 12 + 2 * 3\")\nprint(\"(3 * 12 + 2 * 3) / 4\")\nprint(\"(2 * 12 + 3) * 3\")\n"
+  ]
+}

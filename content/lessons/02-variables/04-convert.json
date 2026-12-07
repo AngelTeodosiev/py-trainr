@@ -1,0 +1,20 @@
+{
+  "id": "02-variables/04-convert",
+  "concept": "int(), float() and str() conversions; input() returns a string",
+  "starterCode": "age = input()\n\n# Convert, add 10 and print the sentence\n",
+  "stdin": "15\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "15\n", "expected": "In 10 years you will be 25\n" },
+      { "stdin": "7\n", "expected": "In 10 years you will be 17\n" },
+      { "stdin": "90\n", "expected": "In 10 years you will be 100\n", "hidden": true }
+    ]
+  },
+  "solution": "age = int(input())\nprint(\"In 10 years you will be \" + str(age + 10))\n",
+  "mistakes": [
+    "age = input()\nprint(\"In 10 years you will be \" + age + 10)\n",
+    "age = input()\nprint(\"In 10 years you will be 25\")\n",
+    "age = input()\nprint(\"In 10 years you will be \" + age + \"10\")\n"
+  ]
+}
