@@ -77,6 +77,60 @@ describe("npm run validate", () => {
     expect(output).toContain('lesson "01-first-steps/02-print-many" has no file');
   });
 
+  it("rejects a lesson without English text, but only warns without French", () => {
+    const noFr = copyContent();
+    rmSync(join(noFr, "i18n/fr/lessons/01-first-steps/01-hello.json"));
+    const fr = validate(noFr);
+    expect(fr.code).toBe(0);
+    expect(fr.output).toContain(
+      'Warning: course.json: lesson "01-first-steps/01-hello" has no "fr" text',
+    );
+
+    const noEn = copyContent();
+    rmSync(join(noEn, "i18n/en/lessons/01-first-steps/01-hello.json"));
+    const en = validate(noEn);
+    expect(en.code).toBe(1);
+    expect(en.output).toContain('lesson "01-first-steps/01-hello" has no "en" text');
+  });
+
+  it("rejects a ui.json key missing in bg, but only warns when fr misses one", () => {
+    const noBg = copyContent();
+    edit(noBg, "i18n/bg/ui.json", (ui) => {
+      delete (ui.editor as Record<string, unknown>).run;
+    });
+    const bg = validate(noBg);
+    expect(bg.code).toBe(1);
+    expect(bg.output).toContain('i18n/bg/ui.json: missing key "editor.run"');
+
+    const noFr = copyContent();
+    edit(noFr, "i18n/fr/ui.json", (ui) => {
+      delete (ui.editor as Record<string, unknown>).run;
+    });
+    const fr = validate(noFr);
+    expect(fr.code).toBe(0);
+    expect(fr.output).toContain('Warning: i18n/fr/ui.json: missing key "editor.run"');
+  });
+
+  it("rejects a ui.json key that English does not have", () => {
+    const dir = copyContent();
+    edit(dir, "i18n/fr/ui.json", (ui) => {
+      ui.extra = "Pas en anglais";
+    });
+    expect(validate(dir).output).toContain('i18n/fr/ui.json: key "extra" is not in en');
+  });
+
+  it("rejects a module without an English title and a title for an unknown module", () => {
+    const dir = copyContent();
+    edit(dir, "i18n/en/modules.json", (titles) => {
+      delete titles["02-variables"];
+      titles["99-unknown"] = "Unknown";
+    });
+    const { code, output } = validate(dir);
+    expect(code).toBe(1);
+    expect(output).toContain('i18n/en/modules.json: no title for module "02-variables"');
+    expect(output).toContain('"99-unknown" is not a module in course.json');
+  });
+
   it("rejects invalid JSON", () => {
     const dir = copyContent();
     writeFileSync(join(dir, "course.json"), "{ not json");

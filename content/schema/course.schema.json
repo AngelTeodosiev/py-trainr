@@ -14,10 +14,9 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "titleKey", "lessons"],
+        "required": ["id", "lessons"],
         "properties": {
           "id": { "type": "string", "pattern": "^\\d{2}-[a-z0-9-]+$" },
-          "titleKey": { "type": "string", "pattern": "^modules\\.[A-Za-z0-9]+$" },
           "lessons": {
             "type": "array",
             "minItems": 1,
