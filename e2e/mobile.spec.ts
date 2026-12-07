@@ -53,15 +53,48 @@ test("Run and Check sit in a fixed bottom bar", async ({ page }) => {
   await checkAndWait(page, "passed");
 });
 
+test("the key helper bar has 7 keys that fit a 375 px screen", async ({ page }) => {
+  await openLesson(page, LESSON);
+  await page.getByTestId("tab-code").click();
+  await page.locator(".cm-content").click();
+  const bar = page.getByRole("toolbar");
+  await expect(bar.getByRole("button")).toHaveText(["⇥", ":", "()", "[]", '""', "=", "_"]);
+  const overflow = await bar.evaluate((element) => element.scrollWidth - element.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  for (const height of await bar
+    .getByRole("button")
+    .evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().height))) {
+    expect(height).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test("the key helper bar inserts symbols without leaving the editor", async ({ page }) => {
   await openLesson(page, LESSON);
   await page.getByTestId("tab-code").click();
   await setCode(page, "");
   await expect(page.getByRole("toolbar")).toBeVisible();
-  for (const key of ["Tab", "(", '"', ")", ":", "[", "]", "=", "_"]) {
+  for (const key of ["tab", "underscore", "equals", "colon"]) {
     await page.getByTestId(`key-${key}`).tap();
   }
-  await expect(page.locator(".cm-content")).toContainText('    ("):[]=_');
+  await expect(page.locator(".cm-content")).toHaveText("    _=:");
+  await expect(page.locator(".cm-content")).toBeFocused();
+});
+
+test("a pair key inserts both characters and puts the cursor between them", async ({ page }) => {
+  await openLesson(page, LESSON);
+  await page.getByTestId("tab-code").click();
+  await setCode(page, "");
+  // print("Hi") from pair keys: the typed text lands inside each pair.
+  await page.keyboard.insertText("print");
+  await page.getByTestId("key-parens").tap();
+  await page.getByTestId("key-quotes").tap();
+  await page.keyboard.insertText("Hi");
+  await expect(page.locator(".cm-content")).toHaveText('print("Hi")');
+
+  await setCode(page, "x = ");
+  await page.getByTestId("key-brackets").tap();
+  await page.keyboard.insertText("1, 2");
+  await expect(page.locator(".cm-content")).toHaveText("x = [1, 2]");
   await expect(page.locator(".cm-content")).toBeFocused();
 });
 

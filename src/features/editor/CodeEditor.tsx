@@ -4,8 +4,11 @@ import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 
 /** What the keyboard helper bar needs from the editor. */
 export interface EditorHandle {
-  /** Replaces the selection with `text` and keeps the editor focused. */
-  insert(text: string): void;
+  /**
+   * Replaces the selection with `text`, puts the cursor `cursor` characters into it (default: after
+   * it) and keeps the editor focused.
+   */
+  insert(text: string, cursor?: number): void;
 }
 
 interface Props {
@@ -32,10 +35,15 @@ export function CodeEditor({ initialCode, label, onChange, onFocusChange, handle
   useImperativeHandle(
     handle,
     () => ({
-      insert(text: string) {
+      insert(text: string, cursor = text.length) {
         const editor = view.current;
         if (!editor) return;
-        editor.dispatch(editor.state.replaceSelection(text), { scrollIntoView: true });
+        const { from, to } = editor.state.selection.main;
+        editor.dispatch({
+          changes: { from, to, insert: text },
+          selection: { anchor: from + cursor },
+          scrollIntoView: true,
+        });
         editor.focus();
       },
     }),

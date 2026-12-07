@@ -62,7 +62,9 @@ The results panel is collapsible and resizable. "Next lesson" gets the accent af
 - Tabs under the top bar: **Lesson | Code | Result**, with a dot badge on Result when there is a new result
   or a failed test.
 - Fixed bottom action bar: **Run** and **Check**, reachable with the thumb.
-- Keyboard helper bar above the on-screen keyboard: `Tab` (4 spaces), `:`, `(`, `)`, `[`, `]`, `"`, `=`, `_`.
+- Keyboard helper bar above the on-screen keyboard, 7 keys: `Tab` (4 spaces), `:`, `()`, `[]`, `""`, `=`, `_`.
+  A pair key inserts both characters and puts the cursor between them. Seven 44 px keys fit a 375 px
+  screen without scrolling.
   It appears while the editor has focus, sits on the bottom bar and moves above the keyboard
   (Visual Viewport API). Its buttons never take focus, so the cursor and the keyboard stay.
 - Switching tabs never loses code, cursor, undo history or results: the three panels stay mounted and
