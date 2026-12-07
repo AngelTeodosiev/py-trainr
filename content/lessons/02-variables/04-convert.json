@@ -11,7 +11,7 @@
       { "stdin": "90\n", "expected": "In 10 years you will be 100\n", "hidden": true }
     ]
   },
-  "solution": "age = int(input())\nprint(\"In 10 years you will be \" + str(age + 10))\n",
+  "solution": "age = input()\nprint(\"In 10 years you will be \" + str(int(age) + 10))\n",
   "mistakes": [
     "age = input()\nprint(\"In 10 years you will be \" + age + 10)\n",
     "age = input()\nprint(\"In 10 years you will be 25\")\n",
