@@ -62,7 +62,7 @@ test("first lesson: two wrong answers unlock a hint, a correct one solves it, pr
 
   // Home now offers to continue where we left off.
   await page.goto("./#/");
-  await expect(page.getByTestId("continue")).toContainText("Няколко реда");
+  await expect(page.getByTestId("continue")).toContainText("Several lines");
 });
 
 test("hint 1, hint 2, then Show solution; solutionViewed survives reload", async ({ page }) => {

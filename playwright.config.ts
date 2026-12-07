@@ -14,6 +14,8 @@ export default defineConfig({
   reporter: isCI ? [["github"], ["list"]] : "list",
   use: {
     baseURL: `http://localhost:${port}/py-trainr/`,
+    // The app follows the browser language; tests that need another one set their own locale.
+    locale: "en-US",
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],

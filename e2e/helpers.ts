@@ -1,7 +1,10 @@
 import { expect, type Page } from "@playwright/test";
 
+/** Waits for Python to be ready, whatever the interface language. */
 export async function waitForPython(page: Page) {
-  await expect(page.getByRole("status")).toContainText("Python ready", { timeout: 60_000 });
+  await expect(page.getByRole("status")).toHaveAttribute("data-status", "ready", {
+    timeout: 60_000,
+  });
 }
 
 export async function openLesson(page: Page, id: string) {
@@ -18,13 +21,14 @@ export async function setCode(page: Page, code: string) {
   await page.keyboard.insertText(code);
 }
 
-export const run = (page: Page) => page.getByRole("button", { name: "Run" }).click();
-export const check = (page: Page) => page.getByRole("button", { name: "Check" }).click();
+export const run = (page: Page) => page.getByTestId("run").click();
+export const check = (page: Page) => page.getByTestId("check").click();
 
-/** Check and wait for the summary line to appear. */
+/** Check and wait for the summary line to report the expected result. */
 export async function checkAndWait(page: Page, expected: "passed" | "failed") {
   await check(page);
-  await expect(page.getByTestId("check-summary")).toContainText(
-    expected === "passed" ? "All tests passed" : "failed",
+  await expect(page.getByTestId("check-summary")).toHaveAttribute(
+    "data-passed",
+    String(expected === "passed"),
   );
 }

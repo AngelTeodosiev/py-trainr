@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { hrefFor } from "../../app/router";
 import { courseLessonIds } from "../../content/loader";
-import { strings } from "../../strings";
 import { appStore } from "../progress/store";
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 
 /** "Continue" opens the last lesson; on a first visit, start with lesson 1. */
 export function HomePage({ titles, onOpenCourse }: Props) {
+  const { t } = useTranslation();
   const [lastId, setLastId] = useState<string | undefined | null>(null);
 
   useEffect(() => {
@@ -22,8 +23,8 @@ export function HomePage({ titles, onOpenCourse }: Props) {
   const firstId = courseLessonIds[0];
   return (
     <main className="page home">
-      <h1>{strings.home.title}</h1>
-      <p>{strings.home.intro}</p>
+      <h1>{t("home.title")}</h1>
+      <p>{t("home.intro")}</p>
       {lastId !== null && (
         <p className="home-actions">
           {lastId ? (
@@ -32,7 +33,7 @@ export function HomePage({ titles, onOpenCourse }: Props) {
               href={hrefFor({ name: "lesson", id: lastId })}
               data-testid="continue"
             >
-              {strings.home.continue(titles[lastId] ?? lastId)}
+              {t("home.continue", { title: titles[lastId] ?? lastId })}
             </a>
           ) : (
             firstId && (
@@ -41,12 +42,12 @@ export function HomePage({ titles, onOpenCourse }: Props) {
                 href={hrefFor({ name: "lesson", id: firstId })}
                 data-testid="start"
               >
-                {strings.home.start}
+                {t("home.start")}
               </a>
             )
           )}{" "}
           <button type="button" onClick={onOpenCourse}>
-            {strings.home.openCourse}
+            {t("home.openCourse")}
           </button>
         </p>
       )}

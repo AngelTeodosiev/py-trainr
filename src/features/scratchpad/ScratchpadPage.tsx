@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { strings } from "../../strings";
+import { useTranslation } from "react-i18next";
 import { CodeEditor } from "../editor/CodeEditor";
 import { useDebounced } from "../editor/useDebounced";
 import { appStore, type Scratchpad } from "../progress/store";
@@ -22,6 +22,7 @@ export function ScratchpadPage() {
 }
 
 function ScratchpadView({ initial }: { initial: Scratchpad }) {
+  const { t } = useTranslation();
   const code = useRef(initial.code);
   const [stdin, setStdin] = useState(initial.stdin);
   const stdinRef = useRef(initial.stdin);
@@ -50,20 +51,21 @@ function ScratchpadView({ initial }: { initial: Scratchpad }) {
 
   return (
     <main className="page scratchpad">
-      <h1>{strings.scratchpad.title}</h1>
-      <p className="muted">{strings.scratchpad.intro}</p>
-      <CodeEditor initialCode={initial.code} label={strings.editor.label} onChange={onCodeChange} />
+      <h1>{t("scratchpad.title")}</h1>
+      <p className="muted">{t("scratchpad.intro")}</p>
+      <CodeEditor initialCode={initial.code} label={t("editor.label")} onChange={onCodeChange} />
       <div className="actions">
         <button
           type="button"
           className="primary"
           onClick={() => void execute(() => pythonRunner.run(code.current, stdin))}
           disabled={busy}
+          data-testid="run"
         >
-          ▶ {strings.editor.run}
+          ▶ {t("editor.run")}
         </button>
       </div>
-      <label htmlFor={stdinId}>{strings.editor.stdinLabel}</label>
+      <label htmlFor={stdinId}>{t("editor.stdinLabel")}</label>
       <textarea
         id={stdinId}
         className="stdin"
@@ -71,6 +73,7 @@ function ScratchpadView({ initial }: { initial: Scratchpad }) {
         value={stdin}
         onChange={(event) => onStdinChange(event.target.value)}
         spellCheck={false}
+        data-testid="stdin"
       />
       <ResultsPanel outcome={outcome} />
     </main>

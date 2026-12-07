@@ -79,10 +79,11 @@ content/
   fixtures/<name>.json            # test-only lessons (not in course.json)
   i18n/<lang>/lessons/...         # title, theory, analogy?, example, task, hints[2], solutionExplanation
   i18n/<lang>/ui.json             # interface strings
+  i18n/<lang>/modules.json        # module titles
 src/
   worker/                         # Pyodide worker + protocol
   features/                       # lesson, editor, results, progress, settings
-docs/                             # spec, UX, content model, tasks
+docs/                             # spec, UX, content model, tasks, backlog, glossary
 ```
 
 ## Commands

@@ -167,9 +167,16 @@ Export file: `{ "app": "py-trainr", "schemaVersion": 1, "exportedAt": "...", "da
 - Visible offline status and "ready offline" indicator.
 
 ### 5.6 i18n
-- UI strings: `content/i18n/<lang>/ui.json`. Lesson text: `content/i18n/<lang>/lessons/...`.
+- UI strings: `content/i18n/<lang>/ui.json`. Module titles: `content/i18n/<lang>/modules.json`.
+  Lesson text: `content/i18n/<lang>/lessons/...`.
 - Language detection: saved setting → browser language (`bg`/`fr`/`en`) → `en`.
-- Missing translation falls back to `en`; CI reports missing keys as warnings.
+- Engine case labels (e.g. "Test 1 (input: …)") are UI strings: the engine returns data (index, stdin,
+  hidden flag) and the UI formats it in the selected language.
+- `bg` and `en` are required: a missing key, title or lesson text fails CI. A missing `fr` one is a
+  warning and falls back to `en` (lesson text: selected → `en` → `bg`).
+- Python's own error names and messages stay in English, exactly as Python prints them; only our
+  plain-language explanation is translated.
+- Translations follow `docs/glossary.md`.
 
 ## 6. Non-functional requirements
 

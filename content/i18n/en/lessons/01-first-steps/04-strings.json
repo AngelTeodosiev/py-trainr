@@ -1,0 +1,15 @@
+{
+  "title": "Text and quotes",
+  "theory": "Text in Python is called a `string`: a sequence of characters surrounded by quotes. You can use double `\"...\"` or single `'...'` quotes; to Python they are the same. This is handy when the text itself contains quotes: `\"It's fine\"` or `'She said \"hi\"'`. You can \"join\" two strings with the `+` sign: `\"Py\" + \"thon\"` gives `\"Python\"`. This joining is called **concatenation**.",
+  "example": {
+    "code": "print('He said \"Python is fun\"')\nprint(\"Py\" + \"thon\")",
+    "explanation": "The first string is in single quotes, so the double quotes inside it are printed as ordinary text. The second line joins `\"Py\"` and `\"thon\"` and prints `Python`."
+  },
+  "task": "Print on two lines:\n\n1. `It's 5 o'clock` (the text contains an apostrophe);\n2. the word `sunflower`, made by joining `\"sun\"` and `\"flower\"` with `+`.",
+  "hints": [
+    "If the text contains an apostrophe `'`, surround it with double quotes `\"`.",
+    "`\"sun\" + \"flower\"` joins the two strings right next to each other, with no space."
+  ],
+  "solutionExplanation": "Double quotes let the apostrophes be part of the text. `+` joins `\"sun\"` and `\"flower\"` into one string, `sunflower`.",
+  "whyItMatters": "Almost all the data programs work with are strings: names, emails, addresses, messages. Joining them is one of the most common things code does."
+}

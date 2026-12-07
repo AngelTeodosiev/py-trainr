@@ -1,0 +1,16 @@
+{
+  "title": "Several lines and the order they run in",
+  "theory": "A program can have many lines. Python runs them from top to bottom, one after another, exactly in the order they are written. Each call to `print` prints its text on a new line. If you swap two lines in the code, the lines in the result swap too.",
+  "analogy": "Code is like a recipe: the steps are carried out in the order they are written down. If you put the dough in the oven before you knead it, the result won't be the same.",
+  "example": {
+    "code": "print(\"Good morning!\")\nprint(\"How are you?\")\nprint(\"Have a nice day!\")",
+    "explanation": "The three lines run in order, so three lines of text appear on the screen in the same order: first the greeting, then the question, and last the wish. If you move the last line to the top, the wish comes out first too."
+  },
+  "task": "The program should count down to a rocket launch, but it counts the wrong way. The editor has four lines: `print(\"1\")`, `print(\"2\")`, `print(\"3\")`, `print(\"Liftoff!\")`. Swap them around, without changing the text inside the quotes, so that the program prints:\n\n```\n3\n2\n1\nLiftoff!\n```",
+  "hints": [
+    "Python runs the lines from top to bottom. Which line has to be at the very top?",
+    "Don't write any new text. Just swap the first three lines around. If you have changed the code, press **Reset**."
+  ],
+  "solutionExplanation": "Once the lines are in the order `3`, `2`, `1`, `Liftoff!`, Python runs them in that order and the countdown comes out right.",
+  "whyItMatters": "The order of execution is at the heart of all automation: a script that first backs up the files and only then deletes them does something very different from a script that deletes them first."
+}

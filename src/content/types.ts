@@ -90,7 +90,6 @@ export interface LessonText {
 
 export interface CourseModule {
   id: string;
-  titleKey: string;
   lessons: string[];
 }
 

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { hrefFor, type Route } from "../../app/router";
-import { course } from "../../content/loader";
-import { moduleTitle, strings } from "../../strings";
+import { course, moduleTitle } from "../../content/loader";
+import { useLanguage } from "../../i18n/LanguageSwitcher";
 import { countSolved, type LessonStatus } from "../progress/progress";
 import { appStore, useProgressVersion } from "../progress/store";
 
@@ -20,6 +21,8 @@ interface Props {
 
 /** Course menu: modules → lessons with status and progress, plus the scratchpad. */
 export function Drawer({ open, onClose, route, titles }: Props) {
+  const { t } = useTranslation();
+  const lang = useLanguage();
   useProgressVersion();
   const closeButton = useRef<HTMLButtonElement>(null);
   const progress = (id: string) => appStore.getProgress(id);
@@ -40,22 +43,17 @@ export function Drawer({ open, onClose, route, titles }: Props) {
   return (
     <>
       <div className="drawer-backdrop" onClick={onClose} aria-hidden="true" />
-      <nav className="drawer" aria-label={strings.nav.menuTitle} id="course-drawer">
+      <nav className="drawer" aria-label={t("nav.menuTitle")} id="course-drawer">
         <div className="drawer-header">
-          <h2>{strings.nav.menuTitle}</h2>
-          <button
-            type="button"
-            ref={closeButton}
-            onClick={onClose}
-            aria-label={strings.nav.closeMenu}
-          >
+          <h2>{t("nav.menuTitle")}</h2>
+          <button type="button" ref={closeButton} onClick={onClose} aria-label={t("nav.closeMenu")}>
             ✕
           </button>
         </div>
         <ul className="drawer-links">
           <li>
             <a href={hrefFor({ name: "home" })} onClick={onClose}>
-              {strings.nav.home}
+              {t("nav.home")}
             </a>
           </li>
           <li>
@@ -64,19 +62,21 @@ export function Drawer({ open, onClose, route, titles }: Props) {
               onClick={onClose}
               aria-current={route.name === "scratchpad" ? "page" : undefined}
             >
-              {strings.nav.scratchpad}
+              {t("nav.scratchpad")}
             </a>
           </li>
         </ul>
         {course.modules.map((module, moduleIndex) => {
           const solved = countSolved(module.lessons, progress);
-          const title = moduleTitle(module.titleKey);
+          const title = moduleTitle(module.id, lang);
           return (
             <section key={module.id} className="drawer-module" data-testid="drawer-module">
               <h3>
-                {strings.nav.moduleHeading(moduleIndex + 1, title)}{" "}
+                <span data-testid="module-title">
+                  {t("nav.moduleHeading", { number: moduleIndex + 1, title })}
+                </span>{" "}
                 <span className="module-progress" data-testid="module-progress">
-                  {strings.nav.moduleProgress(solved, module.lessons.length)}
+                  {t("nav.moduleProgress", { solved, total: module.lessons.length })}
                 </span>
               </h3>
               <progress value={solved} max={module.lessons.length} aria-label={title} />
@@ -99,7 +99,7 @@ export function Drawer({ open, onClose, route, titles }: Props) {
                           {STATUS_ICON[status]}
                         </span>{" "}
                         {titles[id] ?? id}{" "}
-                        <span className="status-text">({strings.lessonStatus[status]})</span>
+                        <span className="status-text">({t(`lessonStatus.${status}`)})</span>
                       </a>
                     </li>
                   );

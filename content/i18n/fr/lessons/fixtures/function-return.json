@@ -1,0 +1,12 @@
+{
+  "title": "Une fonction qui renvoie une valeur",
+  "theory": "Une fonction peut renvoyer un résultat au code qui l'a appelée. Cela se fait avec `return`. Dès que Python atteint `return`, la fonction s'arrête, et la valeur après `return` devient le résultat de l'appel. Tu peux ensuite la ranger dans une variable ou l'utiliser dans une expression. `print` ne fait qu'afficher une valeur à l'écran, alors que `return` la renvoie pour que le programme puisse continuer à travailler avec.",
+  "example": {
+    "code": "def add(a, b):\n    return a + b\n\ntotal = add(2, 3)\nprint(total)",
+    "explanation": "`add(2, 3)` renvoie `5`. La valeur est rangée dans `total`, puis affichée."
+  },
+  "task": "Écris une fonction `sq(x)` qui renvoie le carré de `x`.",
+  "hints": ["Utilise `return`, pas `print`.", "Le carré de x est `x * x` ou `x ** 2`."],
+  "solutionExplanation": "`return x * x` multiplie le nombre par lui-même et renvoie le résultat au code qui a appelé la fonction.",
+  "whyItMatters": "Presque tout vrai programme est construit à partir de petites fonctions qui se renvoient des résultats les unes aux autres."
+}

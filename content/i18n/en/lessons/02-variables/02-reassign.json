@@ -1,0 +1,15 @@
+{
+  "title": "Changing a value",
+  "theory": "The value of a variable can change: if you assign a new value to the same name, the old one is forgotten. Since Python runs the code from top to bottom, `print` shows the value the variable has at exactly that moment. The new value can be calculated from the old one: `score = score + 10` means \"take the current score, add 10 and store the answer back in `score`\". There is also a shorthand that does the same: `score += 10`.",
+  "example": {
+    "code": "lives = 3\nprint(lives)\nlives = lives - 1\nprint(lives)\nlives -= 1\nprint(lives)",
+    "explanation": "At first `lives` is `3`. Then we lower the value by 1 twice, once with the full form and once with the shorthand `-=`, so the program prints `3`, `2` and `1`."
+  },
+  "task": "The program counts steps and starts with `steps = 0`. After each walk, add that walk's steps to `steps` and print the running total. The walks are `1200`, `800` and `2500` steps, so you should see:\n\n```\n1200\n2000\n4500\n```",
+  "hints": [
+    "To add to the old value, you need the old value itself: `steps = steps + ...`.",
+    "After each walk write two lines: `steps = steps + 1200` and `print(steps)`, then the same for `800` and for `2500`."
+  ],
+  "solutionExplanation": "Each line `steps = steps + ...` takes the current total, adds the new steps and stores the result back in `steps`. `print` after each walk shows the total so far.",
+  "whyItMatters": "This is how counters and totals work everywhere: a basket in an online shop, points in a game, steps in a fitness app."
+}

@@ -131,7 +131,7 @@ export function checkOutput(
   let first: RawRun | undefined;
   let firstError: PythonError | null = null;
 
-  for (const [index, config] of configs.entries()) {
+  for (const config of configs) {
     const caseStdin = config.stdin ?? stdin;
     const raw = bridge.run(code, caseStdin);
     first ??= raw;
@@ -141,11 +141,9 @@ export function checkOutput(
     }
     firstError ??= raw.error;
     const actual = raw.error ? `${raw.stdout}${describeError(raw.error)}` : raw.stdout;
-    const input = caseStdin.trimEnd();
+    // The UI labels output cases ("Test 1 (input: …)") in the selected language.
     cases.push({
-      label: input
-        ? `Test ${index + 1} (input: ${input.replace(/\n/g, " ⏎ ")})`
-        : `Test ${index + 1}`,
+      input: caseStdin.trimEnd(),
       expected: config.expected,
       actual,
       passed: !raw.error && outputsMatch(config.expected, raw.stdout),

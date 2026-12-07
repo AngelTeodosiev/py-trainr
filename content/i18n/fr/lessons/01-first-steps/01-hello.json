@@ -1,0 +1,15 @@
+{
+  "title": "Ton premier programme",
+  "theory": "Un programme est une liste d'instructions que l'ordinateur exécute une par une. L'instruction la plus simple en Python est `print` : elle affiche du texte à l'écran. Le texte que tu veux afficher s'écrit entre parenthèses et entre guillemets, par exemple `print(\"Hi\")`. C'est ainsi que tu **appelles une fonction** : `print` est son nom, et entre les parenthèses se trouve la valeur que tu lui passes.",
+  "example": {
+    "code": "print(\"Good morning!\")",
+    "explanation": "Python exécute la ligne et affiche `Good morning!` à l'écran. Les guillemets ne s'affichent pas : ils indiquent seulement à Python où le texte commence et où il se termine."
+  },
+  "task": "Écris un programme qui affiche exactement `Hello, World!`.",
+  "hints": [
+    "Utilise la fonction `print` et mets le texte entre guillemets, à l'intérieur des parenthèses.",
+    "Vérifie caractère par caractère : `H` majuscule, `W` majuscule, une virgule après `Hello` et un point d'exclamation à la fin."
+  ],
+  "solutionExplanation": "`print` affiche le texte entre les guillemets exactement comme il est écrit : avec les majuscules, la virgule et le point d'exclamation.",
+  "whyItMatters": "Tout programme affiche son résultat quelque part : dans un terminal, dans un fichier journal ou sur une page web. `print` est la façon la plus simple de le faire."
+}

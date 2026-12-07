@@ -31,7 +31,13 @@ export interface RunResult {
 }
 
 export interface CheckCase {
-  label: string;
+  /**
+   * Code that describes the case, e.g. `sq(3)` or an assert condition: never translated.
+   * Missing for output cases, whose label the UI builds from `input` in the selected language.
+   */
+  label?: string;
+  /** stdin of an output case (trailing newlines removed); empty or missing when there is none. */
+  input?: string;
   expected: string;
   actual: string;
   passed: boolean;

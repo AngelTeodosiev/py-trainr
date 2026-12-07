@@ -1,0 +1,15 @@
+{
+  "title": "Data types",
+  "theory": "Every value in Python has a **type**, which decides what you can do with it. Whole numbers like `42` are of type `int` (from `integer`), and numbers with a decimal point like `3.14` are of type `float`. Text is of type `str` (`string`), and `True` and `False` are of type `bool` (`boolean`): a \"yes\" or \"no\" answer. The `type()` function tells you the type of a value: `print(type(42))` prints `<class 'int'>`. Careful: `\"42\"` in quotes is text (`str`), not a number.",
+  "example": {
+    "code": "print(type(3.5))\nprint(type(\"hello\"))\nprint(type(10 > 3))",
+    "explanation": "`3.5` is a decimal number, so its type is `float`. `\"hello\"` is text, `str`. `10 > 3` is a comparison whose answer is `True`, so its type is `bool`."
+  },
+  "task": "The code has four variables. Using `type()`, print the type of each one, one per line, in the order they are created.",
+  "hints": [
+    "`type(x)` returns the type of `x`, and `print(...)` shows it. Put one inside the other: `print(type(x))`.",
+    "Write the variable names without quotes: `print(type(year))`, then the same for `price`, `is_open` and `code`."
+  ],
+  "solutionExplanation": "`type()` returns the type of the value in the variable, and `print` shows it: `year` is `int`, `price` is `float`, `is_open` is `bool`, and `code` is `str` because the number is in quotes.",
+  "whyItMatters": "The type decides what an operation does: `2 + 2` is `4`, but `\"2\" + \"2\"` is `\"22\"`. Many bugs in real programs come from a mixed-up type."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Plusieurs lignes et leur ordre d'exécution",
+  "theory": "Un programme peut avoir beaucoup de lignes. Python les exécute de haut en bas, l'une après l'autre, exactement dans l'ordre où elles sont écrites. Chaque appel à `print` affiche son texte sur une nouvelle ligne. Si tu échanges deux lignes dans le code, les lignes du résultat s'échangent aussi.",
+  "analogy": "Le code, c'est comme une recette : les étapes se font dans l'ordre où elles sont écrites. Si tu mets la pâte au four avant de la pétrir, le résultat ne sera pas le même.",
+  "example": {
+    "code": "print(\"Good morning!\")\nprint(\"How are you?\")\nprint(\"Have a nice day!\")",
+    "explanation": "Les trois lignes s'exécutent dans l'ordre, donc trois lignes de texte apparaissent à l'écran dans le même ordre : d'abord la salutation, puis la question, et enfin le souhait. Si tu places la dernière ligne tout en haut, le souhait s'affiche lui aussi en premier."
+  },
+  "task": "Le programme doit faire le compte à rebours du décollage d'une fusée, mais il compte dans le mauvais sens. L'éditeur contient quatre lignes : `print(\"1\")`, `print(\"2\")`, `print(\"3\")`, `print(\"Liftoff!\")`. Change leur ordre, sans modifier le texte entre les guillemets, pour que le programme affiche :\n\n```\n3\n2\n1\nLiftoff!\n```",
+  "hints": [
+    "Python exécute les lignes de haut en bas. Quelle ligne doit être tout en haut?",
+    "N'écris pas de nouveau texte. Change seulement l'ordre des trois premières lignes. Si tu as modifié le code, clique sur **Réinitialiser**."
+  ],
+  "solutionExplanation": "Une fois les lignes dans l'ordre `3`, `2`, `1`, `Liftoff!`, Python les exécute dans cet ordre et le compte à rebours est correct.",
+  "whyItMatters": "L'ordre d'exécution est au cœur de toute automatisation : un script qui sauvegarde d'abord les fichiers et ne les supprime qu'ensuite fait tout autre chose qu'un script qui les supprime d'abord."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Converting between types",
+  "theory": "Sometimes you have a value of one type but need another. `int(\"15\")` turns the text `\"15\"` into the whole number `15`, `float(\"2.5\")` turns it into the decimal number `2.5`, and `str(15)` turns the number back into text. This matters most with `input()`: this function reads a line the user typed and **always** returns it as text, even if it is a number. To calculate with what was typed, first convert it with `int()` or `float()`.",
+  "example": {
+    "code": "text = \"20\"\nnumber = int(text)\nprint(number + 5)\nprint(text + \"5\")\nprint(\"Total: \" + str(number))",
+    "explanation": "`number + 5` adds two numbers and gives `25`, while `text + \"5\"` joins two texts and gives `205`. On the last line `str(number)` turns the number into text so it can be joined to `\"Total: \"`."
+  },
+  "task": "The program reads the user's age with `input()`. Print how old they will be in 10 years, in the form `In 10 years you will be 25` (if they typed `15`).\n\nThe field under the editor already contains `15`, so you can try it with **Run**. Try another number too: the check will use several different ages.",
+  "hints": [
+    "`input()` returns text. Before you add 10, turn it into a number with `int()`.",
+    "Calculate `int(age) + 10`, and to join the result to the text with `+`, turn it back into text with `str()`."
+  ],
+  "solutionExplanation": "`age` holds text, for example `\"15\"`. `int(age)` turns it into a number, so `int(age) + 10` is a real addition and gives `25`. `str(...)` turns the result back into text so it can be joined to the sentence with `+`.",
+  "whyItMatters": "Everything a user types arrives as text: in a web form, in a terminal, in a file. Converting it is the first step before you work with it."
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://py-trainr/schema/modules.schema.json",
+  "title": "Module titles in one language, keyed by module id",
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": { "pattern": "^\\d{2}-[a-z0-9-]+$" },
+  "additionalProperties": { "type": "string", "minLength": 1 }
+}

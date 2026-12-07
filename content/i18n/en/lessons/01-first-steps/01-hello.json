@@ -1,0 +1,15 @@
+{
+  "title": "Your first program",
+  "theory": "A program is a list of instructions that the computer carries out one by one. The simplest instruction in Python is `print`: it shows text on the screen. You write the text you want to show in brackets and in quotes, for example `print(\"Hi\")`. This is how you **call a function**: `print` is its name, and inside the brackets is the value you pass to it.",
+  "example": {
+    "code": "print(\"Good morning!\")",
+    "explanation": "Python runs the line and shows `Good morning!` on the screen. The quotes are not printed: they only tell Python where the text starts and where it ends."
+  },
+  "task": "Write a program that prints exactly `Hello, World!`.",
+  "hints": [
+    "Use the `print` function and put the text in quotes, inside the brackets.",
+    "Check it character by character: capital `H`, capital `W`, a comma after `Hello` and an exclamation mark at the end."
+  ],
+  "solutionExplanation": "`print` shows the text between the quotes exactly as it is written: with the capital letters, the comma and the exclamation mark.",
+  "whyItMatters": "Every program shows its result somewhere: in a terminal, in a log file or on a web page. `print` is the simplest way to do it."
+}

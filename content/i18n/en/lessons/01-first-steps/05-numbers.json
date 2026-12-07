@@ -1,0 +1,15 @@
+{
+  "title": "Numbers and calculations",
+  "theory": "Python can calculate like a calculator. You write numbers without quotes: `print(7)` prints the number 7, while `print(\"7\")` prints the text `7`. The basic operations are `+`, `-`, `*` (multiplication) and `/` (division). Division with `/` always gives a decimal number: `7 / 2` is `3.5`, and `6 / 2` is `3.0`. Python follows the order of operations (multiplication and division come before addition), and you can change it with brackets `( )`.",
+  "example": {
+    "code": "print(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(10 / 4)",
+    "explanation": "On the first line Python multiplies `3 * 4` first and then adds: the result is `14`. On the second line the brackets make the addition come first, so the result is `20`. The third line prints `2.5`."
+  },
+  "task": "A pizza costs 12 € and a drink costs 3 €. Print on three lines:\n\n1. the price of 3 pizzas and 2 drinks;\n2. how much each of 4 friends pays if they split that bill equally;\n3. how much 2 pizzas and 1 drink cost if you buy that set 3 times.\n\nWrite the calculations in the code, not the finished answers.",
+  "hints": [
+    "Multiplication is done before addition. With brackets you tell Python what to calculate first.",
+    "For the second line, put the whole calculation in brackets and then divide it: `(3 * 12 + 2 * 3) / 4`. The same goes for the third line."
+  ],
+  "solutionExplanation": "`3 * 12 + 2 * 3` gives `42`. The brackets in `(3 * 12 + 2 * 3) / 4` make Python add up the whole bill before dividing it, and the result is `10.5`. In the same way `(2 * 12 + 3) * 3` gives `81`.",
+  "whyItMatters": "Calculations are everywhere: prices in an online shop, discounts, statistics, salaries. A mistake in the order of operations is a classic bug that costs money."
+}

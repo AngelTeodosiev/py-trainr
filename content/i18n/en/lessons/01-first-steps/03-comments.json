@@ -1,0 +1,15 @@
+{
+  "title": "Comments",
+  "theory": "A comment is a note in the code meant for people, not for the computer. In Python a comment starts with the `#` sign, and Python skips everything after it up to the end of the line. With comments you explain what the code does and why. You can put a comment on a line of its own or at the end of a line of code. Programmers often \"switch off\" a line for a while by putting `#` in front of it instead of deleting it.",
+  "example": {
+    "code": "# Greet the user\nprint(\"Welcome!\")  # this line is shown\n# print(\"This line is switched off\")",
+    "explanation": "Only `print(\"Welcome!\")` runs. The first line is a note and the third is switched off with `#`, so only `Welcome!` appears on the screen."
+  },
+  "task": "The program prints three lines, but it should print only `Breakfast` and `Lunch`. Switch off the middle line with a comment instead of deleting it.",
+  "hints": [
+    "Python skips everything after `#` up to the end of the line.",
+    "Put `#` at the very start of the middle line, before `print`, not inside the quotes."
+  ],
+  "solutionExplanation": "With `#` at the start, the whole middle line becomes a comment and Python skips it. Only the first and the third lines run.",
+  "whyItMatters": "Well-commented code is easier to maintain: your colleagues, and you yourself six months from now, will understand why it was written that way."
+}

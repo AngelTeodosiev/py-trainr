@@ -1,0 +1,15 @@
+{
+  "title": "Les types de données",
+  "theory": "Chaque valeur en Python a un **type**, qui détermine ce que tu peux faire avec elle. Les nombres entiers comme `42` sont de type `int` (de `integer`, entier), et les nombres décimaux comme `3.14` sont de type `float` (Python les écrit avec un point). Le texte est de type `str` (`string`), et `True` et `False` sont de type `bool` (`boolean`, booléen) : une réponse « oui » ou « non ». La fonction `type()` indique le type d'une valeur : `print(type(42))` affiche `<class 'int'>`. Attention : `\"42\"` entre guillemets est du texte (`str`), pas un nombre.",
+  "example": {
+    "code": "print(type(3.5))\nprint(type(\"hello\"))\nprint(type(10 > 3))",
+    "explanation": "`3.5` est un nombre décimal, donc son type est `float`. `\"hello\"` est du texte, `str`. `10 > 3` est une comparaison dont la réponse est `True`, donc son type est `bool`."
+  },
+  "task": "Le code contient quatre variables. À l'aide de `type()`, affiche le type de chacune, une par ligne, dans l'ordre où elles sont créées.",
+  "hints": [
+    "`type(x)` renvoie le type de `x`, et `print(...)` l'affiche. Mets l'un dans l'autre : `print(type(x))`.",
+    "Écris les noms des variables sans guillemets : `print(type(year))`, puis la même chose pour `price`, `is_open` et `code`."
+  ],
+  "solutionExplanation": "`type()` renvoie le type de la valeur contenue dans la variable, et `print` l'affiche : `year` est `int`, `price` est `float`, `is_open` est `bool`, et `code` est `str`, parce que le nombre est entre guillemets.",
+  "whyItMatters": "Le type décide de ce que fait une opération : `2 + 2` vaut `4`, mais `\"2\" + \"2\"` vaut `\"22\"`. Beaucoup de bugs dans de vrais programmes viennent d'un type mal compris."
+}

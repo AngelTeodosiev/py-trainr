@@ -1,0 +1,15 @@
+{
+  "title": "Les commentaires",
+  "theory": "Un commentaire est une note dans le code, destinée aux humains et non à l'ordinateur. En Python, un commentaire commence par le signe `#`, et Python ignore tout ce qui suit jusqu'à la fin de la ligne. Avec des commentaires, tu expliques ce que fait le code et pourquoi. Tu peux mettre un commentaire sur une ligne à part ou à la fin d'une ligne de code. Les programmeurs « désactivent » souvent une ligne pour un moment en mettant `#` devant, au lieu de la supprimer.",
+  "example": {
+    "code": "# Greet the user\nprint(\"Welcome!\")  # this line is shown\n# print(\"This line is switched off\")",
+    "explanation": "Seul `print(\"Welcome!\")` s'exécute. La première ligne est une note et la troisième est désactivée avec `#`, donc seul `Welcome!` s'affiche à l'écran."
+  },
+  "task": "Le programme affiche trois lignes, mais il ne doit afficher que `Breakfast` et `Lunch`. Désactive la ligne du milieu en la mettant en commentaire, au lieu de la supprimer.",
+  "hints": [
+    "Python ignore tout ce qui suit `#` jusqu'à la fin de la ligne.",
+    "Mets `#` tout au début de la ligne du milieu, avant `print`, et non entre les guillemets."
+  ],
+  "solutionExplanation": "Avec `#` au début, toute la ligne du milieu devient un commentaire et Python l'ignore. Seules la première et la troisième ligne s'exécutent.",
+  "whyItMatters": "Un code bien commenté est plus facile à maintenir : tes collègues, et toi-même dans six mois, comprendront pourquoi il a été écrit ainsi."
+}
