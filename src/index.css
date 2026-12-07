@@ -1,0 +1,137 @@
+/* Phase 1: plain, functional styles only. Design tokens arrive in Phase 4. */
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+body {
+  margin: 0;
+}
+
+pre,
+code,
+textarea,
+.cm-editor {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 14px;
+}
+
+.app-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  border-bottom: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+.app-name {
+  font-weight: 600;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.lesson-text {
+  max-width: 65ch;
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.code-editor {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+.code-editor .cm-editor {
+  min-height: 10rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  font: inherit;
+}
+
+.stdin {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.results pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.stdout {
+  padding: 0.5rem;
+  background: #f1f5f9;
+}
+
+.message {
+  padding: 0.5rem;
+}
+
+.message--error {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.message--success {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.muted,
+.duration {
+  color: #475569;
+}
+
+.cases {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.cases th,
+.cases td {
+  border: 1px solid #cbd5e1;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pass {
+  color: #15803d;
+}
+
+.fail {
+  color: #b91c1c;
+}
+
+@media (max-width: 767px) {
+  .lesson {
+    grid-template-columns: 1fr;
+  }
+}

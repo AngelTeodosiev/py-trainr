@@ -1,0 +1,48 @@
+// Typed messages between the UI (main thread) and the Pyodide worker.
+// Matches docs/spec.md §5.1. Every message carries `type` and `requestId`.
+import type { CheckConfig } from "../content/types";
+
+export type WorkerRequest =
+  | { type: "INIT"; requestId: string }
+  | { type: "RUN"; requestId: string; code: string; stdin?: string }
+  | { type: "CHECK"; requestId: string; code: string; check: CheckConfig; stdin?: string };
+
+export type WorkerResponse =
+  | { type: "LOADING"; requestId: string; progress?: number }
+  | { type: "READY"; requestId: string }
+  | { type: "RESULT"; requestId: string; result: RunResult | CheckResult }
+  | { type: "ERROR"; requestId: string; message: string };
+
+export interface PythonError {
+  kind: "syntax" | "runtime";
+  /** Exception class name, e.g. "SyntaxError" or "ZeroDivisionError". */
+  name: string;
+  message: string;
+  /** 1-based line in the user's code, when known. */
+  line?: number;
+  traceback: string;
+}
+
+export interface RunResult {
+  stdout: string;
+  stderr: string;
+  error?: PythonError;
+  durationMs: number;
+}
+
+export interface CheckCase {
+  label: string;
+  expected: string;
+  actual: string;
+  passed: boolean;
+  hidden: boolean;
+}
+
+export interface CheckResult extends RunResult {
+  passed: boolean;
+  cases: CheckCase[];
+}
+
+export function isCheckResult(result: RunResult | CheckResult): result is CheckResult {
+  return "cases" in result;
+}
