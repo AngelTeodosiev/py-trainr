@@ -9,11 +9,13 @@
 //    - every lesson file is in course.json (fixtures must not be);
 //    - every lesson text belongs to an existing lesson;
 //    - every course module has a title in every required language, and no title is for an unknown module;
-//    - ui.json has the same keys in every required language; a key missing in an optional language warns.
+//    - ui.json has the same keys in every required language; a key missing in an optional language warns;
+//    - French texts follow the OQLF typography rules (scripts/frenchTypography.mjs).
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
+import { frenchStrings, typographyIssues } from "./frenchTypography.mjs";
 
 /** A missing text, title or interface key in these languages fails the build. */
 const REQUIRED_LANGS = ["bg", "en"];
@@ -186,6 +188,14 @@ if (!parsed.has("course.json")) {
     for (const id of Object.keys(titles)) {
       if (!moduleIds.has(id)) errors.push(`${path}: "${id}" is not a module in course.json`);
     }
+  }
+}
+
+// French typography (OQLF, docs/glossary.md): NBSP before ":" and inside « », no space before ; ? !
+for (const [path, json] of parsed) {
+  if (!path.startsWith("i18n/fr/")) continue;
+  for (const [field, text] of frenchStrings(json)) {
+    for (const issue of typographyIssues(text)) errors.push(`${path}: ${field}: ${issue}`);
   }
 }
 

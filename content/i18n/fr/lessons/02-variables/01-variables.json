@@ -1,6 +1,6 @@
 {
   "title": "Les variables",
-  "theory": "Une variable est un nom sous lequel le programme retient une valeur. Tu la crées avec le signe `=` : `age = 12` veut dire « retiens 12 sous le nom `age` ». Cela s'appelle une **affectation** (`assignment`), et ici `=` ne veut pas dire « égal » comme en maths, mais « range ». Ensuite, partout où tu écris `age`, Python utilise la valeur retenue. On écrit les noms en minuscules, avec un tiret bas entre les mots, par exemple `first_name`, et on les choisit pour qu'ils disent ce qu'ils contiennent.",
+  "theory": "Une variable est un nom sous lequel le programme retient une valeur. Tu la crées avec le signe `=` : `age = 12` veut dire « retiens 12 sous le nom `age` ». Cela s'appelle une **affectation** (`assignment`), et ici `=` ne veut pas dire « égal » comme en maths, mais « range ». Ensuite, partout où tu écris `age`, Python utilise la valeur retenue. On écrit les noms en minuscules, avec un tiret bas entre les mots, par exemple `first_name`, et on les choisit pour qu'ils disent ce qu'ils contiennent.",
   "analogy": "Imagine une boîte avec une étiquette. L'étiquette est le nom de la variable, et dedans se trouve la valeur. Quand tu écris le nom, Python regarde dans la boîte et prend ce qu'il y a dedans.",
   "example": {
     "code": "city = \"Sofia\"\nprint(city)\nprint(\"I live in \" + city)",
@@ -9,8 +9,8 @@
   "task": "Crée une variable `name` avec la valeur `\"Maria\"` et une variable `hobby` avec la valeur `\"chess\"`. Puis utilise-les pour afficher la ligne `Maria likes chess`. Utilise les variables au lieu d'écrire le texte tout fait.",
   "hints": [
     "Colle les variables et le texte avec `+`. Un nom de variable s'écrit sans guillemets.",
-    "N'oublie pas les espaces autour du mot : `name + \" likes \" + hobby`."
+    "N'oublie pas les espaces autour du mot : `name + \" likes \" + hobby`."
   ],
   "solutionExplanation": "`name` et `hobby` contiennent les deux mots. `name + \" likes \" + hobby` les réunit avec le texte entre eux, espaces compris, et `print` affiche la phrase entière.",
-  "whyItMatters": "Les variables sont la mémoire du programme : elles gardent les noms d'utilisateur, les prix, les résultats des calculs. Sans elles, un programme ne peut rien retenir."
+  "whyItMatters": "Les variables sont la mémoire du programme : elles gardent les noms d'utilisateur, les prix, les résultats des calculs. Sans elles, un programme ne peut rien retenir."
 }

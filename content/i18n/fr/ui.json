@@ -1,6 +1,6 @@
 {
   "appName": "Py-TrainR",
-  "documentTitle": "Py-TrainR : apprends Python pas à pas",
+  "documentTitle": "Py-TrainR : apprends Python pas à pas",
   "language": {
     "name": "Français",
     "switcherLabel": "Langue"
@@ -17,11 +17,11 @@
     "closeMenu": "Fermer le menu du cours",
     "menuTitle": "Cours",
     "lessonNav": "Navigation entre les leçons",
-    "scratchpad": "Brouillon",
+    "scratchpad": "Bac à sable",
     "home": "Accueil",
-    "moduleHeading": "Module {{number}} : {{title}}",
+    "moduleHeading": "Module {{number}} : {{title}}",
     "moduleProgress": "{{solved}} / {{total}}",
-    "lessonPosition": "Module {{module}} : {{moduleTitle}} · Leçon {{lesson}} sur {{total}}",
+    "lessonPosition": "Module {{module}} : {{moduleTitle}} · Leçon {{lesson}} sur {{total}}",
     "previous": "Précédente",
     "next": "Leçon suivante",
     "nextShortcut": "Ctrl/Cmd + Entrée"
@@ -35,7 +35,7 @@
     "title": "Apprends Python pas à pas",
     "intro": "Des leçons courtes, de petits exercices, une vérification immédiate. Tout fonctionne dans ton navigateur et ta progression reste sur cet appareil.",
     "start": "Commencer par la leçon 1",
-    "continue": "Continuer : {{title}}",
+    "continue": "Continuer : {{title}}",
     "openCourse": "Voir toutes les leçons"
   },
   "lesson": {
@@ -45,14 +45,14 @@
     "exampleHeading": "Exemple",
     "taskHeading": "Exercice",
     "whyItMattersHeading": "Pourquoi c'est utile",
-    "fixtureTitle": "Leçon de test : {{id}}"
+    "fixtureTitle": "Leçon de test : {{id}}"
   },
   "editor": {
     "label": "Éditeur de code Python",
     "run": "Exécuter",
     "check": "Vérifier",
     "reset": "Réinitialiser",
-    "resetConfirm": "Revenir au code de départ ? Tes modifications dans cette leçon seront perdues.",
+    "resetConfirm": "Revenir au code de départ? Tes modifications dans cette leçon seront perdues.",
     "running": "Exécution…",
     "stdinLabel": "Entrée pour input() (une ligne par appel)"
   },
@@ -60,16 +60,16 @@
     "button": "Indice {{next}}/{{total}}",
     "allShown": "Les deux indices sont affichés",
     "locked": "Les indices se débloquent après 2 vérifications ratées.",
-    "stuck": "Tu bloques ? Regarde un indice.",
+    "stuck": "Tu bloques? Regarde un indice.",
     "showHint": "Afficher un indice",
     "hintHeading": "Indice {{number}}",
     "showSolution": "Afficher la solution",
     "solutionHeading": "Solution",
-    "solutionNote": "Essaie de la taper toi-même plutôt que de la copier : c'est comme ça qu'on retient."
+    "solutionNote": "Essaie de la taper toi-même plutôt que de la copier : c'est comme ça qu'on retient."
   },
   "scratchpad": {
-    "title": "Brouillon",
-    "intro": "Entraînement libre : écris le code Python que tu veux et exécute-le, sans tests. Ton code et ton entrée sont conservés."
+    "title": "Bac à sable",
+    "intro": "Entraînement libre : écris le code Python que tu veux et exécute-le, sans tests. Ton code et ton entrée sont conservés."
   },
   "results": {
     "heading": "Sortie",
@@ -79,13 +79,13 @@
     "stderr": "Erreurs écrites dans stderr",
     "syntaxError": "Erreur de syntaxe",
     "syntaxErrorOnLine": "Erreur de syntaxe à la ligne {{line}}",
-    "runtimeError": "Erreur d'exécution : {{name}}",
-    "runtimeErrorOnLine": "Erreur d'exécution à la ligne {{line}} : {{name}}",
+    "runtimeError": "Erreur d'exécution : {{name}}",
+    "runtimeErrorOnLine": "Erreur d'exécution à la ligne {{line}} : {{name}}",
     "technicalDetails": "Détails techniques",
     "pythonMessagesNote": "Les messages de Python lui-même restent en anglais, exactement comme Python les affiche.",
-    "timeout": "Ton code a tourné trop longtemps (une boucle infinie ?). Python a été redémarré, ton code est conservé.",
+    "timeout": "Ton code a tourné trop longtemps (une boucle infinie?). Python a été redémarré, ton code est conservé.",
     "codeTooLarge": "Ton code dépasse 20 Ko. Raccourcis-le, s'il te plaît.",
-    "failed": "Un problème est survenu : {{message}}",
+    "failed": "Un problème est survenu : {{message}}",
     "duration": "Terminé en {{ms}} ms",
     "testsHeading": "Tests",
     "allPassed": "Tous les tests sont réussis.",
@@ -100,7 +100,7 @@
     "passed": "Réussi",
     "failedCase": "Échoué",
     "testLabel": "Test {{number}}",
-    "testLabelWithInput": "Test {{number}} (entrée : {{input}})",
+    "testLabelWithInput": "Test {{number}} (entrée : {{input}})",
     "hiddenTest": "Test caché {{number}}",
     "hiddenValue": "(caché)",
     "assertNotMet": "Faux",

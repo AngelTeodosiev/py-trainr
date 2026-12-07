@@ -1,15 +1,15 @@
 {
   "title": "Convertir d'un type à l'autre",
-  "theory": "Parfois, tu as une valeur d'un type mais il t'en faut un autre. `int(\"15\")` transforme le texte `\"15\"` en nombre entier `15`, `float(\"2.5\")` le transforme en nombre à virgule `2.5`, et `str(15)` retransforme le nombre en texte. C'est particulièrement important avec `input()` : cette fonction lit une ligne saisie par l'utilisateur et la renvoie **toujours** sous forme de texte, même si c'est un nombre. Pour calculer avec ce qui a été saisi, convertis-le d'abord avec `int()` ou `float()`.",
+  "theory": "Parfois, tu as une valeur d'un type mais il t'en faut un autre. `int(\"15\")` transforme le texte `\"15\"` en nombre entier `15`, `float(\"2.5\")` le transforme en nombre décimal `2.5`, et `str(15)` retransforme le nombre en texte. C'est particulièrement important avec `input()` : cette fonction lit une ligne saisie par l'utilisateur et la renvoie **toujours** sous forme de texte, même si c'est un nombre. Pour calculer avec ce qui a été saisi, convertis-le d'abord avec `int()` ou `float()`.",
   "example": {
     "code": "text = \"20\"\nnumber = int(text)\nprint(number + 5)\nprint(text + \"5\")\nprint(\"Total: \" + str(number))",
     "explanation": "`number + 5` additionne deux nombres et donne `25`, tandis que `text + \"5\"` colle deux textes et donne `205`. Sur la dernière ligne, `str(number)` transforme le nombre en texte pour pouvoir le coller à `\"Total: \"`."
   },
-  "task": "Le programme lit l'âge de l'utilisateur avec `input()`. Affiche l'âge qu'il aura dans 10 ans, sous la forme `In 10 years you will be 25` (s'il a saisi `15`).\n\nLe champ sous l'éditeur contient déjà `15`, pour que tu puisses essayer avec **Exécuter**. Essaie aussi avec un autre nombre : la vérification utilisera plusieurs âges différents.",
+  "task": "Le programme lit l'âge de l'utilisateur avec `input()`. Affiche l'âge qu'il aura dans 10 ans, sous la forme `In 10 years you will be 25` (s'il a saisi `15`).\n\nLe champ sous l'éditeur contient déjà `15`, pour que tu puisses essayer avec **Exécuter**. Essaie aussi avec un autre nombre : la vérification utilisera plusieurs âges différents.",
   "hints": [
     "`input()` renvoie du texte. Avant d'ajouter 10, transforme-le en nombre avec `int()`.",
     "Calcule `int(age) + 10`, et pour coller le résultat au texte avec `+`, retransforme-le en texte avec `str()`."
   ],
   "solutionExplanation": "`age` contient du texte, par exemple `\"15\"`. `int(age)` le transforme en nombre, donc `int(age) + 10` est une vraie addition et donne `25`. `str(...)` retransforme le résultat en texte pour pouvoir le coller à la phrase avec `+`.",
-  "whyItMatters": "Tout ce que l'utilisateur saisit arrive sous forme de texte : dans un formulaire web, dans un terminal, dans un fichier. La conversion est la première étape avant de le traiter."
+  "whyItMatters": "Tout ce que l'utilisateur saisit arrive sous forme de texte : dans un formulaire web, dans un terminal, dans un fichier. La conversion est la première étape avant de le traiter."
 }

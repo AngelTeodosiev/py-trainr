@@ -173,5 +173,6 @@ Everything else must match exactly (case and inner spaces matter).
   Code never changes between languages. Use the terms in `docs/glossary.md`.
 - When a text names a button, use that button's label in the same language (BG **Изпълни**,
   EN **Run**, FR **Exécuter**; see the glossary).
+- French texts follow the OQLF typography rules in `docs/glossary.md`; `npm run validate` checks them.
 - Prices are in euro (`12 €`). FR prose writes decimals with a comma (`10,5`); code and expected output
   stay as Python prints them (`10.5`).

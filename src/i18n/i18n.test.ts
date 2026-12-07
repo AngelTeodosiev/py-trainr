@@ -61,7 +61,8 @@ describe("interpolation and plurals", () => {
     fr: {
       failedOne: "1 test sur 3 a échoué.",
       failedTwo: "2 tests sur 3 ont échoué.",
-      position: "Module 1 : First steps · Leçon 2 sur 6",
+      // OQLF: a non-breaking space before the colon.
+      position: `Module 1${String.fromCharCode(0xa0)}: First steps · Leçon 2 sur 6`,
       progress: "3 / 12",
       ready: "Python est prêt (chargé en 4,9 s)",
     },

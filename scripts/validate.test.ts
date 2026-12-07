@@ -131,6 +131,16 @@ describe("npm run validate", () => {
     expect(output).toContain('"99-unknown" is not a module in course.json');
   });
 
+  it("rejects a normal space before a colon in French", () => {
+    const dir = copyContent();
+    edit(dir, "i18n/fr/ui.json", (ui) => {
+      (ui.home as Record<string, unknown>).continue = "Continuer : {{title}}";
+    });
+    const { code, output } = validate(dir);
+    expect(code).toBe(1);
+    expect(output).toContain("i18n/fr/ui.json: home.continue: use a non-breaking space");
+  });
+
   it("rejects invalid JSON", () => {
     const dir = copyContent();
     writeFileSync(join(dir, "course.json"), "{ not json");

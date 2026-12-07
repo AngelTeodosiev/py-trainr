@@ -7,6 +7,18 @@ may follow in code format.
 Python keywords, function names, error names and error messages are never translated
 (`print`, `input()`, `SyntaxError: '(' was never closed`).
 
+## French typography
+
+French texts follow the Quebec rules of the Office québécois de la langue française (OQLF):
+
+- a non-breaking space (U+00A0) before `:` → `Affiche : le texte`;
+- non-breaking spaces inside guillemets → `« oui »`;
+- no space before `;`, `?` and `!` → `Tu bloques? Regarde un indice.`
+
+Only prose follows these rules. Code, Python's output and i18next placeholders (`{{name}}`) stay as they
+are. `npm run validate` checks every `content/i18n/fr` file and fails on a break of any of these rules
+(`scripts/frenchTypography.mjs`); `fixTypography()` in the same file applies them.
+
 ## Course terms
 
 | BG | EN | FR | Note |
@@ -32,7 +44,7 @@ Python keywords, function names, error names and error messages are never transl
 | скоби | brackets (code: parentheses) | parenthèses | EN uses "brackets" in plain text |
 | число | number | nombre | |
 | цяло число (`int`) | integer (`int`), whole number | entier (`int`), nombre entier | |
-| дробно число (`float`) | decimal number (`float`) | nombre à virgule (`float`) | FR prose writes `10,5`; code and output stay `10.5` |
+| дробно число (`float`) | decimal number (`float`) | nombre décimal (`float`) | FR prose writes `10,5`; code and output stay `10.5` |
 | десетична точка | decimal point | point décimal | Python always uses a point |
 | събиране, изваждане, умножение, деление | addition, subtraction, multiplication, division | addition, soustraction, multiplication, division | |
 | ред на действията | order of operations | ordre des opérations | FR also "priorité des opérations" |
@@ -73,5 +85,5 @@ Python keywords, function names, error names and error messages are never transl
 | скрит тест | hidden test | test caché |
 | очаквано / получено | expected / actual | attendu / obtenu |
 | изход | output | sortie |
-| чернова (свободна практика) | scratchpad | brouillon |
+| чернова (свободна практика) | scratchpad | bac à sable (not *brouillon*, which could be mistaken for saved drafts) |
 | не е започнат / в процес / решен | not started / in progress / solved | pas commencée / en cours / réussie |

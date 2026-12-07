@@ -1,15 +1,15 @@
 {
   "title": "Le texte et les guillemets",
-  "theory": "En Python, le texte s'appelle une **chaîne de caractères** (`string`) : une suite de caractères entourée de guillemets. Tu peux utiliser des guillemets doubles `\"...\"` ou simples `'...'` : pour Python, c'est pareil. C'est pratique quand le texte lui-même contient des guillemets : `\"It's fine\"` ou `'She said \"hi\"'`. Tu peux « coller » deux chaînes avec le signe `+` : `\"Py\" + \"thon\"` donne `\"Python\"`. Ce collage s'appelle la **concaténation**.",
+  "theory": "En Python, le texte s'appelle une **chaîne de caractères** (`string`) : une suite de caractères entourée de guillemets. Tu peux utiliser des guillemets doubles `\"...\"` ou simples `'...'` : pour Python, c'est pareil. C'est pratique quand le texte lui-même contient des guillemets : `\"It's fine\"` ou `'She said \"hi\"'`. Tu peux « coller » deux chaînes avec le signe `+` : `\"Py\" + \"thon\"` donne `\"Python\"`. Ce collage s'appelle la **concaténation**.",
   "example": {
     "code": "print('He said \"Python is fun\"')\nprint(\"Py\" + \"thon\")",
     "explanation": "La première chaîne est entre guillemets simples, donc les guillemets doubles à l'intérieur s'affichent comme du texte ordinaire. La deuxième ligne colle `\"Py\"` et `\"thon\"` et affiche `Python`."
   },
-  "task": "Affiche sur deux lignes :\n\n1. `It's 5 o'clock` (le texte contient une apostrophe) ;\n2. le mot `sunflower`, obtenu en collant `\"sun\"` et `\"flower\"` avec `+`.",
+  "task": "Affiche sur deux lignes :\n\n1. `It's 5 o'clock` (le texte contient une apostrophe);\n2. le mot `sunflower`, obtenu en collant `\"sun\"` et `\"flower\"` avec `+`.",
   "hints": [
     "Si le texte contient une apostrophe `'`, entoure-le de guillemets doubles `\"`.",
     "`\"sun\" + \"flower\"` colle les deux chaînes l'une contre l'autre, sans espace."
   ],
   "solutionExplanation": "Les guillemets doubles permettent aux apostrophes de faire partie du texte. `+` réunit `\"sun\"` et `\"flower\"` en une seule chaîne, `sunflower`.",
-  "whyItMatters": "Presque toutes les données que les programmes traitent sont des chaînes : des noms, des e-mails, des adresses, des messages. Les assembler est l'une des opérations les plus courantes dans le code."
+  "whyItMatters": "Presque toutes les données que les programmes traitent sont des chaînes : des noms, des e-mails, des adresses, des messages. Les assembler est l'une des opérations les plus courantes dans le code."
 }
