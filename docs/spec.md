@@ -73,6 +73,9 @@ New terms are explained in plain words first, then named precisely.
 - Buttons: **Run**, **Check**, **Reset**, **Hint**.
 - Run executes and shows stdout/stderr. Check runs the tests.
 - Draft autosaves; Reset restores the starter code (with confirmation).
+- **Run** uses the stdin field under the editor. When a lesson opens, that field is pre-filled with the
+  lesson's `stdin`, and the learner may change it. **Check** always uses the stdin defined in the lesson
+  (or per case), never the field, so results are reproducible.
 
 ### 4.3 Feedback
 - Separate syntax errors, runtime errors and failed tests.
@@ -82,9 +85,11 @@ New terms are explained in plain words first, then named precisely.
 - After 2 failed checks: a non-intrusive "Stuck? See a hint" prompt.
 
 ### 4.4 Progress and backup
-- Per lesson: `status` (`not_started` | `in_progress` | `solved`), `attempts`, `hintsUsed`,
-  `solutionViewed`, `updatedAt`.
+- Per lesson: `status` (`not_started` | `in_progress` | `solved`), `attempts`, `failedChecks`,
+  `hintsUsed`, `solutionViewed`, `updatedAt`.
 - `in_progress` starts on the first Run or Check. `solved` = all tests passed once.
+- `attempts` counts every Check; `failedChecks` counts Checks that did not pass. Hints unlock when
+  `failedChecks ≥ 2`.
 - Export all local data to JSON; import with version and structure check and confirmation before overwrite.
 - Warn that the browser (especially iOS Safari) may clear local data; recommend export.
 
@@ -99,6 +104,9 @@ Main thread (React)
 Pyodide Web Worker
   Runtime · stdin/stdout/stderr redirect · test harness
 ```
+
+Pyodide follows Python's version numbering from the 314.x line (314.x = Python 3.14). The pinned
+version lives in `src/worker/pyodideVersion.ts`; see ADR 0001.
 
 ### 5.1 Worker protocol
 
@@ -133,7 +141,8 @@ The visualizer's `TRACE` messages are reserved for v1.x and must not be implemen
 - Worker starts loading Pyodide as soon as the app opens.
 - If the user presses Run before Pyodide is ready, show "Preparing Python…" and run automatically when ready.
 - Each run uses a fresh namespace (no leftover variables between runs).
-- Timeout per lesson (`timeoutMs`, default 2000). On expiry: terminate, message, new Worker, code kept.
+- Timeout per lesson (`timeoutMs`, default 2000) covers one whole Run or one whole Check (all cases
+  together), not each case. On expiry: terminate, message, new Worker, code kept.
 - Limits: code size 20 KB, captured output 64 KB (truncate with a note).
 
 ### 5.3 Security note
@@ -144,7 +153,7 @@ server. Hidden tests are visible to anyone who inspects the bundle — that is a
 
 | Key | Value |
 |---|---|
-| `progress:{lessonId}` | status, attempts, hintsUsed, solutionViewed, updatedAt |
+| `progress:{lessonId}` | status, attempts, failedChecks, hintsUsed, solutionViewed, updatedAt |
 | `draft:{lessonId}` | code, updatedAt |
 | `scratchpad` | code, stdin |
 | `settings` | language, theme (`system` \| `light` \| `dark`), editorFontSize |

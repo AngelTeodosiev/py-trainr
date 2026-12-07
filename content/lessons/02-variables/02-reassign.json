@@ -1,0 +1,11 @@
+{
+  "id": "02-variables/02-reassign",
+  "concept": "changing a variable's value",
+  "starterCode": "steps = 0\n\n# Walk 1: 1200 steps\n\n# Walk 2: 800 steps\n\n# Walk 3: 2500 steps\n",
+  "check": { "type": "output", "expected": "1200\n2000\n4500\n" },
+  "solution": "steps = 0\n\nsteps = steps + 1200\nprint(steps)\n\nsteps = steps + 800\nprint(steps)\n\nsteps += 2500\nprint(steps)\n",
+  "mistakes": [
+    "steps = 1200\nprint(steps)\nsteps = 800\nprint(steps)\nsteps = 2500\nprint(steps)\n",
+    "steps = 0\nsteps + 1200\nprint(steps)\nsteps + 800\nprint(steps)\nsteps + 2500\nprint(steps)\n"
+  ]
+}

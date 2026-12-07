@@ -1,0 +1,11 @@
+{
+  "id": "fixtures/custom-is-even",
+  "concept": "custom asserts with setup lines",
+  "starterCode": "def is_even(n):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "numbers = [4, 7, 0, -2]\nresults = [is_even(n) for n in numbers]\nassert is_even(4) is True, 'is_even(4) should be True'\nassert is_even(7) is False, 'is_even(7) should be False'\nassert results == [True, False, True, True], 'is_even should work for 0 and negative numbers'"
+  },
+  "solution": "def is_even(n):\n    return n % 2 == 0\n",
+  "mistakes": ["def is_even(n):\n    return n % 2\n", "def is_even(n):\n    print(n % 2 == 0)\n"]
+}

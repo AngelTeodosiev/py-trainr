@@ -36,6 +36,11 @@ export interface CheckCase {
   actual: string;
   passed: boolean;
   hidden: boolean;
+  /**
+   * Set for custom and class checks: "assert" is one assert of a custom test, "statement" is a
+   * line that must run without an error. Empty expected/actual texts are then filled by the UI.
+   */
+  kind?: "assert" | "statement";
 }
 
 export interface CheckResult extends RunResult {

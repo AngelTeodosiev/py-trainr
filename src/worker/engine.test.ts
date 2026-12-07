@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { FunctionCheck } from "../content/types";
 import {
-  checkFunction,
+  casePassed,
   checkOutput,
+  checkPython,
   runCode,
   type PythonBridge,
-  type RawFunctionRun,
+  type RawCase,
+  type RawCheckRun,
   type RawRun,
 } from "./engine";
 
@@ -24,42 +26,71 @@ const sqCheck: FunctionCheck = {
 function bridgeWith(overrides: Partial<PythonBridge>): PythonBridge {
   return {
     run: () => ({ stdout: "", stderr: "", error: null }),
-    callFunction: () => ({ stdout: "", stderr: "", error: null, calls: [] }),
+    check: () => ({ stdout: "", stderr: "", error: null, cases: [] }),
     ...overrides,
   };
 }
 
-/** Simulates the harness calling `fn` for each case. */
-function fakeCalls(fn: (x: number) => number): RawFunctionRun {
+/** Simulates the harness calling `fn` for each sq case. */
+function fakeCases(fn: (x: number) => number): RawCheckRun {
   return {
     stdout: "",
     stderr: "",
     error: null,
-    calls: sqCheck.cases.map((c) => {
+    cases: sqCheck.cases.map((c) => {
       const value = fn(c.args?.[0] as number);
       return {
         label: `sq(${String(c.args?.[0])})`,
+        expected: c.expected,
         expectedRepr: String(c.expected),
         actualRepr: String(value),
         raised: false,
         actual: value,
+        hidden: c.hidden ?? false,
       };
     }),
   };
 }
 
+describe("casePassed", () => {
+  const base: RawCase = {
+    label: "",
+    expectedRepr: "",
+    actualRepr: "",
+    raised: false,
+    hidden: false,
+  };
+
+  it("uses the harness verdict when there is one", () => {
+    expect(casePassed({ ...base, verdict: true })).toBe(true);
+    expect(casePassed({ ...base, verdict: false, expected: 1, actual: 1 })).toBe(false);
+  });
+
+  it("compares values, honouring expectedType", () => {
+    expect(
+      casePassed({ ...base, expected: [1, 2], actual: { $tuple: [1, 2] }, expectedType: "tuple" }),
+    ).toBe(true);
+    expect(casePassed({ ...base, expected: [1, 2], actual: { $tuple: [1, 2] } })).toBe(false);
+  });
+
+  it("fails a case that raised or has no value", () => {
+    expect(casePassed({ ...base, raised: true, expected: 1 })).toBe(false);
+    expect(casePassed({ ...base, expected: 1 })).toBe(false);
+  });
+});
+
 describe("function check", () => {
   it("passes when every case returns the expected value", () => {
-    const bridge = bridgeWith({ callFunction: () => fakeCalls((x) => x * x) });
-    const result = checkFunction(bridge, "code", sqCheck, "", clock);
+    const bridge = bridgeWith({ check: () => fakeCases((x) => x * x) });
+    const result = checkPython(bridge, "code", sqCheck, "", clock);
     expect(result.passed).toBe(true);
     expect(result.cases.map((c) => c.passed)).toEqual([true, true, true]);
     expect(result.cases[2]?.hidden).toBe(true);
   });
 
   it("reports Expected 9 / Actual 6 for x * 2", () => {
-    const bridge = bridgeWith({ callFunction: () => fakeCalls((x) => x * 2) });
-    const result = checkFunction(bridge, "code", sqCheck, "", clock);
+    const bridge = bridgeWith({ check: () => fakeCases((x) => x * 2) });
+    const result = checkPython(bridge, "code", sqCheck, "", clock);
     expect(result.passed).toBe(false);
     expect(result.cases[0]).toMatchObject({
       label: "sq(3)",
@@ -71,27 +102,8 @@ describe("function check", () => {
     expect(result.cases[2]?.passed).toBe(true);
   });
 
-  it("fails a case whose call raised", () => {
-    const raw = fakeCalls((x) => x * x);
-    raw.calls[1] = {
-      ...raw.calls[1]!,
-      raised: true,
-      actual: undefined,
-      actualRepr: "ValueError: bad",
-    };
-    const result = checkFunction(
-      bridgeWith({ callFunction: () => raw }),
-      "code",
-      sqCheck,
-      "",
-      clock,
-    );
-    expect(result.passed).toBe(false);
-    expect(result.cases[1]).toMatchObject({ passed: false, actual: "ValueError: bad" });
-  });
-
   it("fails without cases when the code itself has an error", () => {
-    const raw: RawFunctionRun = {
+    const raw: RawCheckRun = {
       stdout: "",
       stderr: "",
       error: {
@@ -101,23 +113,59 @@ describe("function check", () => {
         line: 1,
         traceback: "",
       },
-      calls: [],
+      cases: [],
     };
-    const result = checkFunction(
-      bridgeWith({ callFunction: () => raw }),
-      "code",
-      sqCheck,
-      "",
-      clock,
-    );
+    const result = checkPython(bridgeWith({ check: () => raw }), "code", sqCheck, "", clock);
     expect(result.passed).toBe(false);
     expect(result.cases).toEqual([]);
     expect(result.error).toMatchObject({ kind: "syntax", line: 1 });
   });
 
-  it("never passes a check with no cases", () => {
-    const empty: FunctionCheck = { type: "function", name: "sq", cases: [] };
-    const result = checkFunction(bridgeWith({}), "code", empty, "", clock);
+  it("fails when the harness returned fewer cases than configured", () => {
+    const raw = fakeCases((x) => x * x);
+    raw.cases.pop();
+    const result = checkPython(bridgeWith({ check: () => raw }), "code", sqCheck, "", clock);
+    expect(result.passed).toBe(false);
+  });
+});
+
+describe("custom check", () => {
+  it("passes on verdicts and keeps the case kind", () => {
+    const raw: RawCheckRun = {
+      stdout: "",
+      stderr: "",
+      error: null,
+      cases: [
+        {
+          label: "f(1) == 2",
+          expectedRepr: "f(1) == 2",
+          actualRepr: "f(1) == 2",
+          raised: false,
+          hidden: false,
+          verdict: true,
+          kind: "assert",
+        },
+      ],
+    };
+    const result = checkPython(
+      bridgeWith({ check: () => raw }),
+      "code",
+      { type: "custom", test: "assert f(1) == 2" },
+      "",
+      clock,
+    );
+    expect(result.passed).toBe(true);
+    expect(result.cases[0]?.kind).toBe("assert");
+  });
+
+  it("never passes with no cases", () => {
+    const result = checkPython(
+      bridgeWith({}),
+      "code",
+      { type: "custom", test: "x = 1" },
+      "",
+      clock,
+    );
     expect(result.passed).toBe(false);
   });
 });
@@ -146,6 +194,7 @@ describe("output check", () => {
     );
     expect(result.passed).toBe(true);
     expect(result.cases).toHaveLength(2);
+    expect(result.cases[0]?.label).toBe("Test 1 (input: Ana)");
   });
 
   it("uses the lesson stdin for a single expected output", () => {
@@ -158,6 +207,19 @@ describe("output check", () => {
       clock,
     );
     expect(result.passed).toBe(true);
+  });
+
+  it("shows the runtime error as the actual output of a case", () => {
+    const bridge = bridgeWith({
+      run: () => ({
+        stdout: "partial\n",
+        stderr: "",
+        error: { kind: "runtime", name: "ValueError", message: "bad", line: 1, traceback: "" },
+      }),
+    });
+    const result = checkOutput(bridge, "code", { type: "output", expected: "partial" }, "", clock);
+    expect(result.passed).toBe(false);
+    expect(result.cases[0]?.actual).toBe("partial\nValueError: bad");
   });
 
   it("stops at a syntax error", () => {

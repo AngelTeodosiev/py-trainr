@@ -1,0 +1,14 @@
+{
+  "id": "02-variables/03-types",
+  "concept": "int, float, str, bool and type()",
+  "starterCode": "year = 2026\nprice = 4.99\nis_open = True\ncode = \"2026\"\n\n# Print the type of each variable\n",
+  "check": {
+    "type": "output",
+    "expected": "<class 'int'>\n<class 'float'>\n<class 'bool'>\n<class 'str'>\n"
+  },
+  "solution": "year = 2026\nprice = 4.99\nis_open = True\ncode = \"2026\"\n\nprint(type(year))\nprint(type(price))\nprint(type(is_open))\nprint(type(code))\n",
+  "mistakes": [
+    "year = 2026\nprice = 4.99\nis_open = True\ncode = \"2026\"\n\nprint(type(\"year\"))\nprint(type(\"price\"))\nprint(type(\"is_open\"))\nprint(type(\"code\"))\n",
+    "year = 2026\nprice = 4.99\nis_open = True\ncode = \"2026\"\n\nprint(year)\nprint(price)\nprint(is_open)\nprint(code)\n"
+  ]
+}

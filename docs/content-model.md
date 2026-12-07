@@ -18,9 +18,11 @@ content/
   i18n/en/lessons/01-first-steps/01-hello.json
   i18n/fr/lessons/01-first-steps/01-hello.json
   i18n/<lang>/ui.json                           # interface strings
+  fixtures/<name>.json                          # test-only lessons, not in course.json
 ```
 
-Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`.
+Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`. Fixture id = `fixtures/<name>`;
+fixtures are reachable at `#/lesson/fixtures/<name>` and their text is optional.
 
 ## 2. course.json
 
@@ -55,7 +57,8 @@ Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`.
       { "args": [0], "expected": 0, "hidden": true }
     ]
   },
-  "solution": "def sq(x):\n    return x * x\n"
+  "solution": "def sq(x):\n    return x * x\n",
+  "mistakes": ["def sq(x):\n    return x * 2\n", "def sq(x):\n    print(x * x)\n"]
 }
 ```
 
@@ -68,6 +71,7 @@ Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`.
 | `stdin` | no | Fed to `input()`, lines separated by `\n` |
 | `check` | yes | See section 5 |
 | `solution` | yes | Reference solution; CI runs it and it must pass |
+| `mistakes` | no | Array of code strings, each a typical wrong answer; CI runs each and the check must reject it |
 
 ## 4. Translated lesson text
 
@@ -101,7 +105,12 @@ Multiple cases with different stdin:
 ```json
 { "type": "function", "name": "sq", "cases": [ { "args": [3], "expected": 9 } ] }
 ```
-Optional `kwargs` per case. Compared with `==`; floats with tolerance.
+Optional `kwargs` per case. Compared with `==`; floats with tolerance. JSON has no tuple or set, so a case may add
+`"expectedType": "tuple"` or `"expectedType": "set"` with `expected` written as a JSON array.
+`tuple`: the actual value must be a `tuple` and `list(actual)` must equal `expected`.
+`set`: the actual value must be a `set` (or `frozenset`) and equal `set(expected)`.
+Any other type (objects, `NaN`, ints beyond 2^53) → use a `class` or `custom` check.
+The same `expectedType` is allowed on `class` steps.
 
 ### 5.3 `class` — instantiate and call
 ```json
@@ -126,8 +135,13 @@ A step is either `{ "call": name, "args"?: [], "expected"?: any }` or `{ "attr":
 ```json
 { "type": "custom", "test": "assert is_even(4) is True, 'is_even(4) should be True'\nassert is_even(7) is False, 'is_even(7) should be False'" }
 ```
-The test runs after the user's code in the same namespace. Each failing `assert` message is shown as the
-"Expected" text. Use only when the other types cannot express the check.
+The test runs after the user's code in the same namespace, one top-level statement at a time:
+- each top-level `assert` is one test case; its message (or, without a message, its condition) is shown as
+  the "Expected" text, and every failing assert is reported, not only the first;
+- other top-level statements (setup such as `numbers = [4, 7]`) run in order so later asserts can use them;
+  they appear as a case only if they raise.
+
+Use only when the other types cannot express the check.
 
 ## 6. Output normalization (for `output`)
 

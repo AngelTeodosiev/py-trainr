@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "id": "01-first-steps",
+      "titleKey": "modules.firstSteps",
+      "lessons": [
+        "01-first-steps/01-hello",
+        "01-first-steps/02-print-many",
+        "01-first-steps/03-comments",
+        "01-first-steps/04-strings",
+        "01-first-steps/05-numbers",
+        "01-first-steps/06-errors"
+      ]
+    },
+    {
+      "id": "02-variables",
+      "titleKey": "modules.variables",
+      "lessons": [
+        "02-variables/01-variables",
+        "02-variables/02-reassign",
+        "02-variables/03-types",
+        "02-variables/04-convert"
+      ]
+    }
+  ]
+}

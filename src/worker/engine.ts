@@ -1,6 +1,13 @@
-// Run and check logic used inside the worker. Python itself is reached through
-// a small PythonBridge, so this module can be unit-tested without Pyodide.
-import type { CheckConfig, FunctionCheck, OutputCase, OutputCheck } from "../content/types";
+// Run and check logic used inside the worker (and by the content test in Node). Python itself
+// is reached through a small PythonBridge, so this module can be unit-tested without Pyodide.
+import type {
+  CheckConfig,
+  ExpectedType,
+  JsonValue,
+  OutputCase,
+  OutputCheck,
+  PythonCheck,
+} from "../content/types";
 import { outputsMatch } from "../checks/output";
 import { valuesEqual, type EncodedValue } from "../checks/values";
 import type { CheckCase, CheckResult, PythonError, RunResult } from "./protocol";
@@ -12,22 +19,29 @@ export interface RawRun {
   error: PythonError | null;
 }
 
-/** One call made by harness.py `ptr_call_function`. */
-export interface RawCall {
+/** One case reported by harness.py `ptr_check`. */
+export interface RawCase {
   label: string;
   expectedRepr: string;
   actualRepr: string;
   raised: boolean;
+  hidden: boolean;
+  /** Set when the harness decided pass/fail itself (custom asserts, class statements). */
+  verdict?: boolean;
+  kind?: "assert" | "statement";
+  /** Set for value comparisons. */
+  expected?: JsonValue;
+  expectedType?: ExpectedType;
   actual?: EncodedValue;
 }
 
-export interface RawFunctionRun extends RawRun {
-  calls: RawCall[];
+export interface RawCheckRun extends RawRun {
+  cases: RawCase[];
 }
 
 export interface PythonBridge {
   run(code: string, stdin: string): RawRun;
-  callFunction(code: string, stdin: string, check: FunctionCheck): RawFunctionRun;
+  check(code: string, stdin: string, check: PythonCheck): RawCheckRun;
 }
 
 type Clock = () => number;
@@ -55,37 +69,43 @@ export function checkCode(
   stdin = "",
   now: Clock,
 ): CheckResult {
-  return check.type === "function"
-    ? checkFunction(bridge, code, check, stdin, now)
-    : checkOutput(bridge, code, check, stdin, now);
+  return check.type === "output"
+    ? checkOutput(bridge, code, check, stdin, now)
+    : checkPython(bridge, code, check, stdin, now);
 }
 
-export function checkFunction(
+/** Decide one harness case: its own verdict, or a value comparison. */
+export function casePassed(raw: RawCase): boolean {
+  if (raw.verdict !== undefined) return raw.verdict;
+  if (raw.raised || raw.actual === undefined || raw.expected === undefined) return false;
+  return valuesEqual(raw.expected, raw.actual, raw.expectedType);
+}
+
+/** `function`, `class` and `custom` checks: the harness runs them, we decide pass/fail. */
+export function checkPython(
   bridge: PythonBridge,
   code: string,
-  check: FunctionCheck,
+  check: PythonCheck,
   stdin: string,
   now: Clock,
 ): CheckResult {
   const start = now();
-  const raw = bridge.callFunction(code, stdin, check);
-  const cases: CheckCase[] = raw.calls.map((call, index) => {
-    const config = check.cases[index];
-    const passed =
-      config !== undefined &&
-      !call.raised &&
-      call.actual !== undefined &&
-      valuesEqual(config.expected, call.actual);
-    return {
-      label: call.label,
-      expected: call.expectedRepr,
-      actual: call.actualRepr,
-      passed,
-      hidden: config?.hidden ?? false,
+  const raw = bridge.check(code, stdin, check);
+  const cases: CheckCase[] = raw.cases.map((c) => {
+    const result: CheckCase = {
+      label: c.label,
+      expected: c.expectedRepr,
+      actual: c.actualRepr,
+      passed: casePassed(c),
+      hidden: c.hidden,
     };
+    if (c.kind) result.kind = c.kind;
+    return result;
   });
   const base = toRunResult(raw, now() - start);
-  return { ...base, cases, passed: !base.error && allPassed(cases, check.cases.length) };
+  // A function check has exactly one case per configured case; others vary in count.
+  const complete = check.type !== "function" || cases.length === check.cases.length;
+  return { ...base, cases, passed: !base.error && complete && allPassed(cases) };
 }
 
 function outputCases(check: OutputCheck, lessonStdin: string): OutputCase[] {
@@ -94,9 +114,10 @@ function outputCases(check: OutputCheck, lessonStdin: string): OutputCase[] {
 }
 
 function describeError(error: PythonError): string {
-  return `${error.name}: ${error.message}`;
+  return error.message ? `${error.name}: ${error.message}` : error.name;
 }
 
+/** `output` check: run the code once per case with that case's stdin and compare stdout. */
 export function checkOutput(
   bridge: PythonBridge,
   code: string,
@@ -120,8 +141,11 @@ export function checkOutput(
     }
     firstError ??= raw.error;
     const actual = raw.error ? `${raw.stdout}${describeError(raw.error)}` : raw.stdout;
+    const input = caseStdin.trimEnd();
     cases.push({
-      label: caseStdin ? `Test ${index + 1} (input: ${caseStdin.trimEnd()})` : `Test ${index + 1}`,
+      label: input
+        ? `Test ${index + 1} (input: ${input.replace(/\n/g, " ⏎ ")})`
+        : `Test ${index + 1}`,
       expected: config.expected,
       actual,
       passed: !raw.error && outputsMatch(config.expected, raw.stdout),
@@ -133,9 +157,9 @@ export function checkOutput(
     { stdout: first?.stdout ?? "", stderr: first?.stderr ?? "", error: firstError },
     now() - start,
   );
-  return { ...summary, cases, passed: !summary.error && allPassed(cases, configs.length) };
+  return { ...summary, cases, passed: !summary.error && allPassed(cases) };
 }
 
-function allPassed(cases: CheckCase[], expectedCount: number): boolean {
-  return cases.length === expectedCount && expectedCount > 0 && cases.every((c) => c.passed);
+function allPassed(cases: CheckCase[]): boolean {
+  return cases.length > 0 && cases.every((c) => c.passed);
 }

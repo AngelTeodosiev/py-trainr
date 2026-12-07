@@ -1,0 +1,30 @@
+{
+  "id": "fixtures/class-counter",
+  "concept": "class with state",
+  "starterCode": "class Counter:\n    pass\n",
+  "check": {
+    "type": "class",
+    "name": "Counter",
+    "cases": [
+      {
+        "init": { "args": [5] },
+        "steps": [
+          { "call": "increment" },
+          { "call": "increment" },
+          { "attr": "value", "expected": 7 },
+          { "call": "as_pair", "expected": [5, 7], "expectedType": "tuple" }
+        ]
+      },
+      {
+        "init": { "kwargs": { "start": 0 } },
+        "steps": [{ "call": "increment", "expected": 1 }],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Counter:\n    def __init__(self, start):\n        self.start = start\n        self.value = start\n\n    def increment(self):\n        self.value += 1\n        return self.value\n\n    def as_pair(self):\n        return (self.start, self.value)\n",
+  "mistakes": [
+    "class Counter:\n    def __init__(self, start):\n        self.start = start\n        self.value = start\n\n    def increment(self):\n        self.value = self.value + 1\n        return self.value\n\n    def as_pair(self):\n        return [self.start, self.value]\n",
+    "class Counter:\n    def __init__(self, start):\n        self.start = start\n        self.value = 0\n\n    def increment(self):\n        self.value += 1\n        return self.value\n\n    def as_pair(self):\n        return (self.start, self.value)\n"
+  ]
+}

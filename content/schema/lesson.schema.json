@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://py-trainr/schema/lesson.schema.json",
+  "title": "Lesson: language-neutral part",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "concept", "starterCode", "check", "solution"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "description": "<module>/<lesson>, or fixtures/<name> for test-only fixtures. Must match the file path.",
+      "type": "string",
+      "pattern": "^(\\d{2}-[a-z0-9-]+/\\d{2}-[a-z0-9-]+|fixtures/[a-z0-9-]+)$"
+    },
+    "concept": { "type": "string", "minLength": 1 },
+    "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 30000 },
+    "starterCode": { "type": "string" },
+    "stdin": { "type": "string" },
+    "check": { "$ref": "#/$defs/check" },
+    "solution": { "type": "string", "minLength": 1 },
+    "mistakes": {
+      "description": "Typical wrong answers; the check must reject each of them.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "check": {
+      "oneOf": [
+        { "$ref": "#/$defs/outputCheck" },
+        { "$ref": "#/$defs/functionCheck" },
+        { "$ref": "#/$defs/classCheck" },
+        { "$ref": "#/$defs/customCheck" }
+      ]
+    },
+    "outputCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "output" },
+        "expected": { "type": "string" },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["expected"],
+            "properties": {
+              "stdin": { "type": "string" },
+              "expected": { "type": "string" },
+              "hidden": { "type": "boolean" }
+            }
+          }
+        }
+      },
+      "oneOf": [{ "required": ["expected"] }, { "required": ["cases"] }]
+    },
+    "args": { "type": "array" },
+    "kwargs": { "type": "object" },
+    "expectedType": { "enum": ["tuple", "set"] },
+    "typedExpectation": {
+      "description": "With expectedType, expected must be written as a JSON array.",
+      "type": "object",
+      "if": { "type": "object", "required": ["expectedType"] },
+      "then": { "type": "object", "properties": { "expected": { "type": "array" } } }
+    },
+    "functionCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name", "cases"],
+      "properties": {
+        "type": { "const": "function" },
+        "name": { "$ref": "#/$defs/identifier" },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["expected"],
+            "properties": {
+              "args": { "$ref": "#/$defs/args" },
+              "kwargs": { "$ref": "#/$defs/kwargs" },
+              "expected": true,
+              "expectedType": { "$ref": "#/$defs/expectedType" },
+              "hidden": { "type": "boolean" }
+            },
+            "$ref": "#/$defs/typedExpectation"
+          }
+        }
+      }
+    },
+    "classCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name", "cases"],
+      "properties": {
+        "type": { "const": "class" },
+        "name": { "$ref": "#/$defs/identifier" },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["steps"],
+            "properties": {
+              "init": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "args": { "$ref": "#/$defs/args" },
+                  "kwargs": { "$ref": "#/$defs/kwargs" }
+                }
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "oneOf": [{ "$ref": "#/$defs/callStep" }, { "$ref": "#/$defs/attrStep" }]
+                }
+              },
+              "hidden": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "callStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["call"],
+      "properties": {
+        "call": { "$ref": "#/$defs/identifier" },
+        "args": { "$ref": "#/$defs/args" },
+        "kwargs": { "$ref": "#/$defs/kwargs" },
+        "expected": true,
+        "expectedType": { "$ref": "#/$defs/expectedType" }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/typedExpectation" },
+        {
+          "if": { "type": "object", "required": ["expectedType"] },
+          "then": { "type": "object", "required": ["expected"] }
+        }
+      ]
+    },
+    "attrStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attr", "expected"],
+      "properties": {
+        "attr": { "$ref": "#/$defs/identifier" },
+        "expected": true,
+        "expectedType": { "$ref": "#/$defs/expectedType" }
+      },
+      "$ref": "#/$defs/typedExpectation"
+    },
+    "customCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "test"],
+      "properties": {
+        "type": { "const": "custom" },
+        "test": { "type": "string", "minLength": 1 }
+      }
+    },
+    "identifier": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" }
+  }
+}

@@ -1,21 +1,61 @@
-import lessonText from "../content/i18n/en/lessons/06-functions/03-return.json";
-import lessonData from "../content/lessons/06-functions/03-return.json";
-import type { Lesson } from "./content/types";
+import { useCallback, useEffect, useState } from "react";
+import { useRoute } from "./app/router";
+import { courseLessonIds, loadLessonTitles } from "./content/loader";
 import { LessonPage } from "./features/lesson/LessonPage";
+import { Drawer } from "./features/navigation/Drawer";
+import { HomePage } from "./features/navigation/HomePage";
+import { appStore } from "./features/progress/store";
 import { PythonStatus } from "./features/python/PythonStatus";
+import { ScratchpadPage } from "./features/scratchpad/ScratchpadPage";
 import { strings } from "./strings";
 
-// Phase 1: a single hard-coded lesson. The lesson engine arrives in Phase 2.
-const lesson = lessonData as Lesson;
-
 export function App() {
+  const route = useRoute();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [titles, setTitles] = useState<Record<string, string>>({});
+  // Pages render only after stored progress is in memory, so an early Run or Check
+  // never overwrites saved progress with an empty record.
+  const [progressLoaded, setProgressLoaded] = useState(false);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+
+  useEffect(() => {
+    void loadLessonTitles().then(setTitles);
+    void appStore.loadProgress(courseLessonIds).finally(() => setProgressLoaded(true));
+  }, []);
+
   return (
     <>
       <header className="app-bar">
-        <span className="app-name">{strings.appName}</span>
+        <button
+          type="button"
+          className="menu-button"
+          onClick={() => setDrawerOpen(true)}
+          aria-label={strings.nav.openMenu}
+          aria-expanded={drawerOpen}
+          aria-controls="course-drawer"
+        >
+          ☰
+        </button>
+        <a className="app-name" href="#/">
+          {strings.appName}
+        </a>
         <PythonStatus />
       </header>
-      <LessonPage lesson={lesson} text={lessonText} />
+      <Drawer open={drawerOpen} onClose={closeDrawer} route={route} titles={titles} />
+      {progressLoaded && (
+        <>
+          {route.name === "home" && (
+            <HomePage titles={titles} onOpenCourse={() => setDrawerOpen(true)} />
+          )}
+          {route.name === "lesson" && <LessonPage key={route.id} id={route.id} />}
+          {route.name === "scratchpad" && <ScratchpadPage />}
+          {route.name === "notFound" && (
+            <main className="page">
+              <p className="message message--error">{strings.lesson.notFound}</p>
+            </main>
+          )}
+        </>
+      )}
     </>
   );
 }

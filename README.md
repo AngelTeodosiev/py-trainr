@@ -4,7 +4,8 @@ Learn Python from zero to just past OOP with short lessons and small exercises t
 automatically. Python runs entirely in your browser (Pyodide in a Web Worker); there is no backend
 and no account.
 
-**Status:** Phase 1, proof of concept: one lesson, Run and Check, timeouts.
+**Status:** Phase 2, lesson engine: 10 lessons (texts in Bulgarian, interface in English), hints,
+progress and drafts saved in the browser, scratchpad.
 Live demo: https://angelteodosiev.github.io/py-trainr/
 
 ## Run locally
@@ -31,7 +32,10 @@ npm run lint         # ESLint + Prettier check
 - `src/worker/`: the Pyodide worker, its typed message protocol and the main-thread runner
   (queueing, timeout, restart). See `docs/adr/0001-pyodide-in-worker.md`.
 - `src/checks/`: output and return-value comparison.
-- `content/`: lessons as data (language-neutral JSON plus translated text).
+- `src/features/`: lesson page, editor, results, progress (IndexedDB), navigation, scratchpad.
+- `content/`: lessons as data (language-neutral JSON plus translated text), JSON Schemas, test fixtures.
+  `npm run validate` checks every file; `npm test` runs every lesson in real Python. See
+  `docs/adr/0002-lesson-engine.md`.
 - `docs/`: product spec, UX, content model, task descriptions.
 
 ## License

@@ -1,7 +1,10 @@
 # Py-TrainR execution harness.
-# Loaded once into the Pyodide runtime by the worker. Every public function
-# takes plain strings and returns a JSON string, so no Python proxies leak
-# into JavaScript.
+# Loaded once into the Pyodide runtime (the worker, and Node in the content test).
+# Every public function takes plain strings and returns a JSON string, so no
+# Python proxies leak into JavaScript. Pass/fail of compared values is decided
+# on the TypeScript side (src/worker/engine.ts); this file only runs code and
+# reports what happened.
+import ast
 import builtins
 import io
 import json
@@ -11,6 +14,7 @@ import sys
 import traceback
 
 _FILENAME = "<main>"
+_TEST_FILENAME = "<test>"
 _MAX_OUTPUT = 64 * 1024  # characters, see docs/spec.md 5.2
 _TRUNCATED_NOTE = "\n[Output truncated: more than 64 KB]\n"
 _MAX_REPR = 1000
@@ -74,6 +78,11 @@ def _short_repr(value):
     return text if len(text) <= _MAX_REPR else text[:_MAX_REPR] + "..."
 
 
+def _describe(error):
+    message = str(error)
+    return f"{type(error).__name__}: {message}" if message else type(error).__name__
+
+
 def _syntax_error(error):
     return {
         "kind": "syntax",
@@ -100,10 +109,14 @@ def _runtime_error(error):
     }
 
 
+def _register_source(filename, code):
+    # Lets tracebacks show the offending line.
+    linecache.cache[filename] = (len(code), None, code.splitlines(True), filename)
+
+
 def _execute(code):
     """Compile and run code in a fresh namespace. Returns (namespace, error)."""
-    # Registering the source lets tracebacks show the offending line.
-    linecache.cache[_FILENAME] = (len(code), None, code.splitlines(True), _FILENAME)
+    _register_source(_FILENAME, code)
     try:
         compiled = compile(code, _FILENAME, "exec")
     except SyntaxError as error:  # includes IndentationError
@@ -120,12 +133,13 @@ def _execute(code):
 
 
 def _encode(value, depth=0):
-    """Turn a return value into JSON the main thread can compare.
+    """Turn a value into JSON the main thread can compare.
 
-    Values JSON cannot represent faithfully (tuples, sets, objects, NaN,
-    very large ints) become {"$opaque": repr} and never equal a JSON
-    expected value. Dicts with string keys are tagged so they are not
-    confused with the tags themselves.
+    Tuples and sets are tagged ($tuple, $set) so they never equal a plain
+    list unless the lesson asks for that type with expectedType. Dicts with
+    string keys are tagged ($dict). Anything JSON cannot represent
+    faithfully (objects, NaN, very large ints) becomes {"$opaque": repr}
+    and never equals an expected value.
     """
     if depth > 50:
         return {"$opaque": _short_repr(value)}
@@ -137,15 +151,192 @@ def _encode(value, depth=0):
         return value if math.isfinite(value) else {"$opaque": _short_repr(value)}
     if isinstance(value, list):
         return [_encode(item, depth + 1) for item in value]
+    if isinstance(value, tuple):
+        return {"$tuple": [_encode(item, depth + 1) for item in value]}
+    if isinstance(value, (set, frozenset)):
+        return {"$set": [_encode(item, depth + 1) for item in value]}
     if isinstance(value, dict) and all(isinstance(key, str) for key in value):
         return {"$dict": {key: _encode(item, depth + 1) for key, item in value.items()}}
     return {"$opaque": _short_repr(value)}
 
 
-def _call_label(name, args, kwargs):
+def _expected_repr(expected, expected_type):
+    """Show the expected value the way Python would print it."""
+    try:
+        if expected_type == "tuple":
+            return _short_repr(tuple(expected))
+        if expected_type == "set":
+            return _short_repr(set(expected)) if expected else "set()"
+    except TypeError:  # e.g. a set of lists
+        pass
+    return _short_repr(expected)
+
+
+def _args_text(args, kwargs):
     parts = [_short_repr(arg) for arg in args]
     parts += [f"{key}={_short_repr(val)}" for key, val in kwargs.items()]
-    return f"{name}({', '.join(parts)})"
+    return ", ".join(parts)
+
+
+def _value_case(label, spec, call, hidden):
+    """Run call() and describe the result for comparison with spec["expected"]."""
+    case = {
+        "label": label,
+        "expected": spec["expected"],
+        "expectedRepr": _expected_repr(spec["expected"], spec.get("expectedType")),
+        "hidden": hidden,
+    }
+    if "expectedType" in spec:
+        case["expectedType"] = spec["expectedType"]
+    try:
+        value = call()
+    except BaseException as error:
+        case.update(raised=True, actualRepr=_describe(error))
+    else:
+        case.update(raised=False, actual=_encode(value), actualRepr=_short_repr(value))
+    return case
+
+
+def _verdict_case(label, passed, expected_repr, actual_repr, kind, hidden=False):
+    """A case whose pass/fail is decided here (no value comparison)."""
+    return {
+        "label": label,
+        "verdict": passed,
+        "expectedRepr": expected_repr,
+        "actualRepr": actual_repr,
+        "raised": False,
+        "kind": kind,
+        "hidden": hidden,
+    }
+
+
+def _missing(namespace, name, want_class):
+    obj = namespace.get(name)
+    if obj is None:
+        return f"NameError: name '{name}' is not defined"
+    if want_class and not isinstance(obj, type):
+        return f"TypeError: '{name}' is not a class"
+    if not want_class and not callable(obj):
+        return f"TypeError: '{name}' is not a function"
+    return None
+
+
+def _check_function(namespace, check):
+    name = check["name"]
+    problem = _missing(namespace, name, want_class=False)
+    function = namespace.get(name)
+    cases = []
+    for spec in check["cases"]:
+        args = spec.get("args", [])
+        kwargs = spec.get("kwargs", {})
+        label = f"{name}({_args_text(args, kwargs)})"
+        hidden = bool(spec.get("hidden", False))
+        if problem:
+            case = _value_case(label, spec, lambda: None, hidden)
+            case.update(raised=True, actualRepr=problem)
+            case.pop("actual", None)
+        else:
+            case = _value_case(label, spec, lambda: function(*args, **kwargs), hidden)
+        cases.append(case)
+    return cases
+
+
+def _check_class(namespace, check):
+    name = check["name"]
+    problem = _missing(namespace, name, want_class=True)
+    cls = namespace.get(name)
+    cases = []
+    for spec in check["cases"]:
+        hidden = bool(spec.get("hidden", False))
+        init = spec.get("init", {})
+        init_args = init.get("args", [])
+        init_kwargs = init.get("kwargs", {})
+        history = [f"obj = {name}({_args_text(init_args, init_kwargs)})"]
+        if problem:
+            cases.append(_verdict_case(history[0], False, "", problem, "statement", hidden))
+            continue
+        try:
+            obj = cls(*init_args, **init_kwargs)
+        except BaseException as error:
+            cases.append(_verdict_case(history[0], False, "", _describe(error), "statement", hidden))
+            continue
+
+        checked = False
+        for step in spec["steps"]:
+            if "attr" in step:
+                attr = step["attr"]
+                history.append(f"obj.{attr}")
+                call = lambda attr=attr: getattr(obj, attr)
+            else:
+                method = step["call"]
+                step_args = step.get("args", [])
+                step_kwargs = step.get("kwargs", {})
+                history.append(f"obj.{method}({_args_text(step_args, step_kwargs)})")
+                call = lambda m=method, a=step_args, k=step_kwargs: getattr(obj, m)(*a, **k)
+            label = "; ".join(history)
+
+            if "expected" in step:
+                case = _value_case(label, step, call, hidden)
+                cases.append(case)
+                checked = True
+                if case["raised"]:
+                    break
+                continue
+            # A step without `expected` must simply run without an error.
+            try:
+                call()
+            except BaseException as error:
+                cases.append(_verdict_case(label, False, "", _describe(error), "statement", hidden))
+                checked = True
+                break
+        if not checked:
+            cases.append(_verdict_case("; ".join(history), True, "", "", "statement", hidden))
+    return cases
+
+
+def _check_custom(namespace, check):
+    """Run the test after the user's code, statement by statement.
+
+    Each top-level assert is one case. Other top-level statements (setup such
+    as `numbers = [...]`) run in order in the same namespace so later asserts
+    can use them; they become a case only if they raise.
+    """
+    test = check["test"]
+    _register_source(_TEST_FILENAME, test)
+    tree = ast.parse(test, _TEST_FILENAME)
+    cases = []
+    for statement in tree.body:
+        source = ast.get_source_segment(test, statement) or ast.unparse(statement)
+        compiled = compile(ast.Module(body=[statement], type_ignores=[]), _TEST_FILENAME, "exec")
+        is_assert = isinstance(statement, ast.Assert)
+        if is_assert:
+            label = ast.get_source_segment(test, statement.test) or ast.unparse(statement.test)
+            message = None
+            if statement.msg is not None:
+                try:
+                    message = str(eval(compile(ast.Expression(statement.msg), _TEST_FILENAME, "eval"), namespace))
+                except BaseException:
+                    message = ast.unparse(statement.msg)
+            expected = message if message is not None else label
+        try:
+            exec(compiled, namespace)
+        except AssertionError:
+            if is_assert:
+                cases.append(_verdict_case(label, False, expected, "", "assert"))
+            else:
+                cases.append(_verdict_case(source, False, "", "AssertionError", "statement"))
+        except BaseException as error:
+            label_or_source = label if is_assert else source
+            expected_text = expected if is_assert else ""
+            kind = "assert" if is_assert else "statement"
+            cases.append(_verdict_case(label_or_source, False, expected_text, _describe(error), kind))
+        else:
+            if is_assert:
+                cases.append(_verdict_case(label, True, expected, expected, "assert"))
+    return cases
+
+
+_CHECKERS = {"function": _check_function, "class": _check_class, "custom": _check_custom}
 
 
 def ptr_run(code, stdin):
@@ -157,49 +348,25 @@ def ptr_run(code, stdin):
     )
 
 
-def ptr_call_function(code, stdin, check_json):
-    """Run code, then call the checked function once per case.
+def ptr_check(code, stdin, check_json):
+    """Run code, then evaluate a function, class or custom check.
 
-    Returns JSON: {stdout, stderr, error, calls}. Each call has label,
-    expectedRepr, actualRepr, raised and, when it returned, the encoded
-    actual value. Pass/fail is decided on the main-thread side.
+    Returns JSON: {stdout, stderr, error, cases}. Each case has label,
+    expectedRepr, actualRepr, raised, hidden and either a `verdict` (decided
+    here) or `expected` / `expectedType` / `actual` for the main thread to
+    compare.
     """
     check = json.loads(check_json)
-    name = check["name"]
-    calls = []
+    cases = []
     with _Redirect(stdin) as streams:
         namespace, error = _execute(code)
         if error is None:
-            function = namespace.get(name)
-            for case in check["cases"]:
-                args = case.get("args", [])
-                kwargs = case.get("kwargs", {})
-                call = {
-                    "label": _call_label(name, args, kwargs),
-                    "expectedRepr": _short_repr(case["expected"]),
-                }
-                if function is None:
-                    call.update(raised=True, actualRepr=f"NameError: name '{name}' is not defined")
-                elif not callable(function):
-                    call.update(raised=True, actualRepr=f"TypeError: '{name}' is not a function")
-                else:
-                    try:
-                        value = function(*args, **kwargs)
-                    except BaseException as call_error:
-                        call.update(
-                            raised=True,
-                            actualRepr=f"{type(call_error).__name__}: {call_error}",
-                        )
-                    else:
-                        call.update(
-                            raised=False, actual=_encode(value), actualRepr=_short_repr(value)
-                        )
-                calls.append(call)
+            cases = _CHECKERS[check["type"]](namespace, check)
     return json.dumps(
         {
             "stdout": streams.out.getvalue(),
             "stderr": streams.err.getvalue(),
             "error": error,
-            "calls": calls,
+            "cases": cases,
         }
     )

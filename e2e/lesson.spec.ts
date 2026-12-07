@@ -1,20 +1,8 @@
+// Phase 1 acceptance tests, now on the fixture lesson that replaced the Phase 1 page.
 import { expect, test, type Page } from "@playwright/test";
+import { check, openLesson as open, run, setCode } from "./helpers";
 
-async function openLesson(page: Page) {
-  await page.goto("./");
-  await expect(page.getByRole("status")).toContainText("Python ready", { timeout: 60_000 });
-}
-
-/** Replace the editor content. insertText avoids auto-indent and bracket closing. */
-async function setCode(page: Page, code: string) {
-  const editor = page.locator(".cm-content");
-  await editor.click();
-  await page.keyboard.press("ControlOrMeta+A");
-  await page.keyboard.insertText(code);
-}
-
-const run = (page: Page) => page.getByRole("button", { name: "Run" }).click();
-const check = (page: Page) => page.getByRole("button", { name: "Check" }).click();
+const openLesson = (page: Page) => open(page, "fixtures/function-return");
 
 test("edit, run and check the sq lesson until it passes", async ({ page }) => {
   await openLesson(page);

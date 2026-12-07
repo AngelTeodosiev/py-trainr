@@ -1,0 +1,12 @@
+{
+  "id": "01-first-steps/06-errors",
+  "concept": "reading an error message, fixing a SyntaxError",
+  "starterCode": "print(\"Python\"\nprint(\"is\")\nprint(\"fun)\n",
+  "check": { "type": "output", "expected": "Python\nis\nfun\n" },
+  "solution": "print(\"Python\")\nprint(\"is\")\nprint(\"fun\")\n",
+  "mistakes": [
+    "print(\"Python\")\nprint(\"is\")\nprint(\"fun)\n",
+    "print(\"Python\"\nprint(\"is\")\nprint(\"fun\")\n",
+    "print(\"Python\")\nprint(\"is\")\nprint(\"fun)\")\n"
+  ]
+}
