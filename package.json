@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "validate": "node scripts/validate.mjs",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.2.1",
