@@ -1,16 +1,25 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRoute } from "./app/router";
 import { courseLessonIds, loadLessonTitles } from "./content/loader";
-import { LessonPage } from "./features/lesson/LessonPage";
 import { Drawer } from "./features/navigation/Drawer";
 import { HomePage } from "./features/navigation/HomePage";
 import { appStore } from "./features/progress/store";
 import { NetworkStatus } from "./features/pwa/NetworkStatus";
 import { UpdateBanner } from "./features/pwa/UpdateBanner";
 import { PythonStatus } from "./features/python/PythonStatus";
-import { ScratchpadPage } from "./features/scratchpad/ScratchpadPage";
 import { LanguageSwitcher, useLanguage } from "./i18n/LanguageSwitcher";
+
+// The lesson page and the scratchpad bring CodeMirror, markdown-it and Shiki. They load on
+// first use, so the home page stays small.
+const LessonPage = lazy(() =>
+  import("./features/lesson/LessonPage").then((module) => ({ default: module.LessonPage })),
+);
+const ScratchpadPage = lazy(() =>
+  import("./features/scratchpad/ScratchpadPage").then((module) => ({
+    default: module.ScratchpadPage,
+  })),
+);
 
 export function App() {
   const { t } = useTranslation();
@@ -63,7 +72,7 @@ export function App() {
       <UpdateBanner />
       <Drawer open={drawerOpen} onClose={closeDrawer} route={route} titles={titles} />
       {progressLoaded && (
-        <>
+        <Suspense fallback={<p className="page muted">{t("lesson.loading")}</p>}>
           {route.name === "home" && (
             <HomePage titles={titles} onOpenCourse={() => setDrawerOpen(true)} />
           )}
@@ -74,7 +83,7 @@ export function App() {
               <p className="message message--error">{t("lesson.notFound")}</p>
             </main>
           )}
-        </>
+        </Suspense>
       )}
     </>
   );
