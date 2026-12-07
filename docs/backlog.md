@@ -7,6 +7,7 @@ a target phase. Move an item into a task file in `docs/tasks/` when its phase st
 |---|---|---|
 | Source-aware checks | For lessons where *how* matters (must use a variable; must comment a line out rather than delete it), a check needs to see the learner's source code, not only its output. | After Phase 4 |
 | Dark code theme | Shiki's dark theme is loaded but not active. Switch it with the app theme. | Phase 4b |
+| `npm audit` warnings from `workbox-build` | `glob` and `minimatch` (moderate) come in through `vite-plugin-pwa` → `workbox-build` and run only at build time; nothing reaches the shipped app. `npm audit fix --force` would downgrade `vite-plugin-pwa`. Check again at the next dependency update. | Next dependency update |
 | Update banner end-to-end | Playwright cannot intercept the browser's request for a new `sw.js`, so the "new version" flow has unit tests only and is checked by hand after a deploy (ADR 0004). | When Playwright supports it |
 
 ## Done
