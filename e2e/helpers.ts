@@ -18,7 +18,9 @@ export async function setCode(page: Page, code: string) {
   const editor = page.locator(".cm-content");
   await editor.click();
   await page.keyboard.press("ControlOrMeta+A");
-  await page.keyboard.insertText(code);
+  // Firefox rejects insertText(""), so an empty editor is made by deleting the selection.
+  if (code === "") await page.keyboard.press("Backspace");
+  else await page.keyboard.insertText(code);
 }
 
 export const run = (page: Page) => page.getByTestId("run").click();
