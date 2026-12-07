@@ -42,10 +42,20 @@
     "loading": "Chargement de la leçon…",
     "notFound": "Cette leçon n'existe pas.",
     "analogyHeading": "Imagine que…",
-    "exampleHeading": "Exemple",
+    "exampleHeading": "Exemple — lecture seule",
     "taskHeading": "Exercice",
     "whyItMattersHeading": "Pourquoi c'est utile",
-    "fixtureTitle": "Leçon de test : {{id}}"
+    "fixtureTitle": "Leçon de test : {{id}}",
+    "runExample": "Exécuter l'exemple",
+    "exampleOutput": "Sortie de l'exemple",
+    "goToCode": "Aller au code",
+    "tabsLabel": "Parties de la leçon",
+    "tab": {
+      "lesson": "Leçon",
+      "code": "Code",
+      "result": "Résultat"
+    },
+    "newResult": "nouveau résultat"
   },
   "editor": {
     "label": "Éditeur de code Python",
@@ -54,7 +64,10 @@
     "reset": "Réinitialiser",
     "resetConfirm": "Revenir au code de départ? Tes modifications dans cette leçon seront perdues.",
     "running": "Exécution…",
-    "stdinLabel": "Entrée pour input() (une ligne par appel)"
+    "stdinLabel": "Entrée pour input() (une ligne par appel)",
+    "keyHelperLabel": "Insérer des symboles",
+    "insertIndent": "Insérer 4 espaces",
+    "insertChar": "Insérer {{char}}"
   },
   "hints": {
     "button": "Indice {{next}}/{{total}}",

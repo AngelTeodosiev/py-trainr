@@ -42,10 +42,20 @@
     "loading": "Урокът се зарежда…",
     "notFound": "Такъв урок няма.",
     "analogyHeading": "Представи си го така",
-    "exampleHeading": "Пример",
+    "exampleHeading": "Пример — само за четене",
     "taskHeading": "Задача",
     "whyItMattersHeading": "Защо е важно",
-    "fixtureTitle": "Тестов урок: {{id}}"
+    "fixtureTitle": "Тестов урок: {{id}}",
+    "runExample": "Изпълни примера",
+    "exampleOutput": "Изход от примера",
+    "goToCode": "Към кода",
+    "tabsLabel": "Части на урока",
+    "tab": {
+      "lesson": "Урок",
+      "code": "Код",
+      "result": "Резултат"
+    },
+    "newResult": "нов резултат"
   },
   "editor": {
     "label": "Редактор за код на Python",
@@ -54,7 +64,10 @@
     "reset": "Отначало",
     "resetConfirm": "Да върна ли началния код? Промените ти в този урок ще се изгубят.",
     "running": "Изпълнява се…",
-    "stdinLabel": "Вход за input() (по един ред за всяко извикване)"
+    "stdinLabel": "Вход за input() (по един ред за всяко извикване)",
+    "keyHelperLabel": "Вмъкване на символи",
+    "insertIndent": "Вмъкни 4 интервала",
+    "insertChar": "Вмъкни {{char}}"
   },
   "hints": {
     "button": "Подсказка {{next}}/{{total}}",

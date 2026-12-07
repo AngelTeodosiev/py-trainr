@@ -4,7 +4,9 @@ import { hrefFor, navigate } from "../../app/router";
 import { lessonPosition, moduleTitle } from "../../content/loader";
 import type { Lesson, LessonText } from "../../content/types";
 import { useLanguage } from "../../i18n/LanguageSwitcher";
-import { CodeEditor } from "../editor/CodeEditor";
+import { useKeyboardInset, useMediaQuery, MOBILE_QUERY } from "../../app/viewport";
+import { CodeEditor, type EditorHandle } from "../editor/CodeEditor";
+import { KeyHelperBar } from "../editor/KeyHelperBar";
 import { useDebounced } from "../editor/useDebounced";
 import {
   afterCheck,
@@ -19,9 +21,13 @@ import { appStore, useProgressVersion } from "../progress/store";
 import { pythonRunner } from "../python/pythonRunner";
 import { useRunAction } from "../python/useRunAction";
 import { ResultsPanel } from "../results/ResultsPanel";
+import { ExampleBlock } from "./ExampleBlock";
 import { CodeBlock, Markdown } from "./Markdown";
 
 const DRAFT_SAVE_DELAY_MS = 500;
+
+const TABS = ["lesson", "code", "result"] as const;
+type Tab = (typeof TABS)[number];
 
 interface Props {
   lesson: Lesson;
@@ -60,9 +66,31 @@ export function LessonView({ lesson, text, initialCode }: Props) {
     [saveDraft],
   );
 
+  // Phone layout: Lesson | Code | Result tabs (docs/ux.md §6).
+  const mobile = useMediaQuery(MOBILE_QUERY);
+  const [tab, setTabState] = useState<Tab>("lesson");
+  const [newResult, setNewResult] = useState(false);
+  const [editorFocused, setEditorFocused] = useState(false);
+  const editorHandle = useRef<EditorHandle>(null);
+  const keyboardInset = useKeyboardInset();
+  const tabIds = useId();
+  const setTab = (name: Tab) => {
+    setTabState(name);
+    if (name === "result") setNewResult(false);
+  };
+  const panelProps = (name: Tab) =>
+    mobile
+      ? {
+          role: "tabpanel",
+          id: `${tabIds}-${name}-panel`,
+          "aria-labelledby": `${tabIds}-${name}`,
+        }
+      : {};
+
   async function run() {
     void appStore.updateProgress(id, (p) => afterRun(p, new Date()));
     await execute(() => pythonRunner.run(code.current, stdin, lesson.timeoutMs));
+    setNewResult(true);
   }
 
   async function check() {
@@ -70,6 +98,7 @@ export function LessonView({ lesson, text, initialCode }: Props) {
     const result = await execute(() =>
       pythonRunner.check(code.current, lesson.check, lesson.stdin ?? "", lesson.timeoutMs),
     );
+    setNewResult(true);
     // A timeout or another runner error counts as a failed Check.
     await appStore.updateProgress(id, (p) => afterCheck(p, result?.passed ?? false, new Date()));
   }
@@ -107,10 +136,74 @@ export function LessonView({ lesson, text, initialCode }: Props) {
       ? t("hints.allShown")
       : t("hints.button", { next: progress.hintsUsed + 1, total: HINT_COUNT });
 
+  const task = (where: "lesson" | "workspace") =>
+    text && (
+      <section className={`task task--${where}`} data-testid={`task-${where}`}>
+        <h2>{t("lesson.taskHeading")}</h2>
+        <Markdown text={text.task} />
+        {where === "lesson" && (
+          <button type="button" className="primary" onClick={() => setTab("code")}>
+            {t("lesson.goToCode")} →
+          </button>
+        )}
+      </section>
+    );
+
+  const runButtons = (
+    <>
+      <button type="button" onClick={() => void run()} disabled={busy} data-testid="run">
+        ▶ {t("editor.run")}
+      </button>
+      <button
+        type="button"
+        className="primary"
+        onClick={() => void check()}
+        disabled={busy}
+        data-testid="check"
+      >
+        ✓ {t("editor.check")}
+      </button>
+    </>
+  );
+
+  // On a phone only the selected tab is shown; the others stay mounted, so nothing is lost.
+  const hiddenOnMobile = (panel: Tab) => (mobile && tab !== panel ? true : undefined);
+
   return (
-    <main className="lesson-page" data-lesson-id={id} data-status={progress.status}>
+    <main
+      className={mobile ? "lesson-page lesson-page--mobile" : "lesson-page"}
+      data-lesson-id={id}
+      data-status={progress.status}
+    >
+      {mobile && (
+        <div className="lesson-tabs" role="tablist" aria-label={t("lesson.tabsLabel")}>
+          {TABS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              role="tab"
+              id={`${tabIds}-${name}`}
+              aria-selected={tab === name}
+              aria-controls={`${tabIds}-${name}-panel`}
+              onClick={() => setTab(name)}
+              data-testid={`tab-${name}`}
+            >
+              {t(`lesson.tab.${name}`)}
+              {name === "result" && newResult && tab !== "result" && (
+                <span className="tab-dot" data-testid="result-dot">
+                  <span className="sr-only">{t("lesson.newResult")}</span>
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="lesson">
-        <article className="lesson-text">
+        <article
+          className="lesson-text"
+          {...panelProps("lesson")}
+          hidden={hiddenOnMobile("lesson")}
+        >
           {position && (
             <p className="lesson-position" data-testid="lesson-position">
               {t("nav.lessonPosition", {
@@ -131,111 +224,120 @@ export function LessonView({ lesson, text, initialCode }: Props) {
                   <Markdown text={text.analogy} />
                 </section>
               )}
-              <section>
-                <h2>{t("lesson.exampleHeading")}</h2>
-                <CodeBlock code={text.example.code} testId="example-code" />
-                <Markdown text={text.example.explanation} />
-              </section>
-              <section className="task">
-                <h2>{t("lesson.taskHeading")}</h2>
-                <Markdown text={text.task} />
-              </section>
+              <ExampleBlock
+                code={text.example.code}
+                explanation={text.example.explanation}
+                timeoutMs={lesson.timeoutMs}
+              />
+              {mobile && task("lesson")}
             </>
           )}
         </article>
 
-        <section className="workspace" aria-label={t("editor.label")}>
-          <CodeEditor
-            key={editorDoc.version}
-            initialCode={editorDoc.code}
-            label={t("editor.label")}
-            onChange={onCodeChange}
-          />
-          <div className="actions">
-            <button type="button" onClick={() => void run()} disabled={busy} data-testid="run">
-              ▶ {t("editor.run")}
-            </button>
-            <button
-              type="button"
-              className="primary"
-              onClick={() => void check()}
-              disabled={busy}
-              data-testid="check"
-            >
-              ✓ {t("editor.check")}
-            </button>
-            <button type="button" onClick={reset} disabled={busy} data-testid="reset">
-              ↺ {t("editor.reset")}
-            </button>
-            {text && (
-              <button
-                type="button"
-                onClick={showHint}
-                disabled={!unlocked || progress.hintsUsed >= HINT_COUNT}
-                aria-describedby={unlocked ? undefined : lockedNoteId}
-                data-testid="hint-button"
-              >
-                💡 {hintLabel}
+        <div className="workspace">
+          <section
+            className="workspace-code"
+            aria-label={mobile ? undefined : t("editor.label")}
+            {...panelProps("code")}
+            hidden={hiddenOnMobile("code")}
+          >
+            {!mobile && task("workspace")}
+            <CodeEditor
+              key={editorDoc.version}
+              initialCode={editorDoc.code}
+              label={t("editor.label")}
+              onChange={onCodeChange}
+              onFocusChange={setEditorFocused}
+              handle={editorHandle}
+            />
+            <div className="actions">
+              {!mobile && runButtons}
+              <button type="button" onClick={reset} disabled={busy} data-testid="reset">
+                ↺ {t("editor.reset")}
+              </button>
+              {text && (
+                <button
+                  type="button"
+                  onClick={showHint}
+                  disabled={!unlocked || progress.hintsUsed >= HINT_COUNT}
+                  aria-describedby={unlocked ? undefined : lockedNoteId}
+                  data-testid="hint-button"
+                >
+                  💡 {hintLabel}
+                </button>
+              )}
+            </div>
+            {text && !unlocked && (
+              <p id={lockedNoteId} className="muted small">
+                {t("hints.locked")}
+              </p>
+            )}
+            <label htmlFor={stdinId}>{t("editor.stdinLabel")}</label>
+            <textarea
+              id={stdinId}
+              className="stdin"
+              rows={2}
+              value={stdin}
+              onChange={(event) => setStdin(event.target.value)}
+              spellCheck={false}
+              data-testid="stdin"
+            />
+
+            {text && unlocked && progress.hintsUsed === 0 && !solved && (
+              <p className="message message--info" data-testid="stuck-prompt">
+                {t("hints.stuck")}{" "}
+                <button type="button" className="link" onClick={showHint}>
+                  {t("hints.showHint")}
+                </button>
+              </p>
+            )}
+
+            {text &&
+              text.hints.slice(0, progress.hintsUsed).map((hint, index) => (
+                <section key={index} className="hint" data-testid="hint">
+                  <h3>{t("hints.hintHeading", { number: index + 1 })}</h3>
+                  <Markdown text={hint} />
+                </section>
+              ))}
+
+            {text && canShowSolution(progress) && !progress.solutionViewed && (
+              <button type="button" onClick={showSolution} data-testid="show-solution">
+                {t("hints.showSolution")}
               </button>
             )}
-          </div>
-          {text && !unlocked && (
-            <p id={lockedNoteId} className="muted small">
-              {t("hints.locked")}
-            </p>
-          )}
-          <label htmlFor={stdinId}>{t("editor.stdinLabel")}</label>
-          <textarea
-            id={stdinId}
-            className="stdin"
-            rows={2}
-            value={stdin}
-            onChange={(event) => setStdin(event.target.value)}
-            spellCheck={false}
-            data-testid="stdin"
-          />
-
-          {text && unlocked && progress.hintsUsed === 0 && !solved && (
-            <p className="message message--info" data-testid="stuck-prompt">
-              {t("hints.stuck")}{" "}
-              <button type="button" className="link" onClick={showHint}>
-                {t("hints.showHint")}
-              </button>
-            </p>
-          )}
-
-          {text &&
-            text.hints.slice(0, progress.hintsUsed).map((hint, index) => (
-              <section key={index} className="hint" data-testid="hint">
-                <h3>{t("hints.hintHeading", { number: index + 1 })}</h3>
-                <Markdown text={hint} />
+            {text && progress.solutionViewed && (
+              <section className="solution" data-testid="solution">
+                <h3>{t("hints.solutionHeading")}</h3>
+                <CodeBlock code={lesson.solution} />
+                <Markdown text={text.solutionExplanation} />
+                <p className="muted small">{t("hints.solutionNote")}</p>
               </section>
-            ))}
+            )}
+          </section>
 
-          {text && canShowSolution(progress) && !progress.solutionViewed && (
-            <button type="button" onClick={showSolution} data-testid="show-solution">
-              {t("hints.showSolution")}
-            </button>
-          )}
-          {text && progress.solutionViewed && (
-            <section className="solution" data-testid="solution">
-              <h3>{t("hints.solutionHeading")}</h3>
-              <CodeBlock code={lesson.solution} />
-              <Markdown text={text.solutionExplanation} />
-              <p className="muted small">{t("hints.solutionNote")}</p>
-            </section>
-          )}
+          <section
+            className="workspace-result"
+            {...panelProps("result")}
+            hidden={hiddenOnMobile("result")}
+          >
+            <ResultsPanel outcome={outcome} />
 
-          <ResultsPanel outcome={outcome} />
-
-          {text && solved && (
-            <section className="why" data-testid="why-it-matters">
-              <h3>{t("lesson.whyItMattersHeading")}</h3>
-              <Markdown text={text.whyItMatters} />
-            </section>
-          )}
-        </section>
+            {text && solved && (
+              <section className="why" data-testid="why-it-matters">
+                <h3>{t("lesson.whyItMattersHeading")}</h3>
+                <Markdown text={text.whyItMatters} />
+              </section>
+            )}
+          </section>
+        </div>
       </div>
+
+      {mobile && (
+        <div className="mobile-dock" style={{ bottom: keyboardInset }}>
+          {editorFocused && tab === "code" && <KeyHelperBar editor={editorHandle} />}
+          <div className="mobile-actions">{runButtons}</div>
+        </div>
+      )}
 
       {position && (
         <nav className="lesson-nav" aria-label={t("nav.lessonNav")}>
