@@ -24,7 +24,8 @@
     "lessonPosition": "Module {{module}} : {{moduleTitle}} · Leçon {{lesson}} sur {{total}}",
     "previous": "Précédente",
     "next": "Leçon suivante",
-    "nextShortcut": "Ctrl/Cmd + Entrée"
+    "nextShortcut": "Ctrl/Cmd + Entrée",
+    "settings": "Paramètres"
   },
   "lessonStatus": {
     "not_started": "Pas commencée",
@@ -139,5 +140,25 @@
     "reload": "Recharger",
     "install": "Installer l'application",
     "iosInstall": "Pour installer l'application : touche « Partager », puis « Sur l'écran d'accueil »."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "languageHeading": "Langue",
+    "appHeading": "Application",
+    "backupHeading": "Sauvegarde",
+    "backupIntro": "Ta progression et ton code sont enregistrés uniquement dans ce navigateur. Télécharge-les dans un fichier pour les transférer sur un autre appareil ou les garder en sécurité.",
+    "export": "Télécharger une sauvegarde",
+    "import": "Restaurer depuis un fichier",
+    "importConfirm": "Remplacer toutes les données de ce navigateur par la sauvegarde du {{date}} (leçons avec progression : {{count}})? Cette action est irréversible.",
+    "restored": "La sauvegarde a été restaurée.",
+    "importError": {
+      "notJson": "Ce fichier n'est pas au format JSON.",
+      "notBackup": "Ce n'est pas une sauvegarde de Py-TrainR.",
+      "newerVersion": "Cette sauvegarde vient d'une version plus récente de l'application. Recharge la page et réessaie.",
+      "badData": "Le fichier est endommagé ou incomplet. Rien n'a été modifié."
+    },
+    "iosTip": "Sur iPhone et iPad, Safari peut effacer les données de ce site si tu ne l'ouvres pas pendant un moment. Télécharge une sauvegarde pour garder ta progression.",
+    "iosTipAction": "Aller à la sauvegarde",
+    "dismiss": "Masquer"
   }
 }

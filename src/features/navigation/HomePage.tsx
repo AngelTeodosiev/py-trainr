@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { hrefFor } from "../../app/router";
 import { courseLessonIds } from "../../content/loader";
+import { IosBackupTip } from "../backup/IosBackupTip";
 import { appStore } from "../progress/store";
 import { InstallButton } from "../pwa/InstallButton";
 
@@ -53,6 +54,7 @@ export function HomePage({ titles, onOpenCourse }: Props) {
         </p>
       )}
       <InstallButton />
+      <IosBackupTip />
     </main>
   );
 }

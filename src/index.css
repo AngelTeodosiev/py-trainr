@@ -557,3 +557,19 @@ button.link {
     border-top: 1px solid #cbd5e1;
   }
 }
+
+.settings section {
+  margin-bottom: 1.5rem;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The file input is visually hidden; its label is the visible button and shows its focus. */
+.sr-only:focus-visible + .button {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}

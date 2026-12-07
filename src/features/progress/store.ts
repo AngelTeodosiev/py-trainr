@@ -1,6 +1,7 @@
 // Local persistence in IndexedDB (idb-keyval). Keys and values follow docs/spec.md §5.4.
 import { useSyncExternalStore } from "react";
-import { del, get, set } from "idb-keyval";
+import { del, delMany, entries, get, set, setMany } from "idb-keyval";
+import type { BackupStorage } from "../backup/backup";
 import { trackWrite } from "./pendingSaves";
 import { emptyProgress, type LessonProgress } from "./progress";
 
@@ -15,6 +16,13 @@ export const idbStore: KeyValueStore = {
   // Writes are tracked so a reload can wait for them (see pendingSaves.ts).
   set: (key, value) => trackWrite(set(key, value)),
   del: (key) => trackWrite(del(key)),
+};
+
+/** Every stored entry, for export and import (src/features/backup). */
+export const idbBackupStorage: BackupStorage = {
+  entries: () => entries(),
+  setMany: (values) => trackWrite(setMany(values)),
+  delMany: (keys) => trackWrite(delMany(keys)),
 };
 
 export interface Draft {
@@ -32,9 +40,11 @@ export interface Meta {
   lastLessonId?: string;
 }
 
-/** spec §5.4; theme and editorFontSize arrive in Phase 4. */
+/** spec §5.4. */
 export interface Settings {
   language?: string;
+  /** The one-time iOS tip about exporting a backup was dismissed. */
+  iosBackupTipDismissed?: boolean;
 }
 
 export const keys = {

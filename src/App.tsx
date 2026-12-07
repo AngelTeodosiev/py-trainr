@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRoute } from "./app/router";
 import { courseLessonIds, loadLessonTitles } from "./content/loader";
+import { SettingsPage } from "./features/backup/SettingsPage";
 import { Drawer } from "./features/navigation/Drawer";
 import { HomePage } from "./features/navigation/HomePage";
 import { appStore } from "./features/progress/store";
@@ -78,6 +79,7 @@ export function App() {
           )}
           {route.name === "lesson" && <LessonPage key={route.id} id={route.id} />}
           {route.name === "scratchpad" && <ScratchpadPage />}
+          {route.name === "settings" && <SettingsPage />}
           {route.name === "notFound" && (
             <main className="page">
               <p className="message message--error">{t("lesson.notFound")}</p>
