@@ -45,7 +45,9 @@ It is NOT an IDE, NOT for multi-file projects, and has NO accounts, chat, AI ass
 ## Stack
 
 - TypeScript (strict), React 18+, Vite
-- Pyodide (pinned version, loaded from CDN) inside a **Web Worker**
+- Pyodide (pinned version, loaded from CDN) inside a **Web Worker**. Pyodide follows Python's version
+  numbering from the 314.x line (314.x = Python 3.14); the pinned version lives in
+  `src/worker/pyodideVersion.ts` (see ADR 0001)
 - CodeMirror 6 (Python mode)
 - IndexedDB via `idb-keyval`
 - i18next + react-i18next

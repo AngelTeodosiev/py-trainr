@@ -55,7 +55,8 @@ Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`.
       { "args": [0], "expected": 0, "hidden": true }
     ]
   },
-  "solution": "def sq(x):\n    return x * x\n"
+  "solution": "def sq(x):\n    return x * x\n",
+  "mistakes": ["def sq(x):\n    return x * 2\n", "def sq(x):\n    print(x * x)\n"]
 }
 ```
 
@@ -68,6 +69,7 @@ Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`.
 | `stdin` | no | Fed to `input()`, lines separated by `\n` |
 | `check` | yes | See section 5 |
 | `solution` | yes | Reference solution; CI runs it and it must pass |
+| `mistakes` | no | Array of code strings, each a typical wrong answer; CI runs each and the check must reject it |
 
 ## 4. Translated lesson text
 
@@ -101,7 +103,12 @@ Multiple cases with different stdin:
 ```json
 { "type": "function", "name": "sq", "cases": [ { "args": [3], "expected": 9 } ] }
 ```
-Optional `kwargs` per case. Compared with `==`; floats with tolerance.
+Optional `kwargs` per case. Compared with `==`; floats with tolerance. JSON has no tuple or set, so a case may add
+`"expectedType": "tuple"` or `"expectedType": "set"` with `expected` written as a JSON array.
+`tuple`: the actual value must be a `tuple` and `list(actual)` must equal `expected`.
+`set`: the actual value must be a `set` (or `frozenset`) and equal `set(expected)`.
+Any other type (objects, `NaN`, ints beyond 2^53) → use a `class` or `custom` check.
+The same `expectedType` is allowed on `class` steps.
 
 ### 5.3 `class` — instantiate and call
 ```json
