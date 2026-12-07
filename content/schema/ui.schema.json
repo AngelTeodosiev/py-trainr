@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://py-trainr/schema/ui.schema.json",
+  "title": "Interface strings: nested objects whose leaves are non-empty strings",
+  "$ref": "#/$defs/node",
+  "$defs": {
+    "node": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+      "additionalProperties": {
+        "oneOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/node" }]
+      }
+    }
+  }
+}

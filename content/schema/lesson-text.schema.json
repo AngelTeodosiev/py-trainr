@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://py-trainr/schema/lesson-text.schema.json",
+  "title": "Lesson: translated text",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "theory",
+    "example",
+    "task",
+    "hints",
+    "solutionExplanation",
+    "whyItMatters"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1 },
+    "theory": { "type": "string", "minLength": 1, "description": "Markdown, 3–6 sentences." },
+    "analogy": { "type": "string", "minLength": 1, "description": "Optional. Omit when there is no good analogy." },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "explanation"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "task": { "type": "string", "minLength": 1 },
+    "hints": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "solutionExplanation": { "type": "string", "minLength": 1 },
+    "whyItMatters": { "type": "string", "minLength": 1 }
+  }
+}
