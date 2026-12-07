@@ -116,5 +116,14 @@
     "IndexError": "You asked for a position that does not exist. Positions start at 0 and the last one is length − 1.",
     "KeyError": "This key is not in the dictionary. Check its spelling, or that you added it first.",
     "AttributeError": "This value has no attribute or method with that name. Check the spelling and the type of the value."
+  },
+  "pwa": {
+    "offline": "Offline",
+    "notCached": "Python is not downloaded for offline use yet.",
+    "readyOffline": "Ready offline",
+    "updateAvailable": "New version available.",
+    "reload": "Reload",
+    "install": "Install the app",
+    "iosInstall": "To install the app: tap Share, then “Add to Home Screen”."
   }
 }

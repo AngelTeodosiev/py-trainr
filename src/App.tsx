@@ -6,6 +6,8 @@ import { LessonPage } from "./features/lesson/LessonPage";
 import { Drawer } from "./features/navigation/Drawer";
 import { HomePage } from "./features/navigation/HomePage";
 import { appStore } from "./features/progress/store";
+import { NetworkStatus } from "./features/pwa/NetworkStatus";
+import { UpdateBanner } from "./features/pwa/UpdateBanner";
 import { PythonStatus } from "./features/python/PythonStatus";
 import { ScratchpadPage } from "./features/scratchpad/ScratchpadPage";
 import { LanguageSwitcher, useLanguage } from "./i18n/LanguageSwitcher";
@@ -52,9 +54,13 @@ export function App() {
         <a className="app-name" href="#/">
           {t("appName")}
         </a>
-        <PythonStatus />
+        <div className="app-status">
+          <PythonStatus />
+          <NetworkStatus />
+        </div>
         <LanguageSwitcher />
       </header>
+      <UpdateBanner />
       <Drawer open={drawerOpen} onClose={closeDrawer} route={route} titles={titles} />
       {progressLoaded && (
         <>

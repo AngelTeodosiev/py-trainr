@@ -1,6 +1,7 @@
 // Local persistence in IndexedDB (idb-keyval). Keys and values follow docs/spec.md §5.4.
 import { useSyncExternalStore } from "react";
 import { del, get, set } from "idb-keyval";
+import { trackWrite } from "./pendingSaves";
 import { emptyProgress, type LessonProgress } from "./progress";
 
 export interface KeyValueStore {
@@ -9,7 +10,12 @@ export interface KeyValueStore {
   del(key: string): Promise<void>;
 }
 
-export const idbStore: KeyValueStore = { get, set, del };
+export const idbStore: KeyValueStore = {
+  get,
+  // Writes are tracked so a reload can wait for them (see pendingSaves.ts).
+  set: (key, value) => trackWrite(set(key, value)),
+  del: (key) => trackWrite(del(key)),
+};
 
 export interface Draft {
   code: string;

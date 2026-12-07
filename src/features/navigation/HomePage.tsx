@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { hrefFor } from "../../app/router";
 import { courseLessonIds } from "../../content/loader";
 import { appStore } from "../progress/store";
+import { InstallButton } from "../pwa/InstallButton";
 
 interface Props {
   titles: Record<string, string>;
@@ -51,6 +52,7 @@ export function HomePage({ titles, onOpenCourse }: Props) {
           </button>
         </p>
       )}
+      <InstallButton />
     </main>
   );
 }

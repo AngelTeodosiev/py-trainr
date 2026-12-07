@@ -108,7 +108,7 @@ test.describe("first visit with a French browser (fr-CA)", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Apprends Python pas à pas");
     await waitForPython(page);
-    await expect(page.getByRole("status")).toContainText("Python est prêt");
+    await expect(page.getByTestId("python-status")).toContainText("Python est prêt");
   });
 });
 

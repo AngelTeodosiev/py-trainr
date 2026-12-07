@@ -117,5 +117,14 @@
     "IndexError": "Tu as demandé une position qui n'existe pas. Les positions commencent à 0 et la dernière est la longueur − 1.",
     "KeyError": "Cette clé n'est pas dans le dictionnaire. Vérifie son orthographe ou que tu l'as bien ajoutée avant.",
     "AttributeError": "Cette valeur n'a pas d'attribut ni de méthode avec ce nom. Vérifie l'orthographe et le type de la valeur."
+  },
+  "pwa": {
+    "offline": "Hors ligne",
+    "notCached": "Python n'est pas encore téléchargé pour le mode hors ligne.",
+    "readyOffline": "Prêt hors ligne",
+    "updateAvailable": "Une nouvelle version est disponible.",
+    "reload": "Recharger",
+    "install": "Installer l'application",
+    "iosInstall": "Pour installer l'application : touche « Partager », puis « Sur l'écran d'accueil »."
   }
 }

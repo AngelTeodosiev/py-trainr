@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 
 /** Waits for Python to be ready, whatever the interface language. */
 export async function waitForPython(page: Page) {
-  await expect(page.getByRole("status")).toHaveAttribute("data-status", "ready", {
+  await expect(page.getByTestId("python-status")).toHaveAttribute("data-status", "ready", {
     timeout: 60_000,
   });
 }

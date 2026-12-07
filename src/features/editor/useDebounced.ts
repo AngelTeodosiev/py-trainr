@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
+import { registerFlusher } from "../progress/pendingSaves";
 
 /**
  * A debounced version of `callback`. Pending calls are flushed on unmount, so leaving a page
@@ -28,6 +29,9 @@ export function useDebounced<A extends unknown[]>(callback: (...args: A) => void
   }, []);
 
   useEffect(() => flush, [flush]);
+
+  // An app reload (e.g. to apply an update) flushes too.
+  useEffect(() => registerFlusher(flush), [flush]);
 
   const call = useCallback(
     (...args: A) => {

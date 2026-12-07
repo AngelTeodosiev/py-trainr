@@ -27,6 +27,7 @@ export function PythonStatus() {
       role="status"
       aria-live="polite"
       data-status={status}
+      data-testid="python-status"
     >
       <span aria-hidden="true">{status === "ready" ? "●" : "○"}</span> {text}
     </p>
