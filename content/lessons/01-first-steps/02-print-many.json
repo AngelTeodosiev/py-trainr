@@ -6,6 +6,8 @@
   "solution": "print(\"3\")\nprint(\"2\")\nprint(\"1\")\nprint(\"Liftoff!\")\n",
   "mistakes": [
     "print(\"3 2 1 Liftoff!\")\n",
-    "print(\"Liftoff!\")\nprint(\"3\")\nprint(\"2\")\nprint(\"1\")\n"
+    "print(\"Liftoff!\")\nprint(\"3\")\nprint(\"2\")\nprint(\"1\")\n",
+    "print(\"Good morning!\")\nprint(\"How are you?\")\nprint(\"Have a nice day!\")\n",
+    "print(\"Step 1: open the fridge\")\nprint(\"Step 2: take the milk\")\nprint(\"Step 3: close the fridge\")\n"
   ]
 }
