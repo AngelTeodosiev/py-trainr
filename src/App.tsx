@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useRoute } from "./app/router";
 import { courseLessonIds, loadLessonTitles } from "./content/loader";
 import { LessonPage } from "./features/lesson/LessonPage";
@@ -7,9 +8,11 @@ import { HomePage } from "./features/navigation/HomePage";
 import { appStore } from "./features/progress/store";
 import { PythonStatus } from "./features/python/PythonStatus";
 import { ScratchpadPage } from "./features/scratchpad/ScratchpadPage";
-import { strings } from "./strings";
+import { LanguageSwitcher, useLanguage } from "./i18n/LanguageSwitcher";
 
 export function App() {
+  const { t } = useTranslation();
+  const lang = useLanguage();
   const route = useRoute();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [titles, setTitles] = useState<Record<string, string>>({});
@@ -19,9 +22,18 @@ export function App() {
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   useEffect(() => {
-    void loadLessonTitles().then(setTitles);
     void appStore.loadProgress(courseLessonIds).finally(() => setProgressLoaded(true));
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadLessonTitles(lang).then((loaded) => {
+      if (!cancelled) setTitles(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang]);
 
   return (
     <>
@@ -30,16 +42,18 @@ export function App() {
           type="button"
           className="menu-button"
           onClick={() => setDrawerOpen(true)}
-          aria-label={strings.nav.openMenu}
+          aria-label={t("nav.openMenu")}
           aria-expanded={drawerOpen}
           aria-controls="course-drawer"
+          data-testid="open-menu"
         >
           ☰
         </button>
         <a className="app-name" href="#/">
-          {strings.appName}
+          {t("appName")}
         </a>
         <PythonStatus />
+        <LanguageSwitcher />
       </header>
       <Drawer open={drawerOpen} onClose={closeDrawer} route={route} titles={titles} />
       {progressLoaded && (
@@ -51,7 +65,7 @@ export function App() {
           {route.name === "scratchpad" && <ScratchpadPage />}
           {route.name === "notFound" && (
             <main className="page">
-              <p className="message message--error">{strings.lesson.notFound}</p>
+              <p className="message message--error">{t("lesson.notFound")}</p>
             </main>
           )}
         </>

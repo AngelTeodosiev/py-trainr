@@ -1,24 +1,25 @@
-import { strings } from "../../strings";
+import { useTranslation } from "react-i18next";
 import { usePythonStatus } from "./pythonRunner";
 
 export function PythonStatus() {
+  const { t } = useTranslation();
   const { status, loadMs } = usePythonStatus();
   let text: string;
   switch (status) {
     case "ready":
       text =
         loadMs === undefined
-          ? strings.status.ready
-          : strings.status.readyIn((loadMs / 1000).toFixed(1));
+          ? t("status.ready")
+          : t("status.readyIn", { seconds: Math.round(loadMs / 100) / 10 });
       break;
     case "restarting":
-      text = strings.status.restarting;
+      text = t("status.restarting");
       break;
     case "failed":
-      text = strings.status.failed;
+      text = t("status.failed");
       break;
     default:
-      text = strings.status.loading;
+      text = t("status.loading");
   }
   return (
     <p

@@ -194,7 +194,9 @@ describe("output check", () => {
     );
     expect(result.passed).toBe(true);
     expect(result.cases).toHaveLength(2);
-    expect(result.cases[0]?.label).toBe("Test 1 (input: Ana)");
+    // Output cases carry data, not an English label: the UI formats it.
+    expect(result.cases[0]).not.toHaveProperty("label");
+    expect(result.cases.map((c) => c.input)).toEqual(["Ana", "Bo"]);
   });
 
   it("uses the lesson stdin for a single expected output", () => {

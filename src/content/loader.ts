@@ -3,9 +3,8 @@
 import courseJson from "../../content/course.json";
 import type { Course, CourseModule, Lesson, LessonText } from "./types";
 
-/** Lesson text language. Phase 3 replaces this with the selected language. */
-export const LESSON_LANG = "bg";
-export const FALLBACK_LANG = "en";
+/** Lesson text and module titles fall back in this order after the selected language. */
+const FALLBACK_LANGS = ["en", "bg"];
 
 const lessonFiles = import.meta.glob<Lesson>(
   ["/content/lessons/**/*.json", "/content/fixtures/*.json"],
@@ -14,6 +13,16 @@ const lessonFiles = import.meta.glob<Lesson>(
 const textFiles = import.meta.glob<LessonText>("/content/i18n/*/lessons/**/*.json", {
   import: "default",
 });
+
+const moduleTitleFiles = import.meta.glob<Record<string, string>>("/content/i18n/*/modules.json", {
+  eager: true,
+  import: "default",
+});
+
+/** Selected language, then English, then Bulgarian (the source), without repeats. */
+function languageChain(lang: string): string[] {
+  return [lang, ...FALLBACK_LANGS.filter((candidate) => candidate !== lang)];
+}
 
 export const course = courseJson as Course;
 export const courseLessonIds: readonly string[] = course.modules.flatMap((m) => m.lessons);
@@ -33,22 +42,26 @@ export async function loadLesson(id: string): Promise<Lesson | undefined> {
   return load ? load() : undefined;
 }
 
-/** Text in `lang`, falling back to English. */
-export async function loadLessonText(
-  id: string,
-  lang: string = LESSON_LANG,
-): Promise<LessonText | undefined> {
-  for (const candidate of [lang, FALLBACK_LANG]) {
+/** Text in `lang`, falling back to English, then Bulgarian. */
+export async function loadLessonText(id: string, lang: string): Promise<LessonText | undefined> {
+  for (const candidate of languageChain(lang)) {
     const load = textFiles[`/content/i18n/${candidate}/lessons/${id}.json`];
     if (load) return load();
   }
   return undefined;
 }
 
+/** Title of a module in `lang`, falling back to English, then Bulgarian, then its id. */
+export function moduleTitle(moduleId: string, lang: string): string {
+  for (const candidate of languageChain(lang)) {
+    const title = moduleTitleFiles[`/content/i18n/${candidate}/modules.json`]?.[moduleId];
+    if (title) return title;
+  }
+  return moduleId;
+}
+
 /** Titles of every course lesson, for the drawer and navigation. */
-export async function loadLessonTitles(
-  lang: string = LESSON_LANG,
-): Promise<Record<string, string>> {
+export async function loadLessonTitles(lang: string): Promise<Record<string, string>> {
   const entries = await Promise.all(
     courseLessonIds.map(async (id) => [id, (await loadLessonText(id, lang))?.title ?? id] as const),
   );

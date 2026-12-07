@@ -26,10 +26,16 @@ export interface Meta {
   lastLessonId?: string;
 }
 
+/** spec §5.4; theme and editorFontSize arrive in Phase 4. */
+export interface Settings {
+  language?: string;
+}
+
 export const keys = {
   progress: (lessonId: string) => `progress:${lessonId}`,
   draft: (lessonId: string) => `draft:${lessonId}`,
   scratchpad: "scratchpad",
+  settings: "settings",
   meta: "meta",
 } as const;
 
@@ -92,6 +98,16 @@ export class AppStore {
 
   saveScratchpad(value: Scratchpad): Promise<void> {
     return this.kv.set(keys.scratchpad, value);
+  }
+
+  async getSettings(): Promise<Settings> {
+    return (await this.kv.get<Settings>(keys.settings)) ?? {};
+  }
+
+  /** Merges `change` into the stored settings, keeping the other fields. */
+  async saveSettings(change: Settings): Promise<void> {
+    const current = await this.getSettings();
+    await this.kv.set(keys.settings, { ...current, ...change });
   }
 
   async getLastLessonId(): Promise<string | undefined> {

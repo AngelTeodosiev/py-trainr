@@ -24,7 +24,9 @@ function check(lesson: Lesson, code: string) {
 
 function describeFailure(lesson: Lesson, code: string): string {
   const result = check(lesson, code);
-  const failed = result.cases.filter((c) => !c.passed).map((c) => `${c.label}: ${c.actual}`);
+  const failed = result.cases
+    .filter((c) => !c.passed)
+    .map((c) => `${c.label ?? c.input ?? ""}: ${c.actual}`);
   return JSON.stringify({ error: result.error?.message, failed, stdout: result.stdout });
 }
 

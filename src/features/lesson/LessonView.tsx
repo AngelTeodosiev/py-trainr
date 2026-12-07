@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { hrefFor, navigate } from "../../app/router";
-import { lessonPosition } from "../../content/loader";
+import { lessonPosition, moduleTitle } from "../../content/loader";
 import type { Lesson, LessonText } from "../../content/types";
-import { moduleTitle, strings } from "../../strings";
+import { useLanguage } from "../../i18n/LanguageSwitcher";
 import { CodeEditor } from "../editor/CodeEditor";
 import { useDebounced } from "../editor/useDebounced";
 import {
@@ -30,6 +31,8 @@ interface Props {
 }
 
 export function LessonView({ lesson, text, initialCode }: Props) {
+  const { t } = useTranslation();
+  const lang = useLanguage();
   const id = lesson.id;
   const position = lessonPosition(id);
   useProgressVersion();
@@ -72,7 +75,7 @@ export function LessonView({ lesson, text, initialCode }: Props) {
   }
 
   function reset() {
-    if (!window.confirm(strings.editor.resetConfirm)) return;
+    if (!window.confirm(t("editor.resetConfirm"))) return;
     draft.cancel();
     void appStore.clearDraft(id);
     code.current = lesson.starterCode;
@@ -101,62 +104,68 @@ export function LessonView({ lesson, text, initialCode }: Props) {
 
   const hintLabel =
     progress.hintsUsed >= HINT_COUNT
-      ? strings.hints.allShown
-      : strings.hints.button(progress.hintsUsed + 1, HINT_COUNT);
+      ? t("hints.allShown")
+      : t("hints.button", { next: progress.hintsUsed + 1, total: HINT_COUNT });
 
   return (
     <main className="lesson-page" data-lesson-id={id} data-status={progress.status}>
       <div className="lesson">
         <article className="lesson-text">
           {position && (
-            <p className="lesson-position">
-              {strings.nav.lessonPosition(
-                position.moduleNumber,
-                moduleTitle(position.module.titleKey),
-                position.numberInModule,
-                position.module.lessons.length,
-              )}
+            <p className="lesson-position" data-testid="lesson-position">
+              {t("nav.lessonPosition", {
+                module: position.moduleNumber,
+                moduleTitle: moduleTitle(position.module.id, lang),
+                lesson: position.numberInModule,
+                total: position.module.lessons.length,
+              })}
             </p>
           )}
-          <h1>{text?.title ?? strings.lesson.fixtureTitle(id)}</h1>
+          <h1 data-testid="lesson-title">{text?.title ?? t("lesson.fixtureTitle", { id })}</h1>
           {text && (
             <>
               <Markdown text={text.theory} />
               {text.analogy && (
                 <section className="analogy">
-                  <h2>{strings.lesson.analogyHeading}</h2>
+                  <h2>{t("lesson.analogyHeading")}</h2>
                   <Markdown text={text.analogy} />
                 </section>
               )}
               <section>
-                <h2>{strings.lesson.exampleHeading}</h2>
+                <h2>{t("lesson.exampleHeading")}</h2>
                 <CodeBlock code={text.example.code} testId="example-code" />
                 <Markdown text={text.example.explanation} />
               </section>
               <section className="task">
-                <h2>{strings.lesson.taskHeading}</h2>
+                <h2>{t("lesson.taskHeading")}</h2>
                 <Markdown text={text.task} />
               </section>
             </>
           )}
         </article>
 
-        <section className="workspace" aria-label={strings.editor.label}>
+        <section className="workspace" aria-label={t("editor.label")}>
           <CodeEditor
             key={editorDoc.version}
             initialCode={editorDoc.code}
-            label={strings.editor.label}
+            label={t("editor.label")}
             onChange={onCodeChange}
           />
           <div className="actions">
-            <button type="button" onClick={() => void run()} disabled={busy}>
-              ▶ {strings.editor.run}
+            <button type="button" onClick={() => void run()} disabled={busy} data-testid="run">
+              ▶ {t("editor.run")}
             </button>
-            <button type="button" className="primary" onClick={() => void check()} disabled={busy}>
-              ✓ {strings.editor.check}
+            <button
+              type="button"
+              className="primary"
+              onClick={() => void check()}
+              disabled={busy}
+              data-testid="check"
+            >
+              ✓ {t("editor.check")}
             </button>
-            <button type="button" onClick={reset} disabled={busy}>
-              ↺ {strings.editor.reset}
+            <button type="button" onClick={reset} disabled={busy} data-testid="reset">
+              ↺ {t("editor.reset")}
             </button>
             {text && (
               <button
@@ -164,6 +173,7 @@ export function LessonView({ lesson, text, initialCode }: Props) {
                 onClick={showHint}
                 disabled={!unlocked || progress.hintsUsed >= HINT_COUNT}
                 aria-describedby={unlocked ? undefined : lockedNoteId}
+                data-testid="hint-button"
               >
                 💡 {hintLabel}
               </button>
@@ -171,10 +181,10 @@ export function LessonView({ lesson, text, initialCode }: Props) {
           </div>
           {text && !unlocked && (
             <p id={lockedNoteId} className="muted small">
-              {strings.hints.locked}
+              {t("hints.locked")}
             </p>
           )}
-          <label htmlFor={stdinId}>{strings.editor.stdinLabel}</label>
+          <label htmlFor={stdinId}>{t("editor.stdinLabel")}</label>
           <textarea
             id={stdinId}
             className="stdin"
@@ -182,13 +192,14 @@ export function LessonView({ lesson, text, initialCode }: Props) {
             value={stdin}
             onChange={(event) => setStdin(event.target.value)}
             spellCheck={false}
+            data-testid="stdin"
           />
 
           {text && unlocked && progress.hintsUsed === 0 && !solved && (
             <p className="message message--info" data-testid="stuck-prompt">
-              {strings.hints.stuck}{" "}
+              {t("hints.stuck")}{" "}
               <button type="button" className="link" onClick={showHint}>
-                {strings.hints.showHint}
+                {t("hints.showHint")}
               </button>
             </p>
           )}
@@ -196,22 +207,22 @@ export function LessonView({ lesson, text, initialCode }: Props) {
           {text &&
             text.hints.slice(0, progress.hintsUsed).map((hint, index) => (
               <section key={index} className="hint" data-testid="hint">
-                <h3>{strings.hints.hintHeading(index + 1)}</h3>
+                <h3>{t("hints.hintHeading", { number: index + 1 })}</h3>
                 <Markdown text={hint} />
               </section>
             ))}
 
           {text && canShowSolution(progress) && !progress.solutionViewed && (
             <button type="button" onClick={showSolution} data-testid="show-solution">
-              {strings.hints.showSolution}
+              {t("hints.showSolution")}
             </button>
           )}
           {text && progress.solutionViewed && (
             <section className="solution" data-testid="solution">
-              <h3>{strings.hints.solutionHeading}</h3>
+              <h3>{t("hints.solutionHeading")}</h3>
               <CodeBlock code={lesson.solution} />
               <Markdown text={text.solutionExplanation} />
-              <p className="muted small">{strings.hints.solutionNote}</p>
+              <p className="muted small">{t("hints.solutionNote")}</p>
             </section>
           )}
 
@@ -219,7 +230,7 @@ export function LessonView({ lesson, text, initialCode }: Props) {
 
           {text && solved && (
             <section className="why" data-testid="why-it-matters">
-              <h3>{strings.lesson.whyItMattersHeading}</h3>
+              <h3>{t("lesson.whyItMattersHeading")}</h3>
               <Markdown text={text.whyItMatters} />
             </section>
           )}
@@ -227,10 +238,14 @@ export function LessonView({ lesson, text, initialCode }: Props) {
       </div>
 
       {position && (
-        <nav className="lesson-nav" aria-label={strings.nav.menuTitle}>
+        <nav className="lesson-nav" aria-label={t("nav.lessonNav")}>
           {position.previousId ? (
-            <a className="button" href={hrefFor({ name: "lesson", id: position.previousId })}>
-              ← {strings.nav.previous}
+            <a
+              className="button"
+              href={hrefFor({ name: "lesson", id: position.previousId })}
+              data-testid="previous-lesson"
+            >
+              ← {t("nav.previous")}
             </a>
           ) : (
             <span />
@@ -241,9 +256,9 @@ export function LessonView({ lesson, text, initialCode }: Props) {
               href={hrefFor({ name: "lesson", id: position.nextId })}
               data-testid="next-lesson"
               aria-keyshortcuts={solved ? "Control+Enter Meta+Enter" : undefined}
-              title={solved ? strings.nav.nextShortcut : undefined}
+              title={solved ? t("nav.nextShortcut") : undefined}
             >
-              {strings.nav.next} →
+              {t("nav.next")} →
             </a>
           )}
         </nav>

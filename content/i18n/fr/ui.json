@@ -1,0 +1,121 @@
+{
+  "appName": "Py-TrainR",
+  "documentTitle": "Py-TrainR : apprends Python pas à pas",
+  "language": {
+    "name": "Français",
+    "switcherLabel": "Langue"
+  },
+  "status": {
+    "loading": "Préparation de Python…",
+    "restarting": "Redémarrage de Python…",
+    "ready": "Python est prêt",
+    "readyIn": "Python est prêt (chargé en {{seconds, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s)",
+    "failed": "Python n'a pas pu démarrer. Vérifie ta connexion et réessaie."
+  },
+  "nav": {
+    "openMenu": "Ouvrir le menu du cours",
+    "closeMenu": "Fermer le menu du cours",
+    "menuTitle": "Cours",
+    "lessonNav": "Navigation entre les leçons",
+    "scratchpad": "Brouillon",
+    "home": "Accueil",
+    "moduleHeading": "Module {{number}} : {{title}}",
+    "moduleProgress": "{{solved}} / {{total}}",
+    "lessonPosition": "Module {{module}} : {{moduleTitle}} · Leçon {{lesson}} sur {{total}}",
+    "previous": "Précédente",
+    "next": "Leçon suivante",
+    "nextShortcut": "Ctrl/Cmd + Entrée"
+  },
+  "lessonStatus": {
+    "not_started": "Pas commencée",
+    "in_progress": "En cours",
+    "solved": "Réussie"
+  },
+  "home": {
+    "title": "Apprends Python pas à pas",
+    "intro": "Des leçons courtes, de petits exercices, une vérification immédiate. Tout fonctionne dans ton navigateur et ta progression reste sur cet appareil.",
+    "start": "Commencer par la leçon 1",
+    "continue": "Continuer : {{title}}",
+    "openCourse": "Voir toutes les leçons"
+  },
+  "lesson": {
+    "loading": "Chargement de la leçon…",
+    "notFound": "Cette leçon n'existe pas.",
+    "analogyHeading": "Imagine que…",
+    "exampleHeading": "Exemple",
+    "taskHeading": "Exercice",
+    "whyItMattersHeading": "Pourquoi c'est utile",
+    "fixtureTitle": "Leçon de test : {{id}}"
+  },
+  "editor": {
+    "label": "Éditeur de code Python",
+    "run": "Exécuter",
+    "check": "Vérifier",
+    "reset": "Réinitialiser",
+    "resetConfirm": "Revenir au code de départ ? Tes modifications dans cette leçon seront perdues.",
+    "running": "Exécution…",
+    "stdinLabel": "Entrée pour input() (une ligne par appel)"
+  },
+  "hints": {
+    "button": "Indice {{next}}/{{total}}",
+    "allShown": "Les deux indices sont affichés",
+    "locked": "Les indices se débloquent après 2 vérifications ratées.",
+    "stuck": "Tu bloques ? Regarde un indice.",
+    "showHint": "Afficher un indice",
+    "hintHeading": "Indice {{number}}",
+    "showSolution": "Afficher la solution",
+    "solutionHeading": "Solution",
+    "solutionNote": "Essaie de la taper toi-même plutôt que de la copier : c'est comme ça qu'on retient."
+  },
+  "scratchpad": {
+    "title": "Brouillon",
+    "intro": "Entraînement libre : écris le code Python que tu veux et exécute-le, sans tests. Ton code et ton entrée sont conservés."
+  },
+  "results": {
+    "heading": "Sortie",
+    "empty": "Exécute ton code pour voir le résultat ici.",
+    "waitingForPython": "Préparation de Python… ton code s'exécutera dès qu'il sera prêt.",
+    "noOutput": "(aucune sortie)",
+    "stderr": "Erreurs écrites dans stderr",
+    "syntaxError": "Erreur de syntaxe",
+    "syntaxErrorOnLine": "Erreur de syntaxe à la ligne {{line}}",
+    "runtimeError": "Erreur d'exécution : {{name}}",
+    "runtimeErrorOnLine": "Erreur d'exécution à la ligne {{line}} : {{name}}",
+    "technicalDetails": "Détails techniques",
+    "pythonMessagesNote": "Les messages de Python lui-même restent en anglais, exactement comme Python les affiche.",
+    "timeout": "Ton code a tourné trop longtemps (une boucle infinie ?). Python a été redémarré, ton code est conservé.",
+    "codeTooLarge": "Ton code dépasse 20 Ko. Raccourcis-le, s'il te plaît.",
+    "failed": "Un problème est survenu : {{message}}",
+    "duration": "Terminé en {{ms}} ms",
+    "testsHeading": "Tests",
+    "allPassed": "Tous les tests sont réussis.",
+    "someFailed_one": "{{count}} test sur {{total}} a échoué.",
+    "someFailed_many": "{{count}} tests sur {{total}} ont échoué.",
+    "someFailed_other": "{{count}} tests sur {{total}} ont échoué.",
+    "notChecked": "Les tests n'ont pas pu s'exécuter à cause de l'erreur ci-dessus.",
+    "columnTest": "Test",
+    "columnExpected": "Attendu",
+    "columnActual": "Obtenu",
+    "columnResult": "Résultat",
+    "passed": "Réussi",
+    "failedCase": "Échoué",
+    "testLabel": "Test {{number}}",
+    "testLabelWithInput": "Test {{number}} (entrée : {{input}})",
+    "hiddenTest": "Test caché {{number}}",
+    "hiddenValue": "(caché)",
+    "assertNotMet": "Faux",
+    "runsWithoutError": "S'exécute sans erreur",
+    "ranWithoutError": "Aucune erreur"
+  },
+  "errors": {
+    "SyntaxError": "Python n'a pas compris cette ligne. Cherche une parenthèse, un guillemet ou deux-points manquant, ou une faute de frappe, sur cette ligne ou sur celle d'avant.",
+    "IndentationError": "Les espaces en début de ligne ne sont pas bons. Les lignes d'un bloc (après une ligne qui se termine par `:`) doivent avoir la même indentation, en général 4 espaces.",
+    "NameError": "Python ne connaît pas ce nom. Vérifie l'orthographe (Python distingue majuscules et minuscules) et que la variable ou la fonction a été créée avant cette ligne.",
+    "TypeError": "Une valeur du mauvais type a été utilisée, par exemple en additionnant du texte et un nombre, ou en appelant quelque chose qui n'est pas une fonction. Vérifie les types des valeurs sur cette ligne.",
+    "ValueError": "Le type est bon, mais pas la valeur, par exemple `int(\"abc\")`. Vérifie la valeur que tu passes.",
+    "ZeroDivisionError": "Ton code divise par zéro, ce qui est impossible. Vérifie le diviseur.",
+    "IndexError": "Tu as demandé une position qui n'existe pas. Les positions commencent à 0 et la dernière est la longueur − 1.",
+    "KeyError": "Cette clé n'est pas dans le dictionnaire. Vérifie son orthographe ou que tu l'as bien ajoutée avant.",
+    "AttributeError": "Cette valeur n'a pas d'attribut ni de méthode avec ce nom. Vérifie l'orthographe et le type de la valeur."
+  }
+}
