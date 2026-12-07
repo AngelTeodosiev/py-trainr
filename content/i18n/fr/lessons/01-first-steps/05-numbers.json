@@ -1,0 +1,15 @@
+{
+  "title": "Les nombres et les calculs",
+  "theory": "Python sait calculer comme une calculatrice. Les nombres s'écrivent sans guillemets : `print(7)` affiche le nombre 7, tandis que `print(\"7\")` affiche le texte `7`. Les opérations de base sont `+`, `-`, `*` (multiplication) et `/` (division). La division avec `/` donne toujours un nombre à virgule : `7 / 2` vaut `3.5` et `6 / 2` vaut `3.0`. Attention, Python écrit les nombres à virgule avec un point, et non une virgule. Python respecte l'ordre des opérations (la multiplication et la division passent avant l'addition), et tu peux le changer avec des parenthèses `( )`.",
+  "example": {
+    "code": "print(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(10 / 4)",
+    "explanation": "Sur la première ligne, Python calcule d'abord `3 * 4`, puis fait l'addition : le résultat est `14`. Sur la deuxième ligne, les parenthèses font passer l'addition en premier, donc le résultat est `20`. La troisième ligne affiche `2.5`."
+  },
+  "task": "Une pizza coûte 12 € et une boisson 3 €. Affiche sur trois lignes :\n\n1. le prix de 3 pizzas et 2 boissons ;\n2. combien paie chacun de 4 amis s'ils partagent cette addition à parts égales ;\n3. combien coûtent 2 pizzas et 1 boisson si tu achètes ce menu 3 fois.\n\nÉcris les calculs dans le code, pas les réponses toutes faites.",
+  "hints": [
+    "La multiplication se calcule avant l'addition. Avec des parenthèses, tu indiques à Python ce qu'il doit calculer en premier.",
+    "Pour la deuxième ligne, mets tout le calcul entre parenthèses, puis divise-le : `(3 * 12 + 2 * 3) / 4`. C'est pareil pour la troisième ligne."
+  ],
+  "solutionExplanation": "`3 * 12 + 2 * 3` donne `42`. Les parenthèses dans `(3 * 12 + 2 * 3) / 4` font que Python calcule d'abord le total avant de le diviser, ce qui donne 10,5 € par personne (Python affiche `10.5`). De la même façon, `(2 * 12 + 3) * 3` donne `81`.",
+  "whyItMatters": "Les calculs sont partout : les prix d'une boutique en ligne, les remises, les statistiques, les salaires. Une erreur dans l'ordre des opérations est un bug classique qui coûte de l'argent."
+}

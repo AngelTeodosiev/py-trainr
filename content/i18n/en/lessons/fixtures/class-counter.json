@@ -1,0 +1,15 @@
+{
+  "title": "A counter class",
+  "theory": "Test fixture with English text only: in Bulgarian or French it falls back to this English text. A class bundles data and the functions that work on it. `__init__` runs when you create an object and stores its starting values on `self`.",
+  "example": {
+    "code": "class Box:\n    def __init__(self, size):\n        self.size = size\n\nbox = Box(3)\nprint(box.size)",
+    "explanation": "`Box(3)` creates an object whose `size` is `3`, and the last line prints it."
+  },
+  "task": "Write a class `Counter(start)` with an attribute `value`, a method `increment()` that adds 1 to `value` and returns it, and a method `as_pair()` that returns the tuple `(start, value)`.",
+  "hints": [
+    "Store both `start` and `value` on `self` in `__init__`.",
+    "`as_pair` must return a tuple, `(self.start, self.value)`, not a list."
+  ],
+  "solutionExplanation": "`__init__` keeps the start value and the current value; `increment` changes `value` and returns it; `as_pair` returns both as a tuple.",
+  "whyItMatters": "Objects that keep their own state are how most larger programs are organised."
+}

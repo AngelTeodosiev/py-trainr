@@ -1,0 +1,15 @@
+{
+  "title": "Comment lire les erreurs",
+  "theory": "Les erreurs font partie de la programmation : même les programmeurs expérimentés en font tous les jours. Quand Python ne comprend pas ton code, il s'arrête et affiche un message d'erreur. `SyntaxError` (une erreur de syntaxe) signifie que le code ne respecte pas les règles du langage : il manque une parenthèse ou un guillemet, ou quelque chose n'est pas à sa place. Le message indique sur quelle ligne se trouve le problème et souvent de quoi il s'agit, par exemple `'(' was never closed` (« la parenthèse n'a jamais été fermée »). Commence donc par lire le message, puis regarde la ligne indiquée et celle d'avant.",
+  "example": {
+    "code": "# Wrong:  print(\"Hi\"\n# Python: SyntaxError: '(' was never closed\nprint(\"Hi\")  # fixed: the bracket is closed",
+    "explanation": "Les commentaires montrent la ligne fausse et le message que Python afficherait pour elle. La dernière ligne est la version corrigée : la parenthèse fermante est à sa place et le programme affiche `Hi`."
+  },
+  "task": "Le programme contient deux erreurs. Clique sur **Exécuter**, lis le message, corrige la ligne qu'il indique et relance. Python montre une seule erreur à la fois, alors recommence jusqu'à ce que le programme affiche :\n\n```\nPython\nis\nfun\n```",
+  "hints": [
+    "Clique sur **Exécuter** et regarde sur quelle ligne se trouve l'erreur. Corrige une erreur à la fois et relance.",
+    "Sur la troisième ligne, il manque le guillemet fermant `\"` avant la parenthèse, et sur la première ligne, il manque la parenthèse fermante `)`."
+  ],
+  "solutionExplanation": "Une fois que tu as ajouté le guillemet sur la troisième ligne et la parenthèse sur la première, les trois appels à `print` sont écrits correctement et le programme affiche les trois mots.",
+  "whyItMatters": "Savoir lire les messages d'erreur te fera gagner des heures. Tous les programmeurs travaillent ainsi chaque jour, et souvent le message dit directement comment corriger le code."
+}

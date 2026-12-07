@@ -1,0 +1,16 @@
+{
+  "title": "Variables",
+  "theory": "A variable is a name under which the program remembers a value. You create it with the `=` sign: `age = 12` means \"remember 12 under the name `age`\". This is called **assignment**, and `=` here does not mean \"equals\" as in maths but \"store\". After that, wherever you write `age`, Python uses the remembered value. We write names in lowercase with an underscore between words, for example `first_name`, and choose names that say what they hold.",
+  "analogy": "Picture a box with a label. The label is the name of the variable, and inside is the value. When you write the name, Python looks in the box and takes what is inside.",
+  "example": {
+    "code": "city = \"Sofia\"\nprint(city)\nprint(\"I live in \" + city)",
+    "explanation": "The first line remembers `\"Sofia\"` under the name `city`. Then `print(city)` prints `Sofia`, and the last line joins the text and the value and prints `I live in Sofia`."
+  },
+  "task": "Create a variable `name` with the value `\"Maria\"` and a variable `hobby` with the value `\"chess\"`. Then use them to print the line `Maria likes chess`. Use the variables instead of writing the finished text.",
+  "hints": [
+    "Join the variables and the text with `+`. A variable name is written without quotes.",
+    "Don't forget the spaces around the word: `name + \" likes \" + hobby`."
+  ],
+  "solutionExplanation": "`name` and `hobby` hold the two words. `name + \" likes \" + hobby` joins them with the text between them, spaces included, and `print` shows the whole sentence.",
+  "whyItMatters": "Variables are the program's memory: they hold user names, prices, results of calculations. Without them a program cannot remember anything."
+}

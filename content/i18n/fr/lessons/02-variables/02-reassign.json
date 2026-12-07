@@ -1,0 +1,15 @@
+{
+  "title": "Changer la valeur",
+  "theory": "La valeur d'une variable peut changer : si tu affectes une nouvelle valeur au même nom, l'ancienne est oubliée. Comme Python exécute le code de haut en bas, `print` affiche la valeur que la variable a à ce moment précis. La nouvelle valeur peut être calculée à partir de l'ancienne : `score = score + 10` veut dire « prends le score actuel, ajoute 10 et range le résultat dans `score` ». Il existe aussi une écriture raccourcie qui fait la même chose : `score += 10`.",
+  "example": {
+    "code": "lives = 3\nprint(lives)\nlives = lives - 1\nprint(lives)\nlives -= 1\nprint(lives)",
+    "explanation": "Au départ, `lives` vaut `3`. Ensuite, on diminue la valeur de 1 deux fois, une fois avec l'écriture complète et une fois avec l'écriture raccourcie `-=`, donc le programme affiche `3`, `2` et `1`."
+  },
+  "task": "Le programme compte des pas et commence avec `steps = 0`. Après chaque promenade, ajoute à `steps` les pas de cette promenade et affiche le total actuel. Les promenades font `1200`, `800` et `2500` pas, donc tu dois voir :\n\n```\n1200\n2000\n4500\n```",
+  "hints": [
+    "Pour ajouter à l'ancienne valeur, tu as besoin de l'ancienne valeur elle-même : `steps = steps + ...`.",
+    "Après chaque promenade, écris deux lignes : `steps = steps + 1200` et `print(steps)`, puis la même chose pour `800` et pour `2500`."
+  ],
+  "solutionExplanation": "Chaque ligne `steps = steps + ...` prend le total actuel, ajoute les nouveaux pas et range le résultat dans `steps`. `print` après chaque promenade affiche le total jusque-là.",
+  "whyItMatters": "C'est ainsi que fonctionnent les compteurs et les totaux partout : un panier dans une boutique en ligne, les points dans un jeu, les pas dans une application de fitness."
+}

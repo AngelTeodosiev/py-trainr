@@ -1,0 +1,15 @@
+{
+  "title": "How to read errors",
+  "theory": "Errors are a normal part of programming: even experienced programmers make them every day. When Python does not understand your code, it stops and shows an error message. `SyntaxError` (a syntax error) means that the code does not follow the rules of the language: a bracket or a quote is missing, or something is written in the wrong place. The message tells you which line the problem is on and often what it is, for example `'(' was never closed` (the bracket was never closed). So first read the message, then look at the line it points to and the line before it.",
+  "example": {
+    "code": "# Wrong:  print(\"Hi\"\n# Python: SyntaxError: '(' was never closed\nprint(\"Hi\")  # fixed: the bracket is closed",
+    "explanation": "The comments show the wrong line and the message Python would show for it. The last line is the fixed version: the closing bracket is in place and the program prints `Hi`."
+  },
+  "task": "There are two errors in the program. Press **Run**, read the message, fix the line it points to and run it again. Python shows one error at a time, so repeat until the program prints:\n\n```\nPython\nis\nfun\n```",
+  "hints": [
+    "Press **Run** and see which line the error is on. Fix one error at a time and run again.",
+    "On the third line the closing quote `\"` before the bracket is missing, and on the first line the closing bracket `)` is missing."
+  ],
+  "solutionExplanation": "Once you add the quote on the third line and the bracket on the first, all three calls to `print` are written correctly and the program prints the three words.",
+  "whyItMatters": "Being able to read error messages will save you hours. Every programmer works this way every day, and the message often tells you straight away how to fix the code."
+}
