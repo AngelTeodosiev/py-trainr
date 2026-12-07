@@ -5,8 +5,15 @@ a target phase. Move an item into a task file in `docs/tasks/` when its phase st
 
 | Item | Context | Target |
 |---|---|---|
-| Separate the example from the task | Learners copied the read-only example instead of solving the task (seen twice in Phase 2 acceptance testing: lessons 2 and 10). Label it "Example — read only", keep the task next to the editor, consider a "▶ Run example" button. | Phase 4 |
 | Source-aware checks | For lessons where *how* matters (must use a variable; must comment a line out rather than delete it), a check needs to see the learner's source code, not only its output. | After Phase 4 |
-| Bundle size | The main bundle is about 1.1 MB (350 kB gzip) because of Shiki and markdown-it. Code-split the lesson renderer. | Phase 4 |
-| Dark code theme | Shiki's dark theme is loaded but not active. Switch it with the app theme. | Phase 4 |
-| E2E in more browsers | E2E tests run only in Chromium. Add Firefox and WebKit. | Phase 4 |
+| Dark code theme | Shiki's dark theme is loaded but not active. Switch it with the app theme. | Phase 4b |
+| `npm audit` warnings from `workbox-build` | `glob` and `minimatch` (moderate) come in through `vite-plugin-pwa` → `workbox-build` and run only at build time; nothing reaches the shipped app. `npm audit fix --force` would downgrade `vite-plugin-pwa`. Check again at the next dependency update. | Next dependency update |
+| Update banner end-to-end | Playwright cannot intercept the browser's request for a new `sw.js`, so the "new version" flow has unit tests only and is checked by hand after a deploy (ADR 0004). | When Playwright supports it |
+
+## Done
+
+| Item | Done in |
+|---|---|
+| Separate the example from the task ("Example — read only", task above the editor, ▶ Run example) | Phase 4a |
+| Bundle size: the lesson renderer and the editor load with the lesson page | Phase 4a |
+| E2E in Chromium, Firefox and WebKit | Phase 4a |

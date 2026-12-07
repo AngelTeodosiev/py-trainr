@@ -1,11 +1,8 @@
-/* Phase 1: plain, functional styles only. Design tokens arrive in Phase 4. */
+/* Fonts live behind these two tokens so they can be swapped in one place (docs/ux.md Â§8). */
 :root {
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  font-family: var(--font-sans);
   line-height: 1.5;
   color: #0f172a;
   background: #f8fafc;
@@ -15,11 +12,16 @@ body {
   margin: 0;
 }
 
+/* A display rule on a class must never show an element marked hidden (mobile tab panels). */
+[hidden] {
+  display: none !important;
+}
+
 pre,
 code,
 textarea,
 .cm-editor {
-  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
 }
 
@@ -46,9 +48,44 @@ textarea,
   white-space: nowrap;
 }
 
-.app-bar .python-status {
+.app-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
   margin-left: auto;
-  text-align: right;
+}
+
+.app-status p {
+  margin: 0;
+}
+
+.network-status--offline {
+  padding: 0 0.5rem;
+  font-weight: 600;
+  color: #fff;
+  background: #475569;
+  border-radius: 4px;
+}
+
+.update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: #fef3c7;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* On a phone the Python status gets its own row under the menu, name and language switcher. */
@@ -63,11 +100,11 @@ textarea,
     margin-left: auto;
   }
 
-  .app-bar .python-status {
+  .app-bar .app-status {
     order: 1;
     flex-basis: 100%;
+    justify-content: flex-start;
     margin: 0.25rem 0 0.5rem;
-    text-align: left;
     font-size: 0.875rem;
   }
 }
@@ -373,8 +410,167 @@ button.link {
   color: #b91c1c;
 }
 
+/* The example is something to read, not to edit: a muted, dashed block with no editor look. */
+.example {
+  margin: 1rem 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  /* Light enough for Shiki's comment color (#6a737d) to keep 4.5:1. */
+  background: #f6f8fa;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+}
+
+.example h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1rem;
+  color: #475569;
+}
+
+.example .code-block pre {
+  background-color: transparent !important;
+  border: 0;
+  padding: 0.25rem 0;
+}
+
+.example-output {
+  margin: 0.5rem 0;
+}
+
+.example-output pre {
+  margin: 0.25rem 0 0;
+  padding: 0.5rem;
+  white-space: pre-wrap;
+  background: #fff;
+  border-left: 3px solid #94a3b8;
+}
+
+.task--workspace {
+  margin-bottom: 0.25rem;
+}
+
+.task--workspace h2 {
+  margin-top: 0;
+}
+
+.workspace-code,
+.workspace-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* Phone layout (docs/ux.md §6): tabs, a fixed Run / Check bar and a key helper bar. */
+.lesson-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #fff;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.lesson-tabs button {
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+
+.lesson-tabs button[aria-selected="true"] {
+  font-weight: 600;
+  border-bottom-color: #2563eb;
+}
+
+.tab-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #b91c1c;
+}
+
+.mobile-dock {
+  position: fixed;
+  right: 0;
+  left: 0;
+  z-index: 15;
+  background: #fff;
+  border-top: 1px solid #cbd5e1;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.mobile-actions button {
+  justify-content: center;
+  min-height: 48px;
+}
+
+.key-helper {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.key-helper button {
+  flex: 1 0 44px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  font-family: var(--font-mono);
+  border: 0;
+  border-right: 1px solid #e2e8f0;
+  border-radius: 0;
+}
+
 @media (max-width: 767px) {
   .lesson {
     grid-template-columns: 1fr;
   }
+
+  /* The tabs stick to the top instead of the two-row app bar. */
+  .app-bar {
+    position: static;
+  }
+
+  /* Room for the fixed Run / Check bar. */
+  .lesson-page--mobile {
+    padding-bottom: 5rem;
+  }
+
+  button,
+  .button {
+    min-height: 44px;
+  }
+
+  .lesson-text .task {
+    margin-top: 1.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #cbd5e1;
+  }
+}
+
+.settings section {
+  margin-bottom: 1.5rem;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The file input is visually hidden; its label is the visible button and shows its focus. */
+.sr-only:focus-visible + .button {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
 }

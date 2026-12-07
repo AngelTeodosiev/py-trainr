@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test";
 
 /** Waits for Python to be ready, whatever the interface language. */
 export async function waitForPython(page: Page) {
-  await expect(page.getByRole("status")).toHaveAttribute("data-status", "ready", {
+  await expect(page.getByTestId("python-status")).toHaveAttribute("data-status", "ready", {
     timeout: 60_000,
   });
 }
@@ -18,7 +18,9 @@ export async function setCode(page: Page, code: string) {
   const editor = page.locator(".cm-content");
   await editor.click();
   await page.keyboard.press("ControlOrMeta+A");
-  await page.keyboard.insertText(code);
+  // Firefox rejects insertText(""), so an empty editor is made by deleting the selection.
+  if (code === "") await page.keyboard.press("Backspace");
+  else await page.keyboard.insertText(code);
 }
 
 export const run = (page: Page) => page.getByTestId("run").click();

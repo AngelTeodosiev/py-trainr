@@ -25,7 +25,7 @@ Py-TrainR
 │   └── Module 1…7
 │       └── Lesson
 ├── Scratchpad
-└── Settings (language, theme, editor font size, export / import)
+└── Settings (#/settings: language, install, export / import; theme arrives in Phase 4b)
 ```
 
 ## 4. Top app bar (56 px)
@@ -62,8 +62,27 @@ The results panel is collapsible and resizable. "Next lesson" gets the accent af
 - Tabs under the top bar: **Lesson | Code | Result**, with a dot badge on Result when there is a new result
   or a failed test.
 - Fixed bottom action bar: **Run** and **Check**, reachable with the thumb.
-- Keyboard helper bar above the on-screen keyboard: `Tab` (4 spaces), `:`, `(`, `)`, `[`, `]`, `"`, `=`, `_`.
-- Switching tabs never loses code.
+- Keyboard helper bar above the on-screen keyboard, 7 keys: `Tab` (4 spaces), `:`, `()`, `[]`, `""`, `=`, `_`.
+  A pair key inserts both characters and puts the cursor between them. Seven 44 px keys fit a 375 px
+  screen without scrolling.
+  It appears while the editor has focus, sits on the bottom bar and moves above the keyboard
+  (Visual Viewport API). Its buttons never take focus, so the cursor and the keyboard stay.
+- Switching tabs never loses code, cursor, undo history or results: the three panels stay mounted and
+  only the selected one is shown.
+- The Lesson tab ends with the task and a **Go to code →** button. The app bar scrolls away; the tabs stay
+  at the top.
+- Touch targets are at least 44 px.
+
+## 6a. Example and task
+
+Learners copied the example instead of solving the task (Phase 2 acceptance testing), so:
+
+- The example is a different kind of block: heading **Example — read only**, a muted surface with a dashed
+  border, highlighted code with no editor look (no gutter, no line numbers, no cursor).
+- **▶ Run example** runs the example in the worker and shows its output under it. It never touches the
+  editor, the results panel or progress.
+- On desktop the task sits directly above the editor, in the workspace column; the lesson column ends with
+  the example.
 
 ## 7. Color tokens (starting point, verify contrast in real components)
 
@@ -83,9 +102,13 @@ Theme default: follow the system (`prefers-color-scheme`); the user can override
 
 ## 8. Typography
 
-- UI and lessons: Inter or the system sans-serif stack; must render Cyrillic well.
+- UI and lessons: **IBM Plex Sans** (400, 600). Code and editor: **IBM Plex Mono** (400, 600).
+- Both are self-hosted from `@fontsource` (`src/fonts.css`): only the latin, latin-ext (French) and cyrillic
+  (Bulgarian) subsets, `woff2`, `font-display: swap`, with `unicode-range` so a page downloads only the
+  subsets it uses. All twelve files (≈ 180 KB) are precached for offline use.
+- They are used only through the tokens `--font-sans` and `--font-mono`, so a font changes in one place.
 - Lesson title 22 px / 1.3 / 600. Body 16 px / 1.6, max width 65ch.
-- Code: JetBrains Mono or Fira Code, fallback `monospace`, 14–15 px / 1.5; clear 0/O and 1/l/I.
+- Code 14–15 px / 1.5; Plex Mono has a clear 0/O and 1/l/I.
 - Editor font size adjustable in settings.
 
 ## 9. States and micro-interactions
@@ -98,7 +121,8 @@ Theme default: follow the system (`prefers-color-scheme`); the user can override
 | Fail | Failed tests expand with Expected / Actual and highlight whitespace or type differences |
 | 2 failed checks | Banner "Stuck? See a hint" |
 | Timeout | Message "Your code ran too long (maybe an endless loop?)"; Python restarts; code kept |
-| Offline | Offline badge; shows whether the course is fully cached |
+| Offline | "Offline" badge in the top bar. "Ready offline" once the app and Python are cached |
+| New version | Banner "New version available" with **Reload**; never reloads on its own, saves first |
 
 Animations only to explain a change. Respect `prefers-reduced-motion`.
 

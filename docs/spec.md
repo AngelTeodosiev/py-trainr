@@ -156,15 +156,18 @@ server. Hidden tests are visible to anyone who inspects the bundle — that is a
 | `progress:{lessonId}` | status, attempts, failedChecks, hintsUsed, solutionViewed, updatedAt |
 | `draft:{lessonId}` | code, updatedAt |
 | `scratchpad` | code, stdin |
-| `settings` | language, theme (`system` \| `light` \| `dark`), editorFontSize |
+| `settings` | language, theme (`system` \| `light` \| `dark`), editorFontSize, iosBackupTipDismissed |
 | `meta` | schemaVersion, lastLessonId |
 
 Export file: `{ "app": "py-trainr", "schemaVersion": 1, "exportedAt": "...", "data": { ... } }`.
 
 ### 5.5 PWA
-- Manifest + service worker via vite-plugin-pwa.
-- CacheFirst for hashed assets and Pyodide files; StaleWhileRevalidate for course JSON.
+- Manifest + service worker via vite-plugin-pwa; icons generated from `brand/` by `npm run icons`.
+- CacheFirst for hashed assets and the pinned Pyodide files. Course content is bundled into hashed
+  chunks, so it is precached with the app and updated with it (not StaleWhileRevalidate; see ADR 0004).
 - Visible offline status and "ready offline" indicator.
+- A new version is applied only when the learner presses Reload in the update banner, after pending
+  saves are written.
 
 ### 5.6 i18n
 - UI strings: `content/i18n/<lang>/ui.json`. Module titles: `content/i18n/<lang>/modules.json`.

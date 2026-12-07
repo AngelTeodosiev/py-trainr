@@ -6,6 +6,8 @@ describe("hash router", () => {
     expect(parseHash("")).toEqual({ name: "home" });
     expect(parseHash("#/")).toEqual({ name: "home" });
     expect(parseHash("#/scratchpad")).toEqual({ name: "scratchpad" });
+    expect(parseHash("#/settings")).toEqual({ name: "settings" });
+    expect(hrefFor({ name: "settings" })).toBe("#/settings");
     expect(parseHash("#/lesson/01-first-steps/01-hello")).toEqual({
       name: "lesson",
       id: "01-first-steps/01-hello",

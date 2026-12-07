@@ -65,6 +65,16 @@ export function Drawer({ open, onClose, route, titles }: Props) {
               {t("nav.scratchpad")}
             </a>
           </li>
+          <li>
+            <a
+              href={hrefFor({ name: "settings" })}
+              onClick={onClose}
+              aria-current={route.name === "settings" ? "page" : undefined}
+              data-testid="settings-link"
+            >
+              {t("nav.settings")}
+            </a>
+          </li>
         </ul>
         {course.modules.map((module, moduleIndex) => {
           const solved = countSolved(module.lessons, progress);

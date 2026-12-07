@@ -24,7 +24,8 @@
     "lessonPosition": "Module {{module}}: {{moduleTitle}} · Lesson {{lesson}} of {{total}}",
     "previous": "Previous",
     "next": "Next lesson",
-    "nextShortcut": "Ctrl/Cmd + Enter"
+    "nextShortcut": "Ctrl/Cmd + Enter",
+    "settings": "Settings"
   },
   "lessonStatus": {
     "not_started": "Not started",
@@ -42,10 +43,20 @@
     "loading": "Loading the lesson…",
     "notFound": "This lesson does not exist.",
     "analogyHeading": "Think of it like this",
-    "exampleHeading": "Example",
+    "exampleHeading": "Example — read only",
     "taskHeading": "Task",
     "whyItMattersHeading": "Why it matters",
-    "fixtureTitle": "Test fixture: {{id}}"
+    "fixtureTitle": "Test fixture: {{id}}",
+    "runExample": "Run example",
+    "exampleOutput": "Output of the example",
+    "goToCode": "Go to code",
+    "tabsLabel": "Lesson sections",
+    "tab": {
+      "lesson": "Lesson",
+      "code": "Code",
+      "result": "Result"
+    },
+    "newResult": "new result"
   },
   "editor": {
     "label": "Python code editor",
@@ -54,7 +65,10 @@
     "reset": "Reset",
     "resetConfirm": "Reset the code to the starting version? Your changes in this lesson will be lost.",
     "running": "Running…",
-    "stdinLabel": "Input for input() (one line per call)"
+    "stdinLabel": "Input for input() (one line per call)",
+    "keyHelperLabel": "Insert symbols",
+    "insertIndent": "Insert 4 spaces",
+    "insertChar": "Insert {{char}}"
   },
   "hints": {
     "button": "Hint {{next}}/{{total}}",
@@ -116,5 +130,34 @@
     "IndexError": "You asked for a position that does not exist. Positions start at 0 and the last one is length − 1.",
     "KeyError": "This key is not in the dictionary. Check its spelling, or that you added it first.",
     "AttributeError": "This value has no attribute or method with that name. Check the spelling and the type of the value."
+  },
+  "pwa": {
+    "offline": "Offline",
+    "notCached": "Python is not downloaded for offline use yet.",
+    "readyOffline": "Ready offline",
+    "updateAvailable": "New version available.",
+    "reload": "Reload",
+    "install": "Install the app",
+    "iosInstall": "To install the app: tap Share, then “Add to Home Screen”."
+  },
+  "settings": {
+    "title": "Settings",
+    "languageHeading": "Language",
+    "appHeading": "App",
+    "backupHeading": "Backup",
+    "backupIntro": "Your progress and code are stored only in this browser. Download them as a file to move them to another device or keep them safe.",
+    "export": "Download a backup",
+    "import": "Restore from a file",
+    "importConfirm": "Replace all data in this browser with the backup from {{date}} (lessons with progress: {{count}})? This cannot be undone.",
+    "restored": "The backup was restored.",
+    "importError": {
+      "notJson": "This file is not JSON.",
+      "notBackup": "This is not a Py-TrainR backup.",
+      "newerVersion": "This backup is from a newer version of the app. Reload the page and try again.",
+      "badData": "The file is damaged or incomplete. Nothing was changed."
+    },
+    "iosTip": "On iPhone and iPad, Safari may delete this site's data if you don't open it for a while. Download a backup to keep your progress safe.",
+    "iosTipAction": "Go to backup",
+    "dismiss": "Dismiss"
   }
 }

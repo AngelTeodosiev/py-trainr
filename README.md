@@ -4,8 +4,9 @@ Learn Python from zero to just past OOP with short lessons and small exercises t
 automatically. Python runs entirely in your browser (Pyodide in a Web Worker); there is no backend
 and no account.
 
-**Status:** Phase 3, three languages: the interface and the 10 lessons in Bulgarian, English and French,
-with a language switcher. Hints, progress and drafts saved in the browser, scratchpad.
+**Status:** Phase 4a, an installable app that works offline: the 10 lessons in Bulgarian, English and
+French, a phone layout with Lesson / Code / Result tabs, a read-only example you can run, and backup of
+your progress to a file. Python is cached for offline use after the first visit.
 Live demo: https://angelteodosiev.github.io/py-trainr/
 
 ## Run locally
@@ -22,9 +23,11 @@ Other scripts:
 ```sh
 npm run build        # production build into dist/
 npm test             # unit tests (Vitest)
-npm run test:e2e     # end-to-end tests (Playwright; first run: npx playwright install chromium)
+npm run test:e2e     # end-to-end tests in Chromium, Firefox and WebKit
+                     # (first run: npx playwright install chromium firefox webkit)
 npm run validate     # validate content files
 npm run lint         # ESLint + Prettier check
+npm run icons        # rebuild public/icons/ from brand/py-trainr-logo.png
 ```
 
 ## How it works
@@ -38,6 +41,10 @@ npm run lint         # ESLint + Prettier check
 - `content/`: lessons as data (language-neutral JSON plus translated text), JSON Schemas, test fixtures.
   `npm run validate` checks every file; `npm test` runs every lesson in real Python. See
   `docs/adr/0002-lesson-engine.md`.
+- `src/features/pwa/`: service worker registration, offline status, update banner, install button.
+  See `docs/adr/0004-pwa-and-offline.md`.
+- `src/features/backup/`: the Settings page with export and import of all local data.
+- `brand/`: the source logo; every icon in `public/icons/` is generated from it.
 - `docs/`: product spec, UX, content model, task descriptions.
 
 ## License

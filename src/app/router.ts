@@ -2,12 +2,14 @@
 //   #/                      home
 //   #/lesson/<module>/<id>  a lesson (also #/lesson/fixtures/<name>)
 //   #/scratchpad            free practice
+//   #/settings              language, app, backup
 import { useSyncExternalStore } from "react";
 
 export type Route =
   | { name: "home" }
   | { name: "lesson"; id: string }
   | { name: "scratchpad" }
+  | { name: "settings" }
   | { name: "notFound"; hash: string };
 
 const LESSON_PREFIX = "#/lesson/";
@@ -15,6 +17,7 @@ const LESSON_PREFIX = "#/lesson/";
 export function parseHash(hash: string): Route {
   if (hash === "" || hash === "#" || hash === "#/") return { name: "home" };
   if (hash === "#/scratchpad") return { name: "scratchpad" };
+  if (hash === "#/settings") return { name: "settings" };
   if (hash.startsWith(LESSON_PREFIX)) {
     const id = decodeURIComponent(hash.slice(LESSON_PREFIX.length));
     if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(id)) return { name: "lesson", id };
@@ -28,6 +31,8 @@ export function hrefFor(route: Exclude<Route, { name: "notFound" }>): string {
       return "#/";
     case "scratchpad":
       return "#/scratchpad";
+    case "settings":
+      return "#/settings";
     case "lesson":
       return `${LESSON_PREFIX}${route.id}`;
   }
