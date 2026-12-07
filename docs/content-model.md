@@ -18,9 +18,11 @@ content/
   i18n/en/lessons/01-first-steps/01-hello.json
   i18n/fr/lessons/01-first-steps/01-hello.json
   i18n/<lang>/ui.json                           # interface strings
+  fixtures/<name>.json                          # test-only lessons, not in course.json
 ```
 
-Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`.
+Lesson id = `<module-slug>/<lesson-slug>`, e.g. `01-first-steps/01-hello`. Fixture id = `fixtures/<name>`;
+fixtures are reachable at `#/lesson/fixtures/<name>` and their text is optional.
 
 ## 2. course.json
 
@@ -133,8 +135,13 @@ A step is either `{ "call": name, "args"?: [], "expected"?: any }` or `{ "attr":
 ```json
 { "type": "custom", "test": "assert is_even(4) is True, 'is_even(4) should be True'\nassert is_even(7) is False, 'is_even(7) should be False'" }
 ```
-The test runs after the user's code in the same namespace. Each failing `assert` message is shown as the
-"Expected" text. Use only when the other types cannot express the check.
+The test runs after the user's code in the same namespace, one top-level statement at a time:
+- each top-level `assert` is one test case; its message (or, without a message, its condition) is shown as
+  the "Expected" text, and every failing assert is reported, not only the first;
+- other top-level statements (setup such as `numbers = [4, 7]`) run in order so later asserts can use them;
+  they appear as a case only if they raise.
+
+Use only when the other types cannot express the check.
 
 ## 6. Output normalization (for `output`)
 

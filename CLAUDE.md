@@ -75,7 +75,8 @@ Do not add other runtime dependencies without asking the architect.
 content/
   course.json                     # module and lesson order
   schema/                         # JSON Schemas
-  lessons/<module>/<lesson>.json  # language-neutral: starterCode, check, stdin, timeoutMs, solution
+  lessons/<module>/<lesson>.json  # language-neutral: starterCode, check, stdin, timeoutMs, solution, mistakes
+  fixtures/<name>.json            # test-only lessons (not in course.json)
   i18n/<lang>/lessons/...         # title, theory, analogy?, example, task, hints[2], solutionExplanation
   i18n/<lang>/ui.json             # interface strings
 src/
@@ -92,7 +93,7 @@ npm run dev          # local dev server
 npm run build        # production build (runs the typecheck first)
 npm run preview      # serve the production build
 npm run typecheck    # tsc, no emit
-npm test             # Vitest
+npm test             # Vitest, incl. the content test (every lesson in real Python via Pyodide in Node)
 npm run test:e2e     # Playwright
 npm run validate     # validate content against JSON Schemas
 npm run lint         # ESLint + Prettier check
