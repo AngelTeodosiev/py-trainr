@@ -152,7 +152,13 @@ export function LessonView({ lesson, text, initialCode }: Props) {
 
   const runButtons = (
     <>
-      <button type="button" onClick={() => void run()} disabled={busy} data-testid="run">
+      <button
+        type="button"
+        className="run"
+        onClick={() => void run()}
+        disabled={busy}
+        data-testid="run"
+      >
         ▶ {t("editor.run")}
       </button>
       <button
