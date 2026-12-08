@@ -1,0 +1,15 @@
+{
+  "title": "Floor division",
+  "theory": "You already know that `/` gives a decimal number: `17 / 5` is `3.4`. Often, though, you want to know **how many whole times** one number fits into another. That is what the `//` operator does, called floor division: `17 // 5` is `3`, because five fits into 17 three times. What is left over is simply ignored, with no rounding up: `19 // 5` is also `3`. When both numbers are integers, the result is an integer.",
+  "example": {
+    "code": "pages = 50\nper_day = 8\nprint(pages / per_day)\nprint(pages // per_day)",
+    "explanation": "The first line prints `6.25` and the second `6`: 50 pages at 8 a day make 6 full days of reading."
+  },
+  "task": "Eggs are packed into boxes of 6. The program reads how many eggs there are. Print only how many boxes will be **full**. For `20` eggs the answer is `3`.",
+  "hints": [
+    "You want to know how many whole times 6 fits into the number of eggs, with no fraction.",
+    "Divide `eggs` by `6` with `//`, not `/`, and print the result."
+  ],
+  "solutionExplanation": "`eggs // 6` counts the full groups of 6. With `20` eggs that is 3 boxes, and the other 2 eggs do not fill a fourth one.",
+  "whyItMatters": "`//` works out how many full pages, cartons or minutes you get from a larger amount."
+}

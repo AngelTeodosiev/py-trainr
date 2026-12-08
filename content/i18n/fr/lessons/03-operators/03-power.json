@@ -1,0 +1,15 @@
+{
+  "title": "Les puissances",
+  "theory": "L'opérateur `**` élève un nombre à une puissance : il le multiplie par lui-même plusieurs fois. `5 ** 2` vaut `5 * 5`, soit `25`, et `2 ** 4` vaut `2 * 2 * 2 * 2`, soit `16`. Le nombre à gauche est celui qu'on multiplie, et le nombre à droite dit combien de fois il intervient. Attention : en Python, le signe `^` n'est **pas** une puissance et donne un tout autre résultat.",
+  "example": {
+    "code": "print(2 ** 10)\nprint(4 ** 2)\nprint(4 * 2)",
+    "explanation": "Les lignes affichent `1024`, `16` et `8`. Les deux dernières montrent la différence : `4 ** 2` vaut `4 * 4`, alors que `4 * 2` vaut `4 + 4`."
+  },
+  "task": "Le programme lit la longueur d'un côté, `side`. Affiche sur deux lignes :\n\n1. l'aire d'un carré ayant ce côté (`side` à la puissance deux);\n2. le volume d'un cube ayant cette arête (`side` à la puissance trois).\n\nPour `3`, tu dois obtenir `9` et `27`.",
+  "hints": [
+    "Une puissance s'écrit avec deux astérisques. Quel nombre va à gauche et lequel à droite?",
+    "`side` est à gauche et la puissance à droite : `side ** 2` pour le carré, et de la même façon avec `3` pour le cube."
+  ],
+  "solutionExplanation": "`side ** 2` vaut `side * side`, et `side ** 3` vaut `side * side * side`. Pour `3`, cela donne `9` et `27`.",
+  "whyItMatters": "On rencontre les puissances dans les aires et les volumes, dans les tailles de mémoire (`2 ** 10`) et dans les intérêts qui s'accumulent au fil des ans."
+}

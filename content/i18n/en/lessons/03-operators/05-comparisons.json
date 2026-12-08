@@ -1,0 +1,15 @@
+{
+  "title": "Comparisons",
+  "theory": "A comparison is a question to Python, and the answer is `True` or `False`. The operators are `<` (less than), `>` (greater than), `<=` (less than or equal), `>=` (greater than or equal), `==` (equal) and `!=` (not equal). Do not mix up `=` and `==`: with `=` you **assign** a value to a variable, and with `==` you **ask** whether two values are equal. The result is a boolean (`bool`), and you can print it or keep it in a variable.",
+  "example": {
+    "code": "speed = 50\nprint(speed > 30)\nprint(speed == 60)\nprint(speed != 60)",
+    "explanation": "`50` is greater than `30`, so the first line is `True`. The speed is not equal to `60`, so the second is `False` and the third `True`."
+  },
+  "task": "The program reads an age. Print on two lines:\n\n1. whether the person is **18 or older**;\n2. whether they are **exactly** 18.\n\nFor `20` you should get `True` and `False`.",
+  "hints": [
+    "“18 or older” includes 18 itself. Which operator includes it? For “exactly” you need a comparison, not an assignment.",
+    "The first line compares `age` with `18` using `>=`, and the second using `==`. Put each comparison straight into `print`."
+  ],
+  "solutionExplanation": "`age >= 18` is `True` for 18 itself as well, while `age > 18` would not be. `age == 18` asks about equality without changing `age`.",
+  "whyItMatters": "Every check in software starts with a comparison: is there enough stock, is the password right, has the deadline passed."
+}

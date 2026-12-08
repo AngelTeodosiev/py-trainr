@@ -1,0 +1,15 @@
+{
+  "title": "La division entière",
+  "theory": "Tu sais déjà que `/` donne un nombre décimal : `17 / 5` vaut `3.4`. Pourtant, tu veux souvent savoir **combien de fois entières** un nombre entre dans un autre. C'est le rôle de l'opérateur `//`, appelé division entière : `17 // 5` vaut `3`, parce que 5 entre trois fois dans 17. Ce qui reste est simplement ignoré, sans arrondir vers le haut : `19 // 5` vaut aussi `3`. Quand les deux nombres sont des entiers, le résultat est un entier.",
+  "example": {
+    "code": "pages = 50\nper_day = 8\nprint(pages / per_day)\nprint(pages // per_day)",
+    "explanation": "La première ligne affiche `6.25` et la deuxième `6` : 50 pages à raison de 8 par jour font 6 journées complètes de lecture."
+  },
+  "task": "Les œufs sont rangés dans des boîtes de 6. Le programme lit le nombre d'œufs. Affiche seulement combien de boîtes seront **pleines**. Pour `20` œufs, la réponse est `3`.",
+  "hints": [
+    "Tu cherches combien de fois entières 6 entre dans le nombre d'œufs, sans partie décimale.",
+    "Divise `eggs` par `6` avec `//`, et non `/`, puis affiche le résultat."
+  ],
+  "solutionExplanation": "`eggs // 6` compte les groupes complets de 6. Avec `20` œufs, cela fait 3 boîtes, et les 2 œufs restants n'en remplissent pas une quatrième.",
+  "whyItMatters": "`//` sert à calculer combien de pages, de cartons ou de minutes complètes on obtient à partir d'une quantité plus grande."
+}

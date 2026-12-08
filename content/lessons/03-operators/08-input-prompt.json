@@ -14,7 +14,7 @@
   },
   "solution": "width = int(input(\"Width: \"))\nlength = int(input(\"Length: \"))\nprint(f\"Area: {width * length}\")\n",
   "mistakes": [
-    "name = input(\"Your name: \")\nyear = int(input(\"Birth year: \"))\nprint(f\"{name}: {2030 - year}\")\n",
+    "name = input(\"Your name: \")\nyear = int(input(\"Birth year: \"))\nprint(f\"{name}: {2027 - year}\")\n",
     "width = int(input())\nlength = int(input())\nprint(f\"Area: {width * length}\")\n",
     "width = input(\"Width: \")\nlength = input(\"Length: \")\nprint(f\"Area: {width * length}\")\n",
     "width = int(input(\"Width: \"))\nlength = int(input(\"Length: \"))\nprint(f\"Area: {width + length}\")\n"

@@ -1,0 +1,15 @@
+{
+  "title": "input() avec une question",
+  "theory": "Jusqu'ici, `input()` attendait en silence, et l'utilisateur ne savait pas quoi saisir. Entre les parenthèses, tu peux écrire un texte appelé invite : `input(\"Name: \")` l'affiche d'abord, puis lit la ligne. La conversion peut se faire sur la même ligne : `age = int(input(\"Age: \"))`. La fonction intérieure `input()` s'exécute en premier, puis `int()` transforme le texte lu en nombre. Ici, ce qui est saisi n'apparaît pas à l'écran, donc dans la sortie les invites se suivent sur une seule ligne.",
+  "example": {
+    "code": "name = input(\"Your name: \")\nyear = int(input(\"Birth year: \"))\nprint(f\"{name}: {2027 - year}\")",
+    "explanation": "Chaque invite dit quoi saisir. `year` est un nombre dès sa première ligne, il peut donc servir tout de suite dans une soustraction."
+  },
+  "task": "Écris un programme qui demande la largeur d'une pièce avec l'invite `Width: ` et sa longueur avec l'invite `Length: ` (les deux ont une espace après le deux-points). Affiche ensuite l'aire sous la forme `Area: 20`. Les dimensions sont des entiers.\n\nLe champ sous l'éditeur contient `4` et `5`. La sortie ressemblera à ceci :\n\n```\nWidth: Length: Area: 20\n```",
+  "hints": [
+    "Le texte de l'invite s'écrit entre guillemets dans les parenthèses de `input`. Ce que tu lis est du texte, et tu vas multiplier.",
+    "Chacune des deux lignes a la forme `width = int(input(\"Width: \"))`. À la fin, affiche une f-string dans laquelle tu multiplies les deux variables."
+  ],
+  "solutionExplanation": "Chaque `input()` affiche son invite et renvoie le texte saisi, et `int()` le transforme en nombre. C'est pourquoi `width * length` est une vraie multiplication.",
+  "whyItMatters": "Les programmes en terminal, comme les installateurs et les scripts de configuration, interrogent l'utilisateur exactement ainsi."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Quel opérateur passe en premier",
+  "theory": "Tu sais déjà que la multiplication et la division passent avant l'addition et que les parenthèses changent l'ordre. Avec les nouveaux opérateurs, l'ordre complet est le suivant : d'abord les parenthèses, puis `**`, puis `*`, `/`, `//` et `%`, et enfin `+` et `-`. Les opérateurs d'un même groupe s'exécutent de gauche à droite : `20 // 3 * 2` vaut `6 * 2`, soit `12`. Quand tu n'es pas sûr, mets des parenthèses : le code devient aussi plus facile à lire.",
+  "example": {
+    "code": "print(2 * 3 ** 2)\nprint((2 * 3) ** 2)\nprint(20 - 8 - 2)\nprint(20 - (8 - 2))",
+    "explanation": "`3 ** 2` est calculé avant la multiplication, donc la première ligne donne `18` et la deuxième `36`. La soustraction va de gauche à droite : `10`, mais avec des parenthèses on obtient `14`."
+  },
+  "task": "Le programme lit trois notes sous forme d'entiers. Affiche leur moyenne : leur somme divisée par `3` avec `/`. Pour `4`, `5` et `6`, tu dois obtenir `5.0`.",
+  "hints": [
+    "Sans parenthèses, seul le dernier nombre est divisé par 3. Qu'est-ce qui doit être calculé en premier?",
+    "Mets l'addition des trois variables entre parenthèses, puis divise avec `/ 3`."
+  ],
+  "solutionExplanation": "Les parenthèses obligent Python à additionner d'abord les trois nombres, puis seulement à diviser la somme. Sans elles, la division ne toucherait que `third`.",
+  "whyItMatters": "Les moyennes, les rabais et les taxes sont souvent faux justement à cause de parenthèses oubliées, et le programme ne signale aucune erreur."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Les comparaisons",
+  "theory": "Une comparaison est une question posée à Python, et la réponse est `True` (vrai) ou `False` (faux). Les opérateurs sont `<` (plus petit), `>` (plus grand), `<=` (plus petit ou égal), `>=` (plus grand ou égal), `==` (égal) et `!=` (différent). Ne confonds pas `=` et `==` : avec `=` tu **affectes** une valeur à une variable, et avec `==` tu **demandes** si deux valeurs sont égales. Le résultat est un booléen (`bool`), et tu peux l'afficher ou le garder dans une variable.",
+  "example": {
+    "code": "speed = 50\nprint(speed > 30)\nprint(speed == 60)\nprint(speed != 60)",
+    "explanation": "`50` est plus grand que `30`, donc la première ligne donne `True`. La vitesse n'est pas égale à `60`, donc la deuxième donne `False` et la troisième `True`."
+  },
+  "task": "Le programme lit un âge. Affiche sur deux lignes :\n\n1. si la personne a **18 ans ou plus**;\n2. si elle a **exactement** 18 ans.\n\nPour `20`, tu dois obtenir `True` et `False`.",
+  "hints": [
+    "« 18 ans ou plus » inclut 18. Quel opérateur l'inclut? Pour « exactement », il te faut une comparaison, pas une affectation.",
+    "La première ligne compare `age` à `18` avec `>=`, et la deuxième avec `==`. Mets chaque comparaison directement dans `print`."
+  ],
+  "solutionExplanation": "`age >= 18` donne `True` aussi pour 18 ans, ce que `age > 18` ne ferait pas. `age == 18` demande s'il y a égalité, sans modifier `age`.",
+  "whyItMatters": "Toute vérification dans un logiciel commence par une comparaison : le stock suffit-il, le mot de passe est-il bon, la date limite est-elle passée."
+}

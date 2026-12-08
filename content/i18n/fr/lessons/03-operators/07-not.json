@@ -1,0 +1,15 @@
+{
+  "title": "Inverser avec not",
+  "theory": "L'opérateur `not` (non) inverse une valeur booléenne : `not True` vaut `False`, et `not False` vaut `True`. Il s'écrit **devant** la valeur ou la comparaison. Il est pratique quand tu as une variable qui répond à une question et que tu as besoin du contraire. Des noms comme `is_open` ou `is_member` permettent de lire ce genre de code presque comme une phrase : `not is_open`.",
+  "example": {
+    "code": "is_open = False\nprint(not is_open)\nprint(not 5 > 3)",
+    "explanation": "`is_open` vaut `False`, donc `not is_open` vaut `True`. `5 > 3` est vrai, et `not` le transforme en `False`."
+  },
+  "task": "Les membres d'un club entrent gratuitement, et tous les autres paient des frais. Le programme lit une réponse et garde dans `is_member` si c'est `yes`. Affiche `True` si la personne **doit payer**, et `False` sinon. Utilise `not`.",
+  "hints": [
+    "Celui qui n'est pas membre paie. Tu as une variable qui dit le contraire de ce qu'il te faut.",
+    "Place `not` devant `is_member` et affiche le résultat."
+  ],
+  "solutionExplanation": "`not is_member` vaut `True` pour toute réponse différente de `yes`. La comparaison `answer == \"no\"` laisserait passer `maybe`, par exemple.",
+  "whyItMatters": "`not` sert à écrire des vérifications comme « pas connecté », « pas payé » ou « le fichier n'existe pas »."
+}
