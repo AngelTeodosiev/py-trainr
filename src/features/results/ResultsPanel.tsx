@@ -64,12 +64,21 @@ function ErrorBox({ error }: { error: PythonError }) {
   );
 }
 
+type AssertMessages = Record<string, string> | undefined;
+
 /** Custom asserts and class statements leave some texts for the UI to fill. */
-function caseTexts(c: CheckCase, t: TFunction): { expected: string; actual: string } {
+function caseTexts(
+  c: CheckCase,
+  t: TFunction,
+  messages: AssertMessages,
+): { expected: string; actual: string } {
   if (c.kind === "assert") {
+    // A `msg.*` assert message is a key into the lesson text; without a text the key is shown.
+    const translate = (value: string) => messages?.[value] ?? value;
     return {
-      expected: c.expected,
-      actual: c.passed ? c.actual : c.actual || t("results.assertNotMet"),
+      expected: translate(c.expected),
+      // A passed assert reports its message as the actual value too.
+      actual: c.passed ? translate(c.actual) : c.actual || t("results.assertNotMet"),
     };
   }
   if (c.kind === "statement") {
@@ -95,7 +104,7 @@ function CaseLabel({ c, number }: { c: CheckCase; number: number }) {
   );
 }
 
-function CasesTable({ result }: { result: CheckResult }) {
+function CasesTable({ result, messages }: { result: CheckResult; messages: AssertMessages }) {
   const { t } = useTranslation();
   if (result.cases.length === 0) return <p>{t("results.notChecked")}</p>;
   const failed = result.cases.filter((c) => !c.passed).length;
@@ -123,7 +132,7 @@ function CasesTable({ result }: { result: CheckResult }) {
           </thead>
           <tbody>
             {result.cases.map((c, index) => {
-              const texts = caseTexts(c, t);
+              const texts = caseTexts(c, t, messages);
               return (
                 <tr key={index} data-testid="check-case" data-passed={c.passed}>
                   <td data-testid="case-label">
@@ -145,7 +154,13 @@ function CasesTable({ result }: { result: CheckResult }) {
   );
 }
 
-function ResultView({ result }: { result: RunResult | CheckResult }) {
+function ResultView({
+  result,
+  messages,
+}: {
+  result: RunResult | CheckResult;
+  messages: AssertMessages;
+}) {
   const { t } = useTranslation();
   return (
     <>
@@ -159,7 +174,7 @@ function ResultView({ result }: { result: RunResult | CheckResult }) {
         </>
       )}
       {result.error && <ErrorBox error={result.error} />}
-      {isCheckResult(result) && <CasesTable result={result} />}
+      {isCheckResult(result) && <CasesTable result={result} messages={messages} />}
       <p className="duration">{t("results.duration", { ms: Math.round(result.durationMs) })}</p>
     </>
   );
@@ -171,7 +186,13 @@ function errorText(outcome: Extract<Outcome, { kind: "error" }>, t: TFunction): 
   return t("results.failed", { message: outcome.message });
 }
 
-export function ResultsPanel({ outcome }: { outcome: Outcome }) {
+export function ResultsPanel({
+  outcome,
+  assertMessages,
+}: {
+  outcome: Outcome;
+  assertMessages?: Record<string, string>;
+}) {
   const { t } = useTranslation();
   return (
     <section className="results" aria-labelledby="results-heading">
@@ -190,7 +211,9 @@ export function ResultsPanel({ outcome }: { outcome: Outcome }) {
             {errorText(outcome, t)}
           </p>
         )}
-        {outcome.kind === "result" && <ResultView result={outcome.result} />}
+        {outcome.kind === "result" && (
+          <ResultView result={outcome.result} messages={assertMessages} />
+        )}
       </div>
     </section>
   );

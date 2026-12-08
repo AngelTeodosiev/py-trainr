@@ -86,6 +86,8 @@ export interface LessonText {
   hints: [string, string];
   solutionExplanation: string;
   whyItMatters: string;
+  /** Texts for the `msg.*` keys that a custom check uses as assert messages. */
+  assertMessages?: Record<string, string>;
 }
 
 export interface CourseModule {

@@ -1,0 +1,14 @@
+{
+  "title": "Pair ou impair",
+  "theory": "Une leçon de test pour la vérification de type `custom`.",
+  "example": { "code": "print(10 % 2)", "explanation": "`%` donne le reste d'une division." },
+  "task": "Écris une fonction `is_even(n)` qui renvoie `True` si `n` est pair et `False` sinon.",
+  "hints": ["Regarde le reste de la division par 2.", "Renvoie `n % 2 == 0`."],
+  "solutionExplanation": "Un nombre est pair quand le reste de la division par 2 est 0.",
+  "whyItMatters": "La vérification d'un reste revient dans beaucoup de programmes.",
+  "assertMessages": {
+    "msg.even": "La fonction renvoie True pour un nombre pair",
+    "msg.odd": "La fonction renvoie False pour un nombre impair",
+    "msg.zero_and_negative": "La fonction marche aussi avec zéro et les nombres négatifs"
+  }
+}

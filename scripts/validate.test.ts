@@ -141,6 +141,32 @@ describe("npm run validate", () => {
     expect(output).toContain("i18n/fr/ui.json: home.continue: use a non-breaking space");
   });
 
+  it("requires assert message keys in bg and in every other text of the lesson", () => {
+    const text = (lang: string) => `i18n/${lang}/lessons/fixtures/custom-is-even.json`;
+    const dropKey = (dir: string, lang: string) =>
+      edit(dir, text(lang), (json) => {
+        delete (json.assertMessages as Record<string, unknown>)["msg.even"];
+      });
+
+    const incomplete = copyContent();
+    dropKey(incomplete, "fr");
+    const fr = validate(incomplete);
+    expect(fr.code).toBe(1);
+    expect(fr.output).toContain(`${text("fr")}: no assertMessages entry for "msg.even"`);
+
+    // Without the optional texts only Bulgarian is checked.
+    const bgOnly = copyContent();
+    rmSync(join(bgOnly, text("en")));
+    rmSync(join(bgOnly, text("fr")));
+    expect(validate(bgOnly).code).toBe(0);
+    dropKey(bgOnly, "bg");
+    expect(validate(bgOnly).code).toBe(1);
+
+    const noBg = copyContent();
+    rmSync(join(noBg, text("bg")));
+    expect(validate(noBg).output).toContain(`${text("bg")}: missing, needed for the assert`);
+  });
+
   it("rejects invalid JSON", () => {
     const dir = copyContent();
     writeFileSync(join(dir, "course.json"), "{ not json");

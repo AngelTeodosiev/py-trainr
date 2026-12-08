@@ -39,6 +39,12 @@
       "items": { "type": "string", "minLength": 1 }
     },
     "solutionExplanation": { "type": "string", "minLength": 1 },
-    "whyItMatters": { "type": "string", "minLength": 1 }
+    "whyItMatters": { "type": "string", "minLength": 1 },
+    "assertMessages": {
+      "type": "object",
+      "description": "Optional. Texts for the msg.* keys used as assert messages in a custom check.",
+      "propertyNames": { "pattern": "^msg\\.[a-z0-9_]+$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
   }
 }

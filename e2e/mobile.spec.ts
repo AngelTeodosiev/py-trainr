@@ -39,6 +39,40 @@ test("Lesson, Code and Result tabs keep the code, cursor and results", async ({ 
   await expect(page.getByTestId("stdout")).toContainText("Hello, World!");
 });
 
+test("the tabs work from the keyboard", async ({ page }) => {
+  await openLesson(page, LESSON);
+  const lesson = page.getByTestId("tab-lesson");
+  const code = page.getByTestId("tab-code");
+  const result = page.getByTestId("tab-result");
+
+  // Each tab and its panel point at each other.
+  for (const tab of [lesson, code, result]) {
+    const panel = page.locator(`[id="${await tab.getAttribute("aria-controls")}"]`);
+    await expect(panel).toHaveAttribute("role", "tabpanel");
+    await expect(panel).toHaveAttribute("aria-labelledby", (await tab.getAttribute("id"))!);
+  }
+
+  // Only the selected tab is in the Tab order.
+  await expect(lesson).toHaveAttribute("tabindex", "0");
+  await expect(code).toHaveAttribute("tabindex", "-1");
+
+  await lesson.focus();
+  for (const [key, selected] of [
+    ["ArrowRight", code],
+    ["ArrowRight", result],
+    ["ArrowRight", lesson],
+    ["ArrowLeft", result],
+    ["Home", lesson],
+    ["End", result],
+  ] as const) {
+    await page.keyboard.press(key);
+    await expect(selected).toBeFocused();
+    await expect(selected).toHaveAttribute("aria-selected", "true");
+    await expect(selected).toHaveAttribute("tabindex", "0");
+  }
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+});
+
 test("Run and Check sit in a fixed bottom bar", async ({ page }) => {
   await openLesson(page, LESSON);
   const viewport = page.viewportSize();
