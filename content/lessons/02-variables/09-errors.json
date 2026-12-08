@@ -1,0 +1,22 @@
+{
+  "id": "02-variables/09-errors",
+  "concept": "reading and fixing NameError and TypeError",
+  "starterCode": "item = input()\ncount = int(input())\nprice = 3\ntotal = count * price\n\nprint(\"Item: \" + itme)\nprint(\"Total: \" + total + \" €\")\n",
+  "stdin": "notebook\n4\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "notebook\n4\n", "expected": "Item: notebook\nTotal: 12 €\n" },
+      { "stdin": "pen\n10\n", "expected": "Item: pen\nTotal: 30 €\n" },
+      { "stdin": "eraser\n0\n", "expected": "Item: eraser\nTotal: 0 €\n", "hidden": true }
+    ]
+  },
+  "solution": "item = input()\ncount = int(input())\nprice = 3\ntotal = count * price\n\nprint(\"Item: \" + item)\nprint(\"Total: \" + str(total) + \" €\")\n",
+  "mistakes": [
+    "score = 10\nprint(\"Score: \" + str(score))\n",
+    "item = input()\ncount = int(input())\nprice = 3\ntotal = count * price\n\nprint(\"Item: \" + item)\nprint(\"Total: \" + total + \" €\")\n",
+    "item = input()\ncount = int(input())\nprice = 3\ntotal = count * price\n\nprint(\"Item: \" + itme)\nprint(\"Total: \" + str(total) + \" €\")\n",
+    "item = input()\ncount = int(input())\nprice = 3\ntotal = count * price\n\nprint(\"Item: \" + item)\nprint(\"Total: \", total, \" €\")\n",
+    "item = input()\ncount = int(input())\nprint(\"Item: notebook\")\nprint(\"Total: 12 €\")\n"
+  ]
+}

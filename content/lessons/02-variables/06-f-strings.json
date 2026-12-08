@@ -1,0 +1,22 @@
+{
+  "id": "02-variables/06-f-strings",
+  "concept": "f-strings",
+  "starterCode": "name = input()\nbooks = input()\n\n# Print the sentence with an f-string\n",
+  "stdin": "Mia\n3\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "Mia\n3\n", "expected": "Mia has 3 books.\n" },
+      { "stdin": "Ivan\n12\n", "expected": "Ivan has 12 books.\n" },
+      { "stdin": "Ana\n0\n", "expected": "Ana has 0 books.\n", "hidden": true }
+    ]
+  },
+  "solution": "name = input()\nbooks = input()\nprint(f\"{name} has {books} books.\")\n",
+  "mistakes": [
+    "city = \"Plovdiv\"\ndegrees = 21\nprint(f\"It is {degrees} degrees in {city}.\")\nprint(f\"Tomorrow it will be {degrees + 2}.\")\n",
+    "name = input()\nbooks = input()\nprint(\"{name} has {books} books.\")\n",
+    "name = input()\nbooks = input()\nprint(f\"name has books books.\")\n",
+    "name = input()\nbooks = input()\nprint(f\"{name} has {books} books\")\n",
+    "name = input()\nbooks = input()\nprint(\"Mia has 3 books.\")\n"
+  ]
+}

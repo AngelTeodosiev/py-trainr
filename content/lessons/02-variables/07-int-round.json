@@ -1,0 +1,23 @@
+{
+  "id": "02-variables/07-int-round",
+  "concept": "float to whole number: int() cuts, round() rounds",
+  "starterCode": "distance = float(input())\n\n# Line 1: full kilometres\n\n# Line 2: rounded distance\n",
+  "stdin": "7.8\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "7.8\n", "expected": "7\n8\n" },
+      { "stdin": "3.2\n", "expected": "3\n3\n" },
+      { "stdin": "0.9\n", "expected": "0\n1\n", "hidden": true },
+      { "stdin": "12.6\n", "expected": "12\n13\n", "hidden": true }
+    ]
+  },
+  "solution": "distance = float(input())\nprint(int(distance))\nprint(round(distance))\n",
+  "mistakes": [
+    "price = 19.99\nprint(int(price))\nprint(round(price))\nprint(round(3.14159, 2))\n",
+    "distance = float(input())\nprint(round(distance))\nprint(int(distance))\n",
+    "distance = float(input())\nprint(distance)\nprint(round(distance))\n",
+    "distance = float(input())\nprint(round(distance))\nprint(round(distance))\n",
+    "distance = int(input())\nprint(distance)\nprint(round(distance))\n"
+  ]
+}

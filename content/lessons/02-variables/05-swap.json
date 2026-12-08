@@ -1,0 +1,21 @@
+{
+  "id": "02-variables/05-swap",
+  "concept": "copying a value between variables; swapping with a temporary variable",
+  "starterCode": "left = input()\nright = input()\n\n# Swap the two values here\n\nprint(left)\nprint(right)\n",
+  "stdin": "tea\ncoffee\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "tea\ncoffee\n", "expected": "coffee\ntea\n" },
+      { "stdin": "cat\ndog\n", "expected": "dog\ncat\n" },
+      { "stdin": "left sock\nright sock\n", "expected": "right sock\nleft sock\n", "hidden": true }
+    ]
+  },
+  "solution": "left = input()\nright = input()\n\ntemp = left\nleft = right\nright = temp\n\nprint(left)\nprint(right)\n",
+  "mistakes": [
+    "a = 5\nb = a\na = 8\nprint(a)\nprint(b)\n",
+    "left = input()\nright = input()\n\nleft = right\nright = left\n\nprint(left)\nprint(right)\n",
+    "left = input()\nright = input()\n\ntemp = left\nright = left\nleft = temp\n\nprint(left)\nprint(right)\n",
+    "left = input()\nright = input()\nprint(\"coffee\")\nprint(\"tea\")\n"
+  ]
+}

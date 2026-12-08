@@ -9,7 +9,8 @@
         "01-first-steps/03-comments",
         "01-first-steps/04-strings",
         "01-first-steps/05-numbers",
-        "01-first-steps/06-errors"
+        "01-first-steps/06-errors",
+        "01-first-steps/07-print-values"
       ]
     },
     {
@@ -18,7 +19,12 @@
         "02-variables/01-variables",
         "02-variables/02-reassign",
         "02-variables/03-types",
-        "02-variables/04-convert"
+        "02-variables/04-convert",
+        "02-variables/05-swap",
+        "02-variables/06-f-strings",
+        "02-variables/07-int-round",
+        "02-variables/08-decimals",
+        "02-variables/09-errors"
       ]
     }
   ]
