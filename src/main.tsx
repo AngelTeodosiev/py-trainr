@@ -6,6 +6,7 @@ import { registerPwa } from "./features/pwa/registerPwa";
 import { pythonRunner } from "./features/python/pythonRunner";
 import { detectLanguage, initI18n } from "./i18n/i18n";
 import "./fonts.css";
+import "./theme.css";
 import "./index.css";
 
 // Start loading Python immediately; reading and typing stay available meanwhile.
