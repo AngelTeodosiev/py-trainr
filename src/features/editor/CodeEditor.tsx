@@ -1,6 +1,7 @@
 import { python } from "@codemirror/lang-python";
 import { basicSetup, EditorView } from "codemirror";
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { editorTheme } from "./editorTheme";
 
 /** What the keyboard helper bar needs from the editor. */
 export interface EditorHandle {
@@ -60,6 +61,7 @@ export function CodeEditor({ initialCode, label, onChange, onFocusChange, handle
       extensions: [
         basicSetup,
         python(),
+        editorTheme,
         // Read on every view update, so an empty dispatch applies a new label.
         EditorView.contentAttributes.of(() => ({ "aria-label": labelRef.current })),
         EditorView.updateListener.of((update) => {

@@ -141,6 +141,13 @@
     "install": "Installer l'application",
     "iosInstall": "Pour installer l'application : touche « Partager », puis « Sur l'écran d'accueil »."
   },
+  "theme": {
+    "heading": "Thème",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre",
+    "toggle": "Thème : {{current}}. Passer à {{next}}"
+  },
   "settings": {
     "title": "Paramètres",
     "languageHeading": "Langue",

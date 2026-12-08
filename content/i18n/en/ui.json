@@ -140,6 +140,13 @@
     "install": "Install the app",
     "iosInstall": "To install the app: tap Share, then “Add to Home Screen”."
   },
+  "theme": {
+    "heading": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Theme: {{current}}. Switch to {{next}}"
+  },
   "settings": {
     "title": "Settings",
     "languageHeading": "Language",

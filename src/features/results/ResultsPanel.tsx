@@ -10,6 +10,8 @@ import {
 } from "../../worker/protocol";
 import type { RunnerErrorCode } from "../../worker/runner";
 import { InlineCode } from "../lesson/InlineCode";
+import { outcomeMood } from "../mascot/faces";
+import { RobotFace } from "../mascot/RobotFace";
 
 export type Outcome =
   | { kind: "idle" }
@@ -173,7 +175,9 @@ export function ResultsPanel({ outcome }: { outcome: Outcome }) {
   const { t } = useTranslation();
   return (
     <section className="results" aria-labelledby="results-heading">
-      <h2 id="results-heading">{t("results.heading")}</h2>
+      <h2 id="results-heading">
+        <RobotFace mood={outcomeMood(outcome)} /> {t("results.heading")}
+      </h2>
       <div aria-live="polite" data-testid="results">
         {outcome.kind === "idle" && <p className="muted">{t("results.empty")}</p>}
         {outcome.kind === "pending" && (

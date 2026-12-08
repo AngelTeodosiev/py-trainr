@@ -1,0 +1,155 @@
+/*
+  Py-TrainR color tokens (docs/ux.md §7). Every color in the app comes from here.
+  Brand colors come from the logo; the rest are derived so that every text/background pair meets
+  WCAG AA. Two brand colors are too light for small text: gold never carries text on white (text on
+  gold is navy), and white on brand blue is 4.37:1, so buttons with white text use a darker shade of it
+  (--color-accent, 4.90:1). Brand blue itself marks the current editor line. src/theme/contrast.test.ts measures each pair and fails the build if one does not.
+
+  The light theme is the default. The dark theme applies with data-theme="dark" on <html>, or with a
+  dark system setting until the app has chosen a theme (data-theme is set before the first render).
+  Keep the two dark blocks identical; the contrast test checks that too.
+*/
+:root {
+  /* Brand (from the logo) */
+  --brand-navy-900: #001b3d;
+  --brand-navy-700: #002e7e;
+  --brand-gold-400: #fdcc02;
+  --brand-blue-500: #0078e4;
+  --brand-white: #ffffff;
+
+  /* Spacing, radius and type scale (docs/ux.md §8) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e9eef5;
+  --color-text: #0f1e36;
+  --color-heading: #002e7e;
+  --color-text-muted: #46536b;
+  --color-border: #75839b;
+  --color-divider: #d3dae6;
+  --color-link: #005bb5;
+  --color-accent: #0070d6;
+  --color-on-accent: #ffffff;
+  --color-primary: #002e7e;
+  --color-on-primary: #ffffff;
+  --color-gold: #fdcc02;
+  --color-on-gold: #002e7e;
+  --color-info-bg: #fff3c4;
+  --color-success: #146c2e;
+  --color-success-bg: #e2f3e7;
+  --color-error: #b3261e;
+  --color-error-bg: #fbe5e3;
+  --color-badge: #46536b;
+  --color-on-badge: #ffffff;
+  --color-focus: #002e7e;
+  --color-backdrop: rgb(0 27 61 / 45%);
+  --code-text: #0f1e36;
+  --code-keyword: #7a2aa8;
+  --code-string: #0b6b3a;
+  --code-comment: #545f73;
+  --code-number: #005bb5;
+  --code-function: #8a4500;
+  --code-punctuation: #3a475e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #001b3d;
+  --color-surface: #0a2a55;
+  --color-surface-muted: #05214a;
+  --color-text: #f2f5fa;
+  --color-heading: #ffffff;
+  --color-text-muted: #b4c2d8;
+  --color-border: #8193b2;
+  --color-divider: #23426e;
+  --color-link: #7cc0ff;
+  --color-accent: #0070d6;
+  --color-on-accent: #ffffff;
+  --color-primary: #fdcc02;
+  --color-on-primary: #001b3d;
+  --color-gold: #fdcc02;
+  --color-on-gold: #001b3d;
+  --color-info-bg: #3a3205;
+  --color-success: #7ee29a;
+  --color-success-bg: #0d3a22;
+  --color-error: #ff9b91;
+  --color-error-bg: #4a1518;
+  --color-badge: #b4c2d8;
+  --color-on-badge: #001b3d;
+  --color-focus: #fdcc02;
+  --color-backdrop: rgb(0 0 0 / 55%);
+  --code-text: #e8eef6;
+  --code-keyword: #dcaaff;
+  --code-string: #8ee3a5;
+  --code-comment: #a3b0c4;
+  --code-number: #8ccaff;
+  --code-function: #ffcf70;
+  --code-punctuation: #c5d0df;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #001b3d;
+    --color-surface: #0a2a55;
+    --color-surface-muted: #05214a;
+    --color-text: #f2f5fa;
+    --color-heading: #ffffff;
+    --color-text-muted: #b4c2d8;
+    --color-border: #8193b2;
+    --color-divider: #23426e;
+    --color-link: #7cc0ff;
+    --color-accent: #0070d6;
+    --color-on-accent: #ffffff;
+    --color-primary: #fdcc02;
+    --color-on-primary: #001b3d;
+    --color-gold: #fdcc02;
+    --color-on-gold: #001b3d;
+    --color-info-bg: #3a3205;
+    --color-success: #7ee29a;
+    --color-success-bg: #0d3a22;
+    --color-error: #ff9b91;
+    --color-error-bg: #4a1518;
+    --color-badge: #b4c2d8;
+    --color-on-badge: #001b3d;
+    --color-focus: #fdcc02;
+    --color-backdrop: rgb(0 0 0 / 55%);
+    --code-text: #e8eef6;
+    --code-keyword: #dcaaff;
+    --code-string: #8ee3a5;
+    --code-comment: #a3b0c4;
+    --code-number: #8ccaff;
+    --code-function: #ffcf70;
+    --code-punctuation: #c5d0df;
+  }
+}
+
+/* Shiki's css-variables theme reads these; CodeMirror uses the --code-* tokens directly. */
+:root {
+  --shiki-foreground: var(--code-text);
+  --shiki-background: transparent;
+  --shiki-token-keyword: var(--code-keyword);
+  --shiki-token-string: var(--code-string);
+  --shiki-token-string-expression: var(--code-string);
+  --shiki-token-comment: var(--code-comment);
+  --shiki-token-constant: var(--code-number);
+  --shiki-token-function: var(--code-function);
+  --shiki-token-parameter: var(--code-text);
+  --shiki-token-punctuation: var(--code-punctuation);
+  --shiki-token-link: var(--color-link);
+}

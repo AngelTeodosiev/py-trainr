@@ -7,6 +7,7 @@ import { useLanguage } from "../../i18n/LanguageSwitcher";
 import { useKeyboardInset, useMediaQuery, MOBILE_QUERY } from "../../app/viewport";
 import { CodeEditor, type EditorHandle } from "../editor/CodeEditor";
 import { KeyHelperBar } from "../editor/KeyHelperBar";
+import { RobotFace } from "../mascot/RobotFace";
 import { useDebounced } from "../editor/useDebounced";
 import {
   afterCheck,
@@ -151,7 +152,13 @@ export function LessonView({ lesson, text, initialCode }: Props) {
 
   const runButtons = (
     <>
-      <button type="button" onClick={() => void run()} disabled={busy} data-testid="run">
+      <button
+        type="button"
+        className="run"
+        onClick={() => void run()}
+        disabled={busy}
+        data-testid="run"
+      >
         ▶ {t("editor.run")}
       </button>
       <button
@@ -295,7 +302,9 @@ export function LessonView({ lesson, text, initialCode }: Props) {
             {text &&
               text.hints.slice(0, progress.hintsUsed).map((hint, index) => (
                 <section key={index} className="hint" data-testid="hint">
-                  <h3>{t("hints.hintHeading", { number: index + 1 })}</h3>
+                  <h3>
+                    <RobotFace mood="hint" /> {t("hints.hintHeading", { number: index + 1 })}
+                  </h3>
                   <Markdown text={hint} />
                 </section>
               ))}

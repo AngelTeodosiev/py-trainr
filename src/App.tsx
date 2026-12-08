@@ -9,6 +9,7 @@ import { appStore } from "./features/progress/store";
 import { NetworkStatus } from "./features/pwa/NetworkStatus";
 import { UpdateBanner } from "./features/pwa/UpdateBanner";
 import { PythonStatus } from "./features/python/PythonStatus";
+import { ThemeToggle } from "./features/theme/ThemeToggle";
 import { LanguageSwitcher, useLanguage } from "./i18n/LanguageSwitcher";
 
 // The lesson page and the scratchpad bring CodeMirror, markdown-it and Shiki. They load on
@@ -62,12 +63,20 @@ export function App() {
           ☰
         </button>
         <a className="app-name" href="#/">
-          {t("appName")}
+          <img
+            className="app-logo"
+            src={`${import.meta.env.BASE_URL}icons/logo-64.png`}
+            alt=""
+            width={32}
+            height={32}
+          />
+          <span className="app-name-text">{t("appName")}</span>
         </a>
         <div className="app-status">
           <PythonStatus />
           <NetworkStatus />
         </div>
+        <ThemeToggle />
         <LanguageSwitcher />
       </header>
       <UpdateBanner />

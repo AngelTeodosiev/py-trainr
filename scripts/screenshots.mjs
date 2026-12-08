@@ -14,8 +14,16 @@ const browser = await chromium.launch();
 const waitForPython = (page) =>
   page.waitForSelector('[data-testid="python-status"][data-status="ready"]', { timeout: 60_000 });
 
-async function shoot(name, { viewport, locale = "en-US", url = LESSON, steps }) {
-  const page = await browser.newPage({ viewport, locale, hasTouch: viewport.width < 768 });
+async function shoot(
+  name,
+  { viewport, locale = "en-US", url = LESSON, steps, colorScheme = "light" },
+) {
+  const page = await browser.newPage({
+    viewport,
+    locale,
+    colorScheme,
+    hasTouch: viewport.width < 768,
+  });
   await page.goto(url);
   await waitForPython(page);
   if (steps) await steps(page);
@@ -28,14 +36,28 @@ async function shoot(name, { viewport, locale = "en-US", url = LESSON, steps }) 
 const desktop = { width: 1280, height: 800 };
 const phone = { width: 375, height: 812 };
 
-await shoot("desktop-lesson", {
-  viewport: desktop,
-  steps: async (page) => {
-    await page.getByTestId("run-example").click();
-    await page.getByTestId("example-output").waitFor();
-  },
-});
-await shoot("mobile-lesson", { viewport: phone, locale: "bg-BG" });
+const passCheck = async (page) => {
+  await page.getByTestId("run-example").click();
+  await page.getByTestId("example-output").waitFor();
+  await page.locator(".cm-content").click();
+  await page.keyboard.press("ControlOrMeta+A");
+  await page.keyboard.insertText(
+    'print("Breakfast")\n# print("Second breakfast")\nprint("Lunch")  # 3 meals is plenty',
+  );
+  await page.getByTestId("check").click();
+  await page.getByTestId("check-summary").waitFor();
+};
+
+for (const colorScheme of ["light", "dark"]) {
+  await shoot(`desktop-home-${colorScheme}`, { viewport: desktop, url: BASE, colorScheme });
+  await shoot(`desktop-lesson-${colorScheme}`, {
+    viewport: desktop,
+    colorScheme,
+    steps: passCheck,
+  });
+  await shoot(`mobile-lesson-${colorScheme}`, { viewport: phone, locale: "bg-BG", colorScheme });
+}
+await shoot("mobile-home-dark", { viewport: phone, url: BASE, colorScheme: "dark" });
 await shoot("mobile-code", {
   viewport: phone,
   locale: "bg-BG",

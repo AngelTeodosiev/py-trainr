@@ -4,6 +4,7 @@ import { LanguageSwitcher, useLanguage } from "../../i18n/LanguageSwitcher";
 import { flushPendingSaves } from "../progress/pendingSaves";
 import { idbBackupStorage } from "../progress/store";
 import { InstallButton } from "../pwa/InstallButton";
+import { ThemeChoice } from "../theme/ThemeToggle";
 import {
   backupFileName,
   createBackup,
@@ -72,6 +73,11 @@ export function SettingsPage() {
       <section>
         <h2>{t("settings.languageHeading")}</h2>
         <LanguageSwitcher />
+      </section>
+
+      <section>
+        <h2>{t("theme.heading")}</h2>
+        <ThemeChoice />
       </section>
 
       <section>
