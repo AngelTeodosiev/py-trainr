@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { RobotFace } from "../mascot/RobotFace";
 import { pwaStore, usePwa } from "./pwaState";
 
 /** "Offline" badge without network; "Ready offline" once the app and Python are cached. */
@@ -9,7 +10,7 @@ export function NetworkStatus() {
   if (!state.online) {
     return (
       <p className="network-status network-status--offline" role="status" data-testid="offline">
-        {t("pwa.offline")}
+        <RobotFace mood="offline" /> {t("pwa.offline")}
         {!pwaStore.readyOffline && <span className="sr-only"> · {t("pwa.notCached")}</span>}
       </p>
     );

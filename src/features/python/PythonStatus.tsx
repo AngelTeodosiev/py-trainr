@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { pythonMood } from "../mascot/faces";
+import { RobotFace } from "../mascot/RobotFace";
 import { usePythonStatus } from "./pythonRunner";
 
 export function PythonStatus() {
@@ -29,7 +31,7 @@ export function PythonStatus() {
       data-status={status}
       data-testid="python-status"
     >
-      <span aria-hidden="true">{status === "ready" ? "●" : "○"}</span> {text}
+      <RobotFace mood={pythonMood(status)} /> {text}
     </p>
   );
 }
