@@ -1,0 +1,16 @@
+{
+  "title": "Échanger deux valeurs",
+  "theory": "La ligne `b = a` copie dans `b` la valeur que `a` a à ce moment-là. Les deux variables ne restent pas liées : si tu changes `a` ensuite, la valeur de `b` ne change pas. Donc, si tu veux échanger deux valeurs et que tu écris `a = b`, l'ancienne valeur de `a` est perdue. La solution est une troisième variable, **temporaire**, dans laquelle tu mets d'abord de côté l'une des valeurs.",
+  "analogy": "Tu as un verre de jus et un verre d'eau et tu veux échanger leur contenu. Il te faut un troisième verre, vide : tu y verses d'abord le jus.",
+  "example": {
+    "code": "a = 5\nb = a\na = 8\nprint(a)\nprint(b)",
+    "explanation": "`b = a` copie le nombre `5`. Ensuite `a` devient `8`, mais `b` reste `5`, donc le programme affiche `8` et `5`."
+  },
+  "task": "Le programme lit deux lignes dans les variables `left` et `right`, puis les affiche. Échange leurs valeurs avant l'affichage : pour `tea` et `coffee`, la sortie doit être\n\n```\ncoffee\ntea\n```\n\nÉcris ton code à la place du commentaire et ne change pas les deux lignes avec `print`.",
+  "hints": [
+    "Avant d'écraser `left`, garde son ancienne valeur dans une troisième variable, par exemple `temp`.",
+    "Il te faut trois lignes : d'abord `temp = left`, puis `left` reçoit la valeur de `right`, et enfin `right` reçoit ce que tu as gardé."
+  ],
+  "solutionExplanation": "`temp = left` garde la première valeur. `left = right` la remplace par la deuxième, et `right = temp` met dans `right` la première valeur gardée.",
+  "whyItMatters": "Échanger des valeurs est une étape de base quand on met des données en ordre, par exemple pour trier une liste de scores du plus petit au plus grand."
+}

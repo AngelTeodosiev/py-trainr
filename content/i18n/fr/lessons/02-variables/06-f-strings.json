@@ -1,0 +1,15 @@
+{
+  "title": "Les f-strings",
+  "theory": "Une **f-string** (chaîne formatée) est la façon la plus pratique de placer des valeurs dans un texte. Tu écris la lettre `f` juste avant le premier guillemet et, dans le texte, tu entoures les noms de variables avec des accolades `{ }`. Python remplace chaque paire d'accolades par la valeur : `f\"Hi, {name}!\"`. Pas besoin de convertir les nombres avec `str()`, et tu peux même écrire un calcul entre les accolades. Sans la lettre `f`, les accolades s'affichent comme du texte ordinaire.",
+  "example": {
+    "code": "city = \"Plovdiv\"\ndegrees = 21\nprint(f\"It is {degrees} degrees in {city}.\")\nprint(f\"Tomorrow it will be {degrees + 2}.\")",
+    "explanation": "Sur la première ligne, `{degrees}` et `{city}` sont remplacés par `21` et `Plovdiv`. Sur la deuxième, Python calcule d'abord `degrees + 2` et affiche `Tomorrow it will be 23.`"
+  },
+  "task": "Le programme lit un nom et un nombre de livres. Avec une f-string, affiche une phrase de la forme `Mia has 3 books.` (avec un point à la fin), en utilisant les variables `name` et `books`.\n\nLa vérification essaiera différents noms et nombres.",
+  "hints": [
+    "Mets `f` avant le guillemet et entoure chaque nom de variable avec `{ }`.",
+    "La phrase commence ainsi : `f\"{name} has ...`. Continue-la avec le nombre de livres et n'oublie pas le point."
+  ],
+  "solutionExplanation": "La lettre `f` dit à Python de remplacer `{name}` et `{books}` par les valeurs lues. Le reste du texte, point compris, s'affiche tel qu'il est écrit.",
+  "whyItMatters": "Les f-strings servent à composer les messages d'accueil des sites, les lignes des fichiers journaux et les courriels dont certains mots viennent des données."
+}

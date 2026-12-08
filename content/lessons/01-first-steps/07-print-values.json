@@ -1,0 +1,13 @@
+{
+  "id": "01-first-steps/07-print-values",
+  "concept": "several values in one print, separated by commas",
+  "starterCode": "# Line 1: the number of tickets\n\n# Line 2: the total price\n",
+  "check": { "type": "output", "expected": "Tickets: 4\nTotal: 32 €\n" },
+  "solution": "print(\"Tickets:\", 4)\nprint(\"Total:\", 4 * 8, \"€\")\n",
+  "mistakes": [
+    "print(\"Apples:\", 5)\nprint(\"Price:\", 5 * 2, \"€\")\n",
+    "print(\"Tickets:\", 4)\nprint(\"Total:\", \"4 * 8\", \"€\")\n",
+    "print(\"Tickets: \", 4)\nprint(\"Total: \", 4 * 8, \"€\")\n",
+    "print(\"Tickets: \" + 4)\nprint(\"Total: \" + 4 * 8 + \" €\")\n"
+  ]
+}

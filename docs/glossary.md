@@ -67,6 +67,15 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | отстъп | indentation | indentation | |
 | израз | expression | expression | |
 | квадрат (на число) | square | carré | |
+| запетая | comma | virgule | |
+| размяна, разменям | swap | échange, échanger | |
+| временна променлива | temporary variable | variable temporaire | |
+| f-низ, форматиран низ | f-string, formatted string | f-string, chaîne formatée | |
+| фигурни скоби | curly braces | accolades | |
+| закръглям | round | arrondir | |
+| отрязвам (дробната част) | cut off (the fraction) | tronquer | |
+| знаци след десетичната точка | decimal places | chiffres après le point | |
+| `NameError`, `TypeError` | name error, type error | erreur de nom, erreur de type | error names stay in English in code format |
 
 ## Interface terms
 

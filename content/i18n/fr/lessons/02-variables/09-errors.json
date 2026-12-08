@@ -1,0 +1,15 @@
+{
+  "title": "Deux erreurs fréquentes",
+  "theory": "En plus de `SyntaxError`, tu rencontreras souvent deux autres erreurs. Ce sont des **erreurs d'exécution** : le programme démarre et ne s'arrête qu'à la ligne qui pose problème. `NameError` signifie que Python ne connaît pas un nom, en général parce qu'il est mal écrit ou qu'une majuscule diffère. `TypeError` signifie qu'une action n'est pas possible avec ces types, par exemple coller un texte et un nombre avec `+`. Lis la dernière ligne du message : elle dit de quel genre d'erreur il s'agit et ce qui ne va pas exactement.",
+  "example": {
+    "code": "# print(Score)          -> NameError: name 'Score' is not defined\n# print(\"Score: \" + 10) -> TypeError: can only concatenate str (not \"int\") to str\nscore = 10\nprint(\"Score: \" + str(score))",
+    "explanation": "Les commentaires montrent deux lignes fausses et leurs messages. En dessous, elles sont corrigées : le nom est `score` avec une minuscule, et `str(score)` transforme le nombre en texte avant de le coller."
+  },
+  "task": "Le programme lit le nom d'un article et une quantité, et l'article coûte 3 €. Il contient deux erreurs. Clique sur **Exécuter**, lis le message, corrige la ligne et relance, jusqu'à obtenir, pour `notebook` et `4` :\n\n```\nItem: notebook\nTotal: 12 €\n```",
+  "hints": [
+    "La première erreur est une `NameError` : compare les noms lettre par lettre. La deuxième est une `TypeError` : pense au type de `total`.",
+    "Remplace `itme` par `item`, et sur la dernière ligne, transforme `total` en texte avec `str()`."
+  ],
+  "solutionExplanation": "Le nom mal écrit `itme` n'existe pas, donc on le remplace par `item`. `total` est un nombre et `+` ne peut pas le coller à un texte, mais `str(total)` est du texte.",
+  "whyItMatters": "Ces deux erreurs comptent parmi les plus fréquentes dans les vrais programmes. Si tu sais lire le message, tu trouves le problème en quelques minutes au lieu de deviner."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Swapping two values",
+  "theory": "The line `b = a` copies into `b` the value that `a` has at that moment. The two variables do not stay connected: if you change `a` later, the value in `b` does not change. So if you want to swap two values and you write `a = b`, the old value of `a` is lost. The solution is a third, **temporary** variable, in which you save one of the values first.",
+  "analogy": "You have a glass of juice and a glass of water and you want them to trade contents. You need a third, empty glass: you pour the juice into it first.",
+  "example": {
+    "code": "a = 5\nb = a\na = 8\nprint(a)\nprint(b)",
+    "explanation": "`b = a` copies the number `5`. Then `a` becomes `8`, but `b` stays `5`, so the program prints `8` and `5`."
+  },
+  "task": "The program reads two lines into the variables `left` and `right` and prints them. Swap their values before they are printed: for `tea` and `coffee` the output must be\n\n```\ncoffee\ntea\n```\n\nWrite your code where the comment is and don't change the two `print` lines.",
+  "hints": [
+    "Before you overwrite `left`, save its old value in a third variable, for example `temp`.",
+    "You need three lines: first `temp = left`, then `left` gets the value of `right`, and finally `right` gets what you saved."
+  ],
+  "solutionExplanation": "`temp = left` saves the first value. `left = right` overwrites it with the second one, and `right = temp` puts the saved first value into `right`.",
+  "whyItMatters": "Swapping values is a basic step when data is put in order, for example when a list of scores is sorted from lowest to highest."
+}

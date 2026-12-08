@@ -1,0 +1,15 @@
+{
+  "title": "Two decimal places",
+  "theory": "When you divide, the result often has many digits after the decimal point, for example `10 / 3`. In an f-string you can say how many decimal places to **show**: after the name you write `:.2f`, for example `{price:.2f}`. The `2` is the number of places, and `f` means \"decimal number\". The result is rounded and always has exactly two places, so `2.5` is shown as `2.50`. The variable itself does not change: only the way it is shown is different.",
+  "example": {
+    "code": "price = 2.5\nprint(f\"Price: {price:.2f} €\")\nprint(f\"A third: {price / 3:.2f} €\")",
+    "explanation": "The first line shows `2.5` with two places: `Price: 2.50 €`. On the second, Python calculates `price / 3` and shows the rounded `A third: 0.83 €`."
+  },
+  "task": "Three friends split a bill equally. The program reads the amount and calculates each person's share in `share`. Print it with two decimal places, in the form `Each pays 3.33 €` (for a bill of `10`).\n\nThe check will try different amounts.",
+  "hints": [
+    "Use an f-string and add `:.2f` inside the curly braces, after the variable name.",
+    "The line has the form `print(f\"Each pays {...} €\")`, and inside the braces you write `share:.2f`."
+  ],
+  "solutionExplanation": "`{share:.2f}` shows the value of `share` rounded to two decimal places, and the text around the braces is printed as written.",
+  "whyItMatters": "Prices in online shops, on invoices and on bank statements are shown with exactly two places, however long the number behind them is."
+}

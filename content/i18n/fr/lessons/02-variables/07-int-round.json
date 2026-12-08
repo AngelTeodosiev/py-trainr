@@ -1,0 +1,15 @@
+{
+  "title": "D'un nombre décimal à un entier",
+  "theory": "À partir d'un nombre décimal (`float`), tu peux obtenir un entier de deux façons différentes. `int()` **tronque** simplement tout ce qui suit le point décimal : `int(4.9)` vaut `4`. `round()` **arrondit** à l'entier le plus proche : `round(4.9)` vaut `5`. Avec un deuxième nombre, tu indiques combien de chiffres garder après le point : `round(4.268, 1)` vaut `4.3`. Il y a une particularité : quand un nombre est exactement à mi-chemin, comme `2.5`, Python arrondit vers le nombre pair, ici `2`.",
+  "example": {
+    "code": "price = 19.99\nprint(int(price))\nprint(round(price))\nprint(round(3.14159, 2))",
+    "explanation": "`int(price)` coupe `.99` et donne `19`, tandis que `round(price)` donne l'entier le plus proche, `20`. La dernière ligne garde deux chiffres après le point : `3.14`."
+  },
+  "task": "Le programme lit une distance parcourue en kilomètres, par exemple `7.8`. Affiche sur deux lignes :\n\n1. le nombre de kilomètres **complets** parcourus (`7`);\n2. la distance arrondie à l'entier le plus proche (`8`).\n\nLa vérification essaiera différentes distances.",
+  "hints": [
+    "Les kilomètres complets sont ce qui reste quand tu coupes la partie après le point. Laquelle des deux fonctions coupe?",
+    "La première ligne utilise `int(distance)` et la deuxième `round(distance)`. Mets chacun d'eux dans un `print`."
+  ],
+  "solutionExplanation": "`int(distance)` coupe la partie décimale, donc `7.8` donne `7` kilomètres complets. `round(distance)` choisit l'entier le plus proche, ici `8`.",
+  "whyItMatters": "Tronquer ou arrondir change le résultat : on tronque le nombre de boîtes entièrement remplies, alors qu'on arrondit en général une note moyenne."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "02-variables/08-decimals",
+  "concept": "showing two decimals in an f-string with :.2f",
+  "starterCode": "bill = float(input())\nshare = bill / 3\n\n# Print the share with two decimals\n",
+  "stdin": "10\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "10\n", "expected": "Each pays 3.33 €\n" },
+      { "stdin": "20\n", "expected": "Each pays 6.67 €\n" },
+      { "stdin": "12\n", "expected": "Each pays 4.00 €\n" },
+      { "stdin": "100\n", "expected": "Each pays 33.33 €\n", "hidden": true }
+    ]
+  },
+  "solution": "bill = float(input())\nshare = bill / 3\nprint(f\"Each pays {share:.2f} €\")\n",
+  "mistakes": [
+    "price = 2.5\nprint(f\"Price: {price:.2f} €\")\nprint(f\"A third: {price / 3:.2f} €\")\n",
+    "bill = float(input())\nshare = bill / 3\nprint(f\"Each pays {share} €\")\n",
+    "bill = float(input())\nshare = bill / 3\nprint(f\"Each pays {share:.1f} €\")\n",
+    "bill = float(input())\nshare = bill / 3\nprint(f\"Each pays {int(share)} €\")\n",
+    "bill = float(input())\nshare = bill / 3\nprint(\"Each pays {share:.2f} €\")\n"
+  ]
+}

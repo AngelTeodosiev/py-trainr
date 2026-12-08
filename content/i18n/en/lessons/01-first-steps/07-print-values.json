@@ -1,0 +1,15 @@
+{
+  "title": "Several things on one line",
+  "theory": "You can pass `print` more than one value by separating them with commas. It prints them on one line and puts a single space between them by itself. This way you can mix text and numbers: `print(\"Age:\", 12)` prints `Age: 12`. If a value is a calculation, Python works it out first and then shows the result. A comma is not the same as `+`: with `+`, text and a number cannot be joined and you get an error.",
+  "example": {
+    "code": "print(\"Apples:\", 5)\nprint(\"Price:\", 5 * 2, \"€\")",
+    "explanation": "The first line prints `Apples: 5`. The second has three values: a text, a calculation and the euro sign. Python calculates `5 * 2` and prints `Price: 10 €`, with spaces between the three things."
+  },
+  "task": "You are buying 4 cinema tickets at 8 € each. Print exactly these two lines:\n\n```\nTickets: 4\nTotal: 32 €\n```\n\nPass the numbers separately from the text, using commas, and let Python calculate the total price.",
+  "hints": [
+    "Separate the text and the number with a comma. `print` adds the space between them itself, so don't type it inside the quotes.",
+    "The second line has three values: `\"Total:\"`, the calculation `4 * 8` (without quotes) and `\"€\"`."
+  ],
+  "solutionExplanation": "`print(\"Tickets:\", 4)` shows the text and the number with a space between them. On the second line `4 * 8` has no quotes, so Python calculates it and prints `32` between `Total:` and `€`.",
+  "whyItMatters": "Messages such as \"Free seats: 12\" or \"Files downloaded: 3\" combine fixed text with values that the program calculates at that moment."
+}

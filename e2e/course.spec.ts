@@ -6,6 +6,11 @@ import { check, checkAndWait, openLesson, run, setCode, waitForPython } from "./
 const HELLO = "01-first-steps/01-hello";
 const PRINT_MANY = "01-first-steps/02-print-many";
 
+const course = JSON.parse(readFileSync("content/course.json", "utf8")) as {
+  modules: { lessons: string[] }[];
+};
+const LESSONS = course.modules.flatMap((module) => module.lessons);
+
 test("first lesson: two wrong answers unlock a hint, a correct one solves it, progress survives reload", async ({
   page,
 }) => {
@@ -58,7 +63,9 @@ test("first lesson: two wrong answers unlock a hint, a correct one solves it, pr
   await expect(
     page.locator(`[data-testid="drawer-lesson"][data-lesson-id="${HELLO}"]`),
   ).toContainText("Solved");
-  await expect(page.getByTestId("module-progress").first()).toHaveText("1 / 6");
+  await expect(page.getByTestId("module-progress").first()).toHaveText(
+    `1 / ${course.modules[0]!.lessons.length}`,
+  );
 
   // Home now offers to continue where we left off.
   await page.goto("./#/");
@@ -137,16 +144,17 @@ test("Ctrl/Cmd+Enter goes to the next lesson after a pass", async ({ page }) => 
   await expect(page).toHaveURL(new RegExp(`#/lesson/${PRINT_MANY}$`));
 });
 
-test("all 10 lessons are reachable from the drawer and with Previous / Next", async ({ page }) => {
+test("all lessons are reachable from the drawer and with Previous / Next", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Open the course menu" }).click();
   const lessons = page.getByTestId("drawer-lesson");
-  await expect(lessons).toHaveCount(10);
+  await expect(lessons).toHaveCount(LESSONS.length);
   await lessons.last().getByRole("link").click();
-  await expect(page).toHaveURL(/#\/lesson\/02-variables\/04-convert$/);
+  await expect(page).toHaveURL(new RegExp(`#/lesson/${LESSONS.at(-1)}$`));
   await expect(page.getByTestId("next-lesson")).toHaveCount(0);
 
-  for (let i = 0; i < 9; i++) await page.getByRole("link", { name: /Previous/ }).click();
+  for (let i = 0; i < LESSONS.length - 1; i++)
+    await page.getByRole("link", { name: /Previous/ }).click();
   await expect(page).toHaveURL(new RegExp(`#/lesson/${HELLO}$`));
   await expect(page.getByRole("link", { name: /Previous/ })).toHaveCount(0);
 });
