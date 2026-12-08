@@ -24,6 +24,7 @@ import { useRunAction } from "../python/useRunAction";
 import { ResultsPanel } from "../results/ResultsPanel";
 import { ExampleBlock } from "./ExampleBlock";
 import { CodeBlock, Markdown } from "./Markdown";
+import { callsInput } from "./stdinField";
 
 const DRAFT_SAVE_DELAY_MS = 500;
 
@@ -50,6 +51,8 @@ export function LessonView({ lesson, text, initialCode }: Props) {
   const code = useRef(initialCode);
   const [editorDoc, setEditorDoc] = useState({ code: initialCode, version: 0 });
   const [stdin, setStdin] = useState(lesson.stdin ?? "");
+  const [usesInput, setUsesInput] = useState(() => callsInput(initialCode));
+  const stdinVisible = Boolean(lesson.stdin) || usesInput;
   const { outcome, busy, execute, reset: resetOutcome } = useRunAction();
   const stdinId = useId();
   const lockedNoteId = useId();
@@ -62,6 +65,7 @@ export function LessonView({ lesson, text, initialCode }: Props) {
   const onCodeChange = useCallback(
     (value: string) => {
       code.current = value;
+      setUsesInput(callsInput(value));
       saveDraft(value);
     },
     [saveDraft],
@@ -109,6 +113,7 @@ export function LessonView({ lesson, text, initialCode }: Props) {
     draft.cancel();
     void appStore.clearDraft(id);
     code.current = lesson.starterCode;
+    setUsesInput(callsInput(lesson.starterCode));
     setEditorDoc((doc) => ({ code: lesson.starterCode, version: doc.version + 1 }));
     resetOutcome();
   }
@@ -279,16 +284,20 @@ export function LessonView({ lesson, text, initialCode }: Props) {
                 {t("hints.locked")}
               </p>
             )}
-            <label htmlFor={stdinId}>{t("editor.stdinLabel")}</label>
-            <textarea
-              id={stdinId}
-              className="stdin"
-              rows={2}
-              value={stdin}
-              onChange={(event) => setStdin(event.target.value)}
-              spellCheck={false}
-              data-testid="stdin"
-            />
+            {stdinVisible && (
+              <>
+                <label htmlFor={stdinId}>{t("editor.stdinLabel")}</label>
+                <textarea
+                  id={stdinId}
+                  className="stdin"
+                  rows={2}
+                  value={stdin}
+                  onChange={(event) => setStdin(event.target.value)}
+                  spellCheck={false}
+                  data-testid="stdin"
+                />
+              </>
+            )}
 
             {text && unlocked && progress.hintsUsed === 0 && !solved && (
               <p className="message message--info" data-testid="stuck-prompt">

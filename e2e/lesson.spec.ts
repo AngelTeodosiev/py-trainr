@@ -34,7 +34,7 @@ test("print and input() with stdin", async ({ page }) => {
   await expect(page.getByTestId("stdout")).toHaveText("hi\n");
 
   await setCode(page, 'name = input()\nprint("Hello, " + name)\n');
-  await page.getByLabel("Input for input()").fill("Ana");
+  await page.getByLabel("Answers for input()").fill("Ana");
   await run(page);
   await expect(page.getByTestId("stdout")).toHaveText("Hello, Ana\n");
 });
@@ -61,7 +61,7 @@ test("an endless loop times out, the UI stays responsive and the next run works"
   const started = Date.now();
   await run(page);
   // The UI keeps responding while the worker is busy.
-  await expect(page.getByLabel("Input for input()")).toBeEditable();
+  await expect(page.locator(".cm-content")).toBeEditable();
   await expect(page.getByTestId("runner-error")).toHaveAttribute("data-code", "timeout", {
     timeout: 10_000,
   });
