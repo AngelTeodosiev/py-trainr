@@ -103,7 +103,7 @@ test("Reset asks first, then restores the starter code and clears the draft", as
 
 test("Run uses the stdin field (pre-filled); Check uses the lesson's stdin", async ({ page }) => {
   await openLesson(page, "02-variables/04-convert");
-  const stdin = page.getByLabel("Input for input()");
+  const stdin = page.getByLabel("Answers for input()");
   await expect(stdin).toHaveValue("15\n");
 
   await setCode(page, 'age = int(input())\nprint("In 10 years you will be " + str(age + 10))\n');
@@ -151,18 +151,42 @@ test("all 10 lessons are reachable from the drawer and with Previous / Next", as
   await expect(page.getByRole("link", { name: /Previous/ })).toHaveCount(0);
 });
 
+test("the input() field shows only when the lesson or the code needs it", async ({ page }) => {
+  // No stdin and no input( in the code: no field.
+  await openLesson(page, HELLO);
+  const stdin = page.getByTestId("stdin");
+  await expect(stdin).toHaveCount(0);
+
+  // Typing input( shows it, and Run reads from it; removing the call hides it again.
+  await setCode(page, "print(input())");
+  await stdin.fill("Ana");
+  await run(page);
+  await expect(page.getByTestId("stdout")).toHaveText("Ana\n");
+  await setCode(page, 'print("hi")');
+  await expect(stdin).toHaveCount(0);
+
+  // A lesson with its own stdin shows it, whatever the code says.
+  await openLesson(page, "02-variables/04-convert");
+  await setCode(page, 'print("hi")');
+  await expect(stdin).toHaveValue("15\n");
+
+  // The scratchpad always has it.
+  await page.goto("./#/scratchpad");
+  await expect(page.getByLabel("Answers for input()")).toBeVisible();
+});
+
 test("scratchpad runs code with stdin and keeps both after reload", async ({ page }) => {
   await page.goto("./#/scratchpad");
   await waitForPython(page);
   await setCode(page, "n = int(input())\nprint(n * 2)\n");
-  await page.getByLabel("Input for input()").fill("21");
+  await page.getByLabel("Answers for input()").fill("21");
   await run(page);
   await expect(page.getByTestId("stdout")).toHaveText("42\n");
 
   await page.waitForTimeout(800);
   await page.reload();
   await expect(page.locator(".cm-content")).toContainText("n = int(input())");
-  await expect(page.getByLabel("Input for input()")).toHaveValue("21");
+  await expect(page.getByLabel("Answers for input()")).toHaveValue("21");
 });
 
 // Fixtures exercise class, custom, tuple and set checks through the real UI and worker.

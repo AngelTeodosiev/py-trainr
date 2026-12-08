@@ -73,7 +73,7 @@ New terms are explained in plain words first, then named precisely.
 - Buttons: **Run**, **Check**, **Reset**, **Hint**.
 - Run executes and shows stdout/stderr. Check runs the tests.
 - Draft autosaves; Reset restores the starter code (with confirmation).
-- **Run** uses the stdin field under the editor. When a lesson opens, that field is pre-filled with the
+- A lesson shows the stdin field under the editor only if the lesson has a non-empty `stdin` or the code in the editor calls `input(`; the scratchpad always shows it. **Run** uses that field. When a lesson opens, that field is pre-filled with the
   lesson's `stdin`, and the learner may change it. **Check** always uses the stdin defined in the lesson
   (or per case), never the field, so results are reproducible.
 

@@ -65,7 +65,7 @@
     "reset": "Réinitialiser",
     "resetConfirm": "Revenir au code de départ? Tes modifications dans cette leçon seront perdues.",
     "running": "Exécution…",
-    "stdinLabel": "Entrée pour input() (une ligne par appel)",
+    "stdinLabel": "Réponses pour input() : ce que tape l'utilisateur, une par ligne",
     "keyHelperLabel": "Insérer des symboles",
     "insertIndent": "Insérer 4 espaces",
     "insertChar": "Insérer {{char}}"
