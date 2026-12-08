@@ -9,6 +9,7 @@
 //    - every lesson file is in course.json (fixtures must not be);
 //    - every lesson text belongs to an existing lesson;
 //    - every course module has a title in every required language, and no title is for an unknown module;
+//    - a lesson with `msg.*` assert messages has a Bulgarian text, and every text it has defines them;
 //    - ui.json has the same keys in every required language; a key missing in an optional language warns;
 //    - French texts follow the OQLF typography rules (scripts/frenchTypography.mjs).
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
@@ -102,6 +103,26 @@ for (const path of parsed.keys()) {
   if (!ALL_LANGS.includes(lang)) errors.push(`${path}: unknown language "${lang}"`);
   if (!lessons.has(id)) errors.push(`${path}: no lesson with id "${id}"`);
   texts.add(`${lang}:${id}`);
+}
+
+// Assert message keys of custom checks. Keys belong to one lesson: two lessons may reuse a name.
+// Bulgarian (the source) is required; any other text that exists must be complete.
+for (const [id, path] of lessons) {
+  const test = parsed.get(path).check.test ?? "";
+  const keys = new Set([...test.matchAll(/(["'])(msg\.[^"']*)\1/g)].map((match) => match[2]));
+  if (keys.size === 0) continue;
+  for (const lang of ALL_LANGS) {
+    const textPath = `i18n/${lang}/lessons/${id}.json`;
+    if (!texts.has(`${lang}:${id}`)) {
+      if (lang === "bg") errors.push(`${textPath}: missing, needed for the assert messages`);
+      continue;
+    }
+    const messages = parsed.get(textPath).assertMessages ?? {};
+    for (const key of keys) {
+      if (!Object.hasOwn(messages, key))
+        errors.push(`${textPath}: no assertMessages entry for "${key}"`);
+    }
+  }
 }
 
 // Interface strings: same keys in every language as in English.

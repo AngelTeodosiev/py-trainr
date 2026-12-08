@@ -189,6 +189,19 @@ test("scratchpad runs code with stdin and keeps both after reload", async ({ pag
   await expect(page.getByLabel("Answers for input()")).toHaveValue("21");
 });
 
+test("assert messages of a custom check follow the interface language", async ({ page }) => {
+  await openLesson(page, "fixtures/custom-is-even");
+  await setCode(page, "def is_even(n):\n    return n % 2\n");
+  await checkAndWait(page, "failed");
+  const cases = page.getByTestId("check-case");
+  await expect(cases.first()).toContainText("The function returns True for an even number");
+
+  // Switching the language re-labels the shown result without a new Check.
+  await page.getByTestId("language-bg").click();
+  await expect(cases.first()).toContainText("За четно число функцията връща True");
+  await expect(cases.first()).not.toContainText("msg.");
+});
+
 // Fixtures exercise class, custom, tuple and set checks through the real UI and worker.
 const fixtures = readdirSync("content/fixtures").map(
   (file) =>

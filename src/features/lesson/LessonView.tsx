@@ -355,7 +355,7 @@ export function LessonView({ lesson, text, initialCode }: Props) {
             {...panelProps("result")}
             hidden={hiddenOnMobile("result")}
           >
-            <ResultsPanel outcome={outcome} />
+            <ResultsPanel outcome={outcome} assertMessages={text?.assertMessages} />
 
             {text && solved && (
               <section className="why" data-testid="why-it-matters">

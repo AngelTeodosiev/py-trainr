@@ -18,4 +18,5 @@ a target phase. Move an item into a task file in `docs/tasks/` when its phase st
 | Bundle size: the lesson renderer and the editor load with the lesson page | Phase 4a |
 | E2E in Chromium, Firefox and WebKit | Phase 4a |
 | Dark code theme: lesson code and the editor follow the app theme through the `--code-*` tokens | Phase 4b |
+| Translated assert messages in `custom` checks (`assertMessages` in the lesson text) | Phase 5, step 0 |
 | Mobile tabs a11y: the Lesson panel is a `div` around the `article`; roving `tabindex` and arrow keys | Phase 5, step 0 |

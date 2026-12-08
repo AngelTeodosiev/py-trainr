@@ -144,13 +144,26 @@ A step is either `{ "call": name, "args"?: [], "expected"?: any }` or `{ "attr":
 
 ### 5.4 `custom` — author-written Python test
 ```json
-{ "type": "custom", "test": "assert is_even(4) is True, 'is_even(4) should be True'\nassert is_even(7) is False, 'is_even(7) should be False'" }
+{ "type": "custom", "test": "assert is_even(4) is True, 'msg.even'\nassert is_even(7) is False, 'msg.odd'" }
 ```
 The test runs after the user's code in the same namespace, one top-level statement at a time:
 - each top-level `assert` is one test case; its message (or, without a message, its condition) is shown as
   the "Expected" text, and every failing assert is reported, not only the first;
 - other top-level statements (setup such as `numbers = [4, 7]`) run in order so later asserts can use them;
   they appear as a case only if they raise.
+
+**Translated messages.** Write each assert message as a key, `msg.<name>` (lowercase letters, digits and
+`_`), and put the text for it in the lesson's text file of each language:
+```json
+"assertMessages": { "msg.even": "The function returns True for an even number" }
+```
+- Keys are unique only within one lesson; another lesson may use the same name.
+- The Bulgarian text is required and must define every key the test uses. An English or French text, if
+  the lesson has one, must define them all too (`npm run validate`).
+- The message follows the lesson text: selected language, then English, then Bulgarian; a key with no
+  entry is shown as it is. A message that does not start with `msg.` is shown as written.
+- A message must not give away the expected values of hidden tests. Say what behaviour is wrong, not
+  which value the test expects.
 
 Use only when the other types cannot express the check.
 

@@ -1,0 +1,14 @@
+{
+  "title": "Even or odd",
+  "theory": "A test lesson for the `custom` check type.",
+  "example": { "code": "print(10 % 2)", "explanation": "`%` gives the remainder of a division." },
+  "task": "Write a function `is_even(n)` that returns `True` if `n` is even and `False` if it is not.",
+  "hints": ["Look at the remainder after dividing by 2.", "Return `n % 2 == 0`."],
+  "solutionExplanation": "A number is even when the remainder after dividing by 2 is 0.",
+  "whyItMatters": "Checking a remainder shows up in many programs.",
+  "assertMessages": {
+    "msg.even": "The function returns True for an even number",
+    "msg.odd": "The function returns False for an odd number",
+    "msg.zero_and_negative": "The function also works with zero and negative numbers"
+  }
+}
