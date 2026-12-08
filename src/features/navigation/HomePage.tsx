@@ -25,6 +25,15 @@ export function HomePage({ titles, onOpenCourse }: Props) {
   const firstId = courseLessonIds[0];
   return (
     <main className="page home">
+      {/* Decorative: the app name is in the top bar and the heading says what the app is. */}
+      <img
+        className="home-logo"
+        src={`${import.meta.env.BASE_URL}icons/logo-256.png`}
+        alt=""
+        width={160}
+        height={160}
+        data-testid="home-logo"
+      />
       <h1>{t("home.title")}</h1>
       <p>{t("home.intro")}</p>
       {lastId !== null && (

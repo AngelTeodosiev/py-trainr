@@ -1,12 +1,15 @@
+<img src="public/icons/logo-256.png" alt="Py-TrainR logo" width="128" height="128" />
+
 # Py-TrainR
 
 Learn Python from zero to just past OOP with short lessons and small exercises that are checked
 automatically. Python runs entirely in your browser (Pyodide in a Web Worker); there is no backend
 and no account.
 
-**Status:** Phase 4a, an installable app that works offline: the 10 lessons in Bulgarian, English and
-French, a phone layout with Lesson / Code / Result tabs, a read-only example you can run, and backup of
-your progress to a file. Python is cached for offline use after the first visit.
+**Status:** Phase 4b, an installable app that works offline: the 10 lessons in Bulgarian, English and
+French, a phone layout with Lesson / Code / Result tabs, a read-only example you can run, backup of
+your progress to a file, and light and dark themes in the brand colors. Python is cached for offline
+use after the first visit.
 Live demo: https://angelteodosiev.github.io/py-trainr/
 
 ## Run locally

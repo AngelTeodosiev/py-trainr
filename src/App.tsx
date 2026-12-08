@@ -63,7 +63,14 @@ export function App() {
           ☰
         </button>
         <a className="app-name" href="#/">
-          {t("appName")}
+          <img
+            className="app-logo"
+            src={`${import.meta.env.BASE_URL}icons/logo-64.png`}
+            alt=""
+            width={32}
+            height={32}
+          />
+          <span className="app-name-text">{t("appName")}</span>
         </a>
         <div className="app-status">
           <PythonStatus />

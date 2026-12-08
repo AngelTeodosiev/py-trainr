@@ -93,6 +93,18 @@ textarea,
   border-radius: 7px;
 }
 
+/* On the narrowest phones the logo alone stands for the name, so the top row fits without wrapping. */
+@media (max-width: 419px) {
+  .app-name-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .app-status {
   display: flex;
   flex-wrap: wrap;
