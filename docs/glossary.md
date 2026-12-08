@@ -75,6 +75,14 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | закръглям | round | arrondir | |
 | отрязвам (дробната част) | cut off (the fraction) | tronquer | |
 | знаци след десетичната точка | decimal places | chiffres après le point | |
+| оператор | operator | opérateur | |
+| целочислено деление (`//`) | floor division | division entière | |
+| остатък (`%`) | remainder | reste | not "percent" |
+| степенуване (`**`), степен | exponentiation, power | puissance | |
+| логически оператор | logical operator | opérateur logique | `and`, `or`, `not` stay in code |
+| условие | condition | condition | |
+| подкана (на `input()`) | prompt | invite | |
+| средна стойност | average | moyenne | |
 | `NameError`, `TypeError` | name error, type error | erreur de nom, erreur de type | error names stay in English in code format |
 
 ## Interface terms

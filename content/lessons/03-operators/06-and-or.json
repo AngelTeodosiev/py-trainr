@@ -1,0 +1,23 @@
+{
+  "id": "03-operators/06-and-or",
+  "concept": "combining conditions with and / or",
+  "starterCode": "age = int(input())\nheight = int(input())\n\n# Line 1: may ride (both rules)\n\n# Line 2: gets a discount (one rule is enough)\n",
+  "stdin": "12\n150\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "12\n150\n", "expected": "True\nFalse\n" },
+      { "stdin": "8\n150\n", "expected": "False\nTrue\n" },
+      { "stdin": "10\n140\n", "expected": "True\nFalse\n", "hidden": true },
+      { "stdin": "70\n130\n", "expected": "False\nTrue\n", "hidden": true },
+      { "stdin": "65\n170\n", "expected": "True\nTrue\n", "hidden": true }
+    ]
+  },
+  "solution": "age = int(input())\nheight = int(input())\nprint(age >= 10 and height >= 140)\nprint(age < 10 or age >= 65)\n",
+  "mistakes": [
+    "temperature = 22\nraining = False\nprint(temperature > 18 and raining == False)\nprint(temperature < 0 or raining == True)\n",
+    "age = int(input())\nheight = int(input())\nprint(age >= 10 or height >= 140)\nprint(age < 10 or age >= 65)\n",
+    "age = int(input())\nheight = int(input())\nprint(age >= 10 and height >= 140)\nprint(age < 10 and age >= 65)\n",
+    "age = int(input())\nheight = int(input())\nprint(age > 10 and height > 140)\nprint(age < 10 or age >= 65)\n"
+  ]
+}

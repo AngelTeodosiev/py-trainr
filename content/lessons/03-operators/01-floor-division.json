@@ -1,0 +1,23 @@
+{
+  "id": "03-operators/01-floor-division",
+  "concept": "whole-number division with //",
+  "starterCode": "eggs = int(input())\n\n# Print how many boxes of 6 are full\n",
+  "stdin": "20\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "20\n", "expected": "3\n" },
+      { "stdin": "12\n", "expected": "2\n" },
+      { "stdin": "5\n", "expected": "0\n", "hidden": true },
+      { "stdin": "47\n", "expected": "7\n", "hidden": true }
+    ]
+  },
+  "solution": "eggs = int(input())\nprint(eggs // 6)\n",
+  "mistakes": [
+    "pages = 50\nper_day = 8\nprint(pages / per_day)\nprint(pages // per_day)\n",
+    "eggs = int(input())\nprint(eggs / 6)\n",
+    "eggs = int(input())\nprint(round(eggs / 6))\n",
+    "eggs = int(input())\nprint(6 // eggs)\n",
+    "print(3)\n"
+  ]
+}

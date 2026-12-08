@@ -1,0 +1,23 @@
+{
+  "id": "03-operators/02-remainder",
+  "concept": "remainder with %",
+  "starterCode": "total = int(input())\n\n# Line 1: full minutes\n\n# Line 2: seconds left over\n",
+  "stdin": "135\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "135\n", "expected": "2\n15\n" },
+      { "stdin": "200\n", "expected": "3\n20\n" },
+      { "stdin": "45\n", "expected": "0\n45\n", "hidden": true },
+      { "stdin": "600\n", "expected": "10\n0\n", "hidden": true }
+    ]
+  },
+  "solution": "total = int(input())\nprint(total // 60)\nprint(total % 60)\n",
+  "mistakes": [
+    "apples = 23\nprint(apples // 4)\nprint(apples % 4)\n",
+    "total = int(input())\nprint(total // 60)\nprint(total // 60)\n",
+    "total = int(input())\nprint(total % 60)\nprint(total // 60)\n",
+    "total = int(input())\nprint(total / 60)\nprint(total % 60)\n",
+    "total = int(input())\nprint(total // 60)\nprint(total - 60)\n"
+  ]
+}

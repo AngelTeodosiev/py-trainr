@@ -1,0 +1,22 @@
+{
+  "id": "03-operators/08-input-prompt",
+  "concept": "input() with a prompt, converted on the same line",
+  "starterCode": "# Ask for the width with the prompt \"Width: \"\n\n# Ask for the length with the prompt \"Length: \"\n\n# Print the area\n",
+  "stdin": "4\n5\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "4\n5\n", "expected": "Width: Length: Area: 20\n" },
+      { "stdin": "3\n3\n", "expected": "Width: Length: Area: 9\n" },
+      { "stdin": "12\n10\n", "expected": "Width: Length: Area: 120\n", "hidden": true },
+      { "stdin": "0\n7\n", "expected": "Width: Length: Area: 0\n", "hidden": true }
+    ]
+  },
+  "solution": "width = int(input(\"Width: \"))\nlength = int(input(\"Length: \"))\nprint(f\"Area: {width * length}\")\n",
+  "mistakes": [
+    "name = input(\"Your name: \")\nyear = int(input(\"Birth year: \"))\nprint(f\"{name}: {2030 - year}\")\n",
+    "width = int(input())\nlength = int(input())\nprint(f\"Area: {width * length}\")\n",
+    "width = input(\"Width: \")\nlength = input(\"Length: \")\nprint(f\"Area: {width * length}\")\n",
+    "width = int(input(\"Width: \"))\nlength = int(input(\"Length: \"))\nprint(f\"Area: {width + length}\")\n"
+  ]
+}

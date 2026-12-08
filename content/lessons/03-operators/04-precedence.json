@@ -1,0 +1,22 @@
+{
+  "id": "03-operators/04-precedence",
+  "concept": "operator precedence and brackets",
+  "starterCode": "first = int(input())\nsecond = int(input())\nthird = int(input())\n\n# Print the average of the three numbers\n",
+  "stdin": "4\n5\n6\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "4\n5\n6\n", "expected": "5.0\n" },
+      { "stdin": "10\n20\n60\n", "expected": "30.0\n" },
+      { "stdin": "0\n0\n3\n", "expected": "1.0\n", "hidden": true },
+      { "stdin": "1\n2\n2\n", "expected": "1.6666666666666667\n", "hidden": true }
+    ]
+  },
+  "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint((first + second + third) / 3)\n",
+  "mistakes": [
+    "print(2 * 3 ** 2)\nprint((2 * 3) ** 2)\nprint(20 - 8 - 2)\nprint(20 - (8 - 2))\n",
+    "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint(first + second + third / 3)\n",
+    "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint((first + second + third) // 3)\n",
+    "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint((first + second + third) / 2)\n"
+  ]
+}

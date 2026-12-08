@@ -1,0 +1,23 @@
+{
+  "id": "03-operators/03-power",
+  "concept": "exponentiation with **",
+  "starterCode": "side = int(input())\n\n# Line 1: area of the square\n\n# Line 2: volume of the cube\n",
+  "stdin": "3\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "3\n", "expected": "9\n27\n" },
+      { "stdin": "5\n", "expected": "25\n125\n" },
+      { "stdin": "1\n", "expected": "1\n1\n", "hidden": true },
+      { "stdin": "10\n", "expected": "100\n1000\n", "hidden": true }
+    ]
+  },
+  "solution": "side = int(input())\nprint(side ** 2)\nprint(side ** 3)\n",
+  "mistakes": [
+    "print(2 ** 10)\nprint(4 ** 2)\nprint(4 * 2)\n",
+    "side = int(input())\nprint(side * 2)\nprint(side * 3)\n",
+    "side = int(input())\nprint(2 ** side)\nprint(3 ** side)\n",
+    "side = int(input())\nprint(side ^ 2)\nprint(side ^ 3)\n",
+    "print(9)\nprint(27)\n"
+  ]
+}
