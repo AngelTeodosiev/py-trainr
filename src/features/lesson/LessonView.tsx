@@ -83,12 +83,28 @@ export function LessonView({ lesson, text, initialCode }: Props) {
     setTabState(name);
     if (name === "result") setNewResult(false);
   };
+  // Arrow keys, Home and End move between the tabs; only the selected one is in the Tab order.
+  const onTabKeyDown = (event: React.KeyboardEvent) => {
+    const index = TABS.indexOf(tab);
+    const target = {
+      ArrowLeft: index - 1,
+      ArrowRight: index + 1,
+      Home: 0,
+      End: TABS.length - 1,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    const next = TABS[(target + TABS.length) % TABS.length]!;
+    setTab(next);
+    document.getElementById(`${tabIds}-${next}`)?.focus();
+  };
   const panelProps = (name: Tab) =>
     mobile
       ? {
           role: "tabpanel",
           id: `${tabIds}-${name}-panel`,
           "aria-labelledby": `${tabIds}-${name}`,
+          tabIndex: 0,
         }
       : {};
 
@@ -197,7 +213,9 @@ export function LessonView({ lesson, text, initialCode }: Props) {
               id={`${tabIds}-${name}`}
               aria-selected={tab === name}
               aria-controls={`${tabIds}-${name}-panel`}
+              tabIndex={tab === name ? 0 : -1}
               onClick={() => setTab(name)}
+              onKeyDown={onTabKeyDown}
               data-testid={`tab-${name}`}
             >
               {t(`lesson.tab.${name}`)}
@@ -211,40 +229,39 @@ export function LessonView({ lesson, text, initialCode }: Props) {
         </div>
       )}
       <div className="lesson">
-        <article
-          className="lesson-text"
-          {...panelProps("lesson")}
-          hidden={hiddenOnMobile("lesson")}
-        >
-          {position && (
-            <p className="lesson-position" data-testid="lesson-position">
-              {t("nav.lessonPosition", {
-                module: position.moduleNumber,
-                moduleTitle: moduleTitle(position.module.id, lang),
-                lesson: position.numberInModule,
-                total: position.module.lessons.length,
-              })}
-            </p>
-          )}
-          <h1 data-testid="lesson-title">{text?.title ?? t("lesson.fixtureTitle", { id })}</h1>
-          {text && (
-            <>
-              <Markdown text={text.theory} />
-              {text.analogy && (
-                <section className="analogy">
-                  <h2>{t("lesson.analogyHeading")}</h2>
-                  <Markdown text={text.analogy} />
-                </section>
-              )}
-              <ExampleBlock
-                code={text.example.code}
-                explanation={text.example.explanation}
-                timeoutMs={lesson.timeoutMs}
-              />
-              {mobile && task("lesson")}
-            </>
-          )}
-        </article>
+        {/* The tab panel is a div: ARIA in HTML does not allow role="tabpanel" on <article>. */}
+        <div className="lesson-panel" {...panelProps("lesson")} hidden={hiddenOnMobile("lesson")}>
+          <article className="lesson-text">
+            {position && (
+              <p className="lesson-position" data-testid="lesson-position">
+                {t("nav.lessonPosition", {
+                  module: position.moduleNumber,
+                  moduleTitle: moduleTitle(position.module.id, lang),
+                  lesson: position.numberInModule,
+                  total: position.module.lessons.length,
+                })}
+              </p>
+            )}
+            <h1 data-testid="lesson-title">{text?.title ?? t("lesson.fixtureTitle", { id })}</h1>
+            {text && (
+              <>
+                <Markdown text={text.theory} />
+                {text.analogy && (
+                  <section className="analogy">
+                    <h2>{t("lesson.analogyHeading")}</h2>
+                    <Markdown text={text.analogy} />
+                  </section>
+                )}
+                <ExampleBlock
+                  code={text.example.code}
+                  explanation={text.example.explanation}
+                  timeoutMs={lesson.timeoutMs}
+                />
+                {mobile && task("lesson")}
+              </>
+            )}
+          </article>
+        </div>
 
         <div className="workspace">
           <section

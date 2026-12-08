@@ -391,6 +391,10 @@ textarea,
   padding: var(--space-4);
 }
 
+.lesson-panel {
+  min-width: 0;
+}
+
 .lesson-text {
   max-width: 65ch;
   font-size: var(--text-base);
