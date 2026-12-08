@@ -1,0 +1,15 @@
+{
+  "title": "f-strings",
+  "theory": "An **f-string** (formatted string) is the handiest way to put values inside a text. You write the letter `f` right before the first quote, and in the text you wrap variable names in curly braces `{ }`. Python replaces each pair of braces with the value: `f\"Hi, {name}!\"`. You don't need to convert numbers with `str()`, and you can even write a calculation inside the braces. Without the letter `f`, the braces are printed as ordinary text.",
+  "example": {
+    "code": "city = \"Plovdiv\"\ndegrees = 21\nprint(f\"It is {degrees} degrees in {city}.\")\nprint(f\"Tomorrow it will be {degrees + 2}.\")",
+    "explanation": "On the first line `{degrees}` and `{city}` are replaced with `21` and `Plovdiv`. On the second, Python calculates `degrees + 2` first and prints `Tomorrow it will be 23.`"
+  },
+  "task": "The program reads a name and a number of books. Use an f-string to print a sentence in the form `Mia has 3 books.` (with a full stop at the end), using the variables `name` and `books`.\n\nThe check will try different names and numbers.",
+  "hints": [
+    "Put `f` before the quote and wrap each variable name in `{ }`.",
+    "The sentence starts like this: `f\"{name} has ...`. Continue it with the number of books and don't forget the full stop."
+  ],
+  "solutionExplanation": "The letter `f` tells Python to replace `{name}` and `{books}` with the values it read. The rest of the text, including the full stop, is printed as written.",
+  "whyItMatters": "f-strings build greetings on websites, lines in log files and email texts in which some of the words come from data."
+}

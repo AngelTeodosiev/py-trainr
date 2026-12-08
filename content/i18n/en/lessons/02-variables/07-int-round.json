@@ -1,0 +1,15 @@
+{
+  "title": "From a decimal to a whole number",
+  "theory": "You can get a whole number from a decimal number (`float`) in two different ways. `int()` simply **cuts off** everything after the decimal point: `int(4.9)` is `4`. `round()` **rounds** to the nearest whole number: `round(4.9)` is `5`. With a second number you say how many decimal places to keep: `round(4.268, 1)` is `4.3`. There is one quirk: when a number is exactly halfway, such as `2.5`, Python rounds to the even number, here `2`.",
+  "example": {
+    "code": "price = 19.99\nprint(int(price))\nprint(round(price))\nprint(round(3.14159, 2))",
+    "explanation": "`int(price)` cuts off `.99` and gives `19`, while `round(price)` gives the nearest whole number, `20`. The last line keeps two decimal places: `3.14`."
+  },
+  "task": "The program reads a distance travelled in kilometres, for example `7.8`. Print on two lines:\n\n1. how many **full** kilometres have been travelled (`7`);\n2. the distance rounded to the nearest whole number (`8`).\n\nThe check will try different distances.",
+  "hints": [
+    "The full kilometres are what is left when you cut off the part after the point. Which of the two functions cuts?",
+    "The first line uses `int(distance)` and the second `round(distance)`. Put each of them in a `print`."
+  ],
+  "solutionExplanation": "`int(distance)` cuts off the fraction, so `7.8` gives `7` full kilometres. `round(distance)` picks the nearest whole number, here `8`.",
+  "whyItMatters": "Whether you cut or round changes the result: the number of completely filled boxes is cut, while an average grade is usually rounded."
+}

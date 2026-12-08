@@ -1,0 +1,15 @@
+{
+  "title": "Deux chiffres après le point",
+  "theory": "Quand tu fais une division, le résultat a souvent beaucoup de chiffres après le point décimal, par exemple `10 / 3`. Dans une f-string, tu peux indiquer avec combien de chiffres **afficher** le nombre : après le nom, tu écris `:.2f`, par exemple `{price:.2f}`. Le `2` est le nombre de chiffres, et `f` signifie « nombre décimal ». Le résultat est arrondi et a toujours exactement deux chiffres, donc `2.5` s'affiche `2.50`. La variable elle-même ne change pas : seul l'affichage est différent.",
+  "example": {
+    "code": "price = 2.5\nprint(f\"Price: {price:.2f} €\")\nprint(f\"A third: {price / 3:.2f} €\")",
+    "explanation": "La première ligne montre `2.5` avec deux chiffres : `Price: 2.50 €`. Sur la deuxième, Python calcule `price / 3` et montre le résultat arrondi, `A third: 0.83 €`."
+  },
+  "task": "Trois amis partagent une addition à parts égales. Le programme lit le montant et calcule la part de chacun dans `share`. Affiche-la avec deux chiffres après le point, sous la forme `Each pays 3.33 €` (pour une addition de `10`).\n\nLa vérification essaiera différents montants.",
+  "hints": [
+    "Utilise une f-string et ajoute `:.2f` entre les accolades, après le nom de la variable.",
+    "La ligne a la forme `print(f\"Each pays {...} €\")`, et entre les accolades tu écris `share:.2f`."
+  ],
+  "solutionExplanation": "`{share:.2f}` montre la valeur de `share` arrondie à deux chiffres après le point, et le texte autour des accolades s'affiche tel qu'il est écrit.",
+  "whyItMatters": "Les prix des boutiques en ligne, des factures et des relevés bancaires sont affichés avec exactement deux chiffres, quelle que soit la longueur du nombre calculé."
+}

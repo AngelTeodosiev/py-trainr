@@ -1,0 +1,15 @@
+{
+  "title": "Two common errors",
+  "theory": "Besides `SyntaxError`, you will often meet two more errors. They are **runtime errors**: the program starts and stops only when it reaches the problem line. `NameError` means that Python does not know a name, usually because it is misspelled or a capital letter is different. `TypeError` means that an action is not possible with these types, for example joining a text and a number with `+`. Read the last line of the message: it says which kind of error it is and what exactly is wrong.",
+  "example": {
+    "code": "# print(Score)          -> NameError: name 'Score' is not defined\n# print(\"Score: \" + 10) -> TypeError: can only concatenate str (not \"int\") to str\nscore = 10\nprint(\"Score: \" + str(score))",
+    "explanation": "The comments show two wrong lines and their messages. Below, they are fixed: the name is `score` with a small letter, and `str(score)` turns the number into text before it is joined."
+  },
+  "task": "The program reads the name of an item and a quantity, and the item costs 3 €. It has two errors. Press **Run**, read the message, fix the line and run it again, until for `notebook` and `4` you get:\n\n```\nItem: notebook\nTotal: 12 €\n```",
+  "hints": [
+    "The first error is a `NameError`: compare the names letter by letter. The second is a `TypeError`: think about the type of `total`.",
+    "Change `itme` to `item`, and on the last line turn `total` into text with `str()`."
+  ],
+  "solutionExplanation": "The misspelled name `itme` does not exist, so we replace it with `item`. `total` is a number and `+` cannot join it to a text, but `str(total)` is text.",
+  "whyItMatters": "These two errors are among the most frequent ones in real programs. If you can read the message, you find the problem in minutes instead of guessing."
+}

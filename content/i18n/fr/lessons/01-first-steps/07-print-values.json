@@ -1,0 +1,15 @@
+{
+  "title": "Plusieurs choses sur une ligne",
+  "theory": "Tu peux passer à `print` plus d'une valeur en les séparant par des virgules. Il les affiche sur une seule ligne et ajoute lui-même une espace entre elles. Tu peux ainsi mélanger du texte et des nombres : `print(\"Age:\", 12)` affiche `Age: 12`. Si une valeur est un calcul, Python le fait d'abord, puis montre le résultat. La virgule n'est pas la même chose que `+` : avec `+`, on ne peut pas coller un texte et un nombre, et tu obtiens une erreur.",
+  "example": {
+    "code": "print(\"Apples:\", 5)\nprint(\"Price:\", 5 * 2, \"€\")",
+    "explanation": "La première ligne affiche `Apples: 5`. La deuxième contient trois valeurs : un texte, un calcul et le symbole de l'euro. Python calcule `5 * 2` et affiche `Price: 10 €`, avec des espaces entre les trois éléments."
+  },
+  "task": "Tu achètes 4 billets de cinéma à 8 € chacun. Affiche exactement ces deux lignes :\n\n```\nTickets: 4\nTotal: 32 €\n```\n\nPasse les nombres séparément du texte, avec des virgules, et laisse Python calculer le prix total.",
+  "hints": [
+    "Sépare le texte et le nombre par une virgule. `print` ajoute lui-même l'espace entre eux, alors ne l'écris pas entre les guillemets.",
+    "La deuxième ligne a trois valeurs : `\"Total:\"`, le calcul `4 * 8` (sans guillemets) et `\"€\"`."
+  ],
+  "solutionExplanation": "`print(\"Tickets:\", 4)` montre le texte et le nombre avec une espace entre eux. Sur la deuxième ligne, `4 * 8` n'a pas de guillemets, donc Python le calcule et affiche `32` entre `Total:` et `€`.",
+  "whyItMatters": "Des messages comme « Places libres : 12 » ou « Fichiers téléchargés : 3 » combinent un texte fixe avec des valeurs que le programme calcule sur le moment."
+}
