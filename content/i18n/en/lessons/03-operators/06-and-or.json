@@ -1,0 +1,15 @@
+{
+  "title": "and and or",
+  "theory": "Logical operators join several comparisons into one. `and` gives `True` only when **both** sides are true. `or` gives `True` when **at least one** side is true, and also when both are. Write a whole comparison on each side: `x == 1 or x == 2`, not `x == 1 or 2`.",
+  "example": {
+    "code": "temperature = 22\nraining = False\nprint(temperature > 18 and raining == False)\nprint(temperature < 0 or raining == True)",
+    "explanation": "On the first line both comparisons are true, so the result is `True`. On the second neither is true, so the result is `False`."
+  },
+  "task": "The program reads an age and a height in centimetres. Print on two lines:\n\n1. whether the person may go on the ride: they must be **at least 10** years old **and** **at least 140** cm tall;\n2. whether they get a ticket discount: if they are **under 10** **or** **65 and over**.\n\nFor `12` and `150` you should get `True` and `False`.",
+  "hints": [
+    "For the first line both conditions must hold, for the second one is enough. Watch when the limit is included.",
+    "The first line joins `age >= 10` and the comparison for the height with `and`. The second joins `age < 10` and a comparison for 65 with `or`."
+  ],
+  "solutionExplanation": "`and` requires both the age and the height to be enough. `or` accepts either of the two age groups with a discount.",
+  "whyItMatters": "Access rights, filters in an online shop and discount rules are combinations of conditions with “and” and “or”."
+}

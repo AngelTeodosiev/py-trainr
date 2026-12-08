@@ -1,0 +1,15 @@
+{
+  "title": "Which operator goes first",
+  "theory": "You already know that multiplication and division come before addition and that brackets change the order. With the new operators the full order is this: brackets first, then `**`, then `*`, `/`, `//` and `%`, and finally `+` and `-`. Operators in the same group run from left to right: `20 // 3 * 2` is `6 * 2`, that is `12`. When you are not sure, add brackets: the code also becomes easier to read.",
+  "example": {
+    "code": "print(2 * 3 ** 2)\nprint((2 * 3) ** 2)\nprint(20 - 8 - 2)\nprint(20 - (8 - 2))",
+    "explanation": "`3 ** 2` is calculated before the multiplication, so the first line gives `18` and the second `36`. Subtraction goes from left to right: `10`, but with brackets it becomes `14`."
+  },
+  "task": "The program reads three grades as integers. Print their average: their sum divided by `3` with `/`. For `4`, `5` and `6` you should get `5.0`.",
+  "hints": [
+    "Without brackets only the last number is divided by 3. What has to be calculated first?",
+    "Put the addition of the three variables in brackets and then divide with `/ 3`."
+  ],
+  "solutionExplanation": "The brackets make Python add the three numbers first and only then divide the sum. Without them the division would affect only `third`.",
+  "whyItMatters": "Averages, discounts and taxes go wrong exactly because of missing brackets, and the program shows no error at all."
+}

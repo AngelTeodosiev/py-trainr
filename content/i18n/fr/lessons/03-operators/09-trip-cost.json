@@ -1,0 +1,15 @@
+{
+  "title": "Un calcul par étapes",
+  "theory": "Les grands calculs se lisent mieux quand ils sont découpés en étapes. Tu gardes chaque résultat intermédiaire dans une variable au nom clair, puis tu l'utilises à la ligne suivante. Ainsi, tu lis d'abord les données et tu les convertis, ensuite tu calcules et enfin tu affiches. Si le résultat est faux, tu peux afficher chaque étape et voir où ça se gâte.",
+  "example": {
+    "code": "price = float(input(\"Price: \"))\npeople = int(input(\"People: \"))\ntip = price * 10 / 100\ntotal = price + tip\nprint(f\"Each: {total / people:.2f} €\")",
+    "explanation": "On calcule d'abord le pourboire de 10 %, puis le total et enfin la part de chacun. Chaque étape est sur sa propre ligne, avec un nom qui dit ce qu'elle contient."
+  },
+  "task": "Calcule combien de carburant et d'argent il faut pour un trajet. Le programme lit déjà la distance en km, la consommation en litres aux 100 km et le prix du litre en euros.\n\nAffiche deux lignes avec deux chiffres après le point. Pour `200`, `6` et `1.5` :\n\n```\nFuel: 12.00 l\nCost: 18.00 €\n```",
+  "hints": [
+    "Cherche d'abord combien de fois 100 km entrent dans la distance, puis combien de litres cela représente. Le prix se calcule à partir des litres.",
+    "`fuel = distance / 100 * consumption`, et `cost` correspond aux litres multipliés par le prix. Affiche les deux avec des f-strings et `:.2f`."
+  ],
+  "solutionExplanation": "`distance / 100` indique combien il y a de tronçons de 100 km, et multiplié par la consommation, cela donne les litres. `cost` utilise la valeur `fuel` déjà calculée, et `:.2f` affiche deux chiffres après le point.",
+  "whyItMatters": "Ce sont exactement ces étapes qu'on trouve derrière les calculateurs de livraison, les factures d'électricité et tout formulaire qui calcule un prix."
+}

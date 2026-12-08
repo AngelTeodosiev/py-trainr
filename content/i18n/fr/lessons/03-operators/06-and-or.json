@@ -1,0 +1,15 @@
+{
+  "title": "and et or",
+  "theory": "Les opérateurs logiques réunissent plusieurs comparaisons en une seule. `and` (et) donne `True` seulement quand **les deux** côtés sont vrais. `or` (ou) donne `True` quand **au moins un** côté est vrai, et aussi quand les deux le sont. Écris une comparaison complète de chaque côté : `x == 1 or x == 2`, et non `x == 1 or 2`.",
+  "example": {
+    "code": "temperature = 22\nraining = False\nprint(temperature > 18 and raining == False)\nprint(temperature < 0 or raining == True)",
+    "explanation": "Sur la première ligne, les deux comparaisons sont vraies, donc le résultat est `True`. Sur la deuxième, aucune n'est vraie, donc le résultat est `False`."
+  },
+  "task": "Le programme lit un âge et une taille en centimètres. Affiche sur deux lignes :\n\n1. si la personne peut monter sur le manège : elle doit avoir **au moins 10** ans **et** mesurer **au moins 140** cm;\n2. si elle a droit à un rabais sur le billet : si elle a **moins de 10** ans **ou** **65 ans et plus**.\n\nPour `12` et `150`, tu dois obtenir `True` et `False`.",
+  "hints": [
+    "Pour la première ligne, les deux conditions doivent être remplies; pour la deuxième, une seule suffit. Fais attention aux cas où la limite est incluse.",
+    "La première ligne réunit `age >= 10` et la comparaison sur la taille avec `and`. La deuxième réunit `age < 10` et une comparaison avec 65 à l'aide de `or`."
+  ],
+  "solutionExplanation": "`and` exige que l'âge et la taille soient tous deux suffisants. `or` accepte l'un ou l'autre des deux groupes d'âge qui ont un rabais.",
+  "whyItMatters": "Les droits d'accès, les filtres d'une boutique en ligne et les règles de rabais sont des combinaisons de conditions avec « et » et « ou »."
+}

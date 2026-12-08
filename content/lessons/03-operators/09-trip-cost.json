@@ -1,0 +1,24 @@
+{
+  "id": "03-operators/09-trip-cost",
+  "concept": "a multi-step calculation with entered data",
+  "starterCode": "distance = float(input())\nconsumption = float(input())\nprice = float(input())\n\n# Calculate the fuel and the cost, then print them\n",
+  "stdin": "200\n6\n1.5\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "200\n6\n1.5\n", "expected": "Fuel: 12.00 l\nCost: 18.00 €\n" },
+      { "stdin": "350\n5.5\n1.6\n", "expected": "Fuel: 19.25 l\nCost: 30.80 €\n" },
+      { "stdin": "0\n7\n1.4\n", "expected": "Fuel: 0.00 l\nCost: 0.00 €\n", "hidden": true },
+      { "stdin": "45\n8\n1.55\n", "expected": "Fuel: 3.60 l\nCost: 5.58 €\n", "hidden": true },
+      { "stdin": "123\n6.7\n1.59\n", "expected": "Fuel: 8.24 l\nCost: 13.10 €\n", "hidden": true }
+    ]
+  },
+  "solution": "distance = float(input())\nconsumption = float(input())\nprice = float(input())\nfuel = distance / 100 * consumption\ncost = fuel * price\nprint(f\"Fuel: {fuel:.2f} l\")\nprint(f\"Cost: {cost:.2f} €\")\n",
+  "mistakes": [
+    "price = float(input(\"Price: \"))\npeople = int(input(\"People: \"))\ntip = price * 10 / 100\ntotal = price + tip\nprint(f\"Each: {total / people:.2f} €\")\n",
+    "distance = float(input())\nconsumption = float(input())\nprice = float(input())\nfuel = distance * consumption\ncost = fuel * price\nprint(f\"Fuel: {fuel:.2f} l\")\nprint(f\"Cost: {cost:.2f} €\")\n",
+    "distance = float(input())\nconsumption = float(input())\nprice = float(input())\nfuel = distance // 100 * consumption\ncost = fuel * price\nprint(f\"Fuel: {fuel:.2f} l\")\nprint(f\"Cost: {cost:.2f} €\")\n",
+    "distance = float(input())\nconsumption = float(input())\nprice = float(input())\nfuel = distance / 100 * consumption\nprint(f\"Fuel: {fuel:.2f} l\")\nprint(f\"Cost: {distance * price:.2f} €\")\n",
+    "distance = float(input())\nconsumption = float(input())\nprice = float(input())\nfuel = distance / 100 * consumption\ncost = fuel * price\nprint(f\"Fuel: {fuel} l\")\nprint(f\"Cost: {cost} €\")\n"
+  ]
+}

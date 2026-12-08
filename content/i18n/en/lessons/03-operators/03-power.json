@@ -1,0 +1,15 @@
+{
+  "title": "Powers",
+  "theory": "The `**` operator raises a number to a power: it multiplies the number by itself several times. `5 ** 2` is `5 * 5`, that is `25`, and `2 ** 4` is `2 * 2 * 2 * 2`, that is `16`. The number on the left is the one being multiplied, and the number on the right says how many times it takes part. Careful: in Python the `^` sign is **not** a power and gives a completely different result.",
+  "example": {
+    "code": "print(2 ** 10)\nprint(4 ** 2)\nprint(4 * 2)",
+    "explanation": "The lines print `1024`, `16` and `8`. The last two show the difference: `4 ** 2` is `4 * 4`, while `4 * 2` is `4 + 4`."
+  },
+  "task": "The program reads the length of a side, `side`. Print on two lines:\n\n1. the area of a square with that side (`side` to the power of two);\n2. the volume of a cube with that edge (`side` to the power of three).\n\nFor `3` you should get `9` and `27`.",
+  "hints": [
+    "A power is written with two asterisks. Which number goes on the left and which on the right?",
+    "`side` is on the left and the power on the right: `side ** 2` for the square, and the same with `3` for the cube."
+  ],
+  "solutionExplanation": "`side ** 2` is `side * side`, and `side ** 3` is `side * side * side`. For `3` this gives `9` and `27`.",
+  "whyItMatters": "Powers show up in areas and volumes, in memory sizes (`2 ** 10`) and in interest that builds up over the years."
+}

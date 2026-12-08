@@ -1,0 +1,15 @@
+{
+  "title": "A calculation in steps",
+  "theory": "Bigger calculations are easier to read when they are split into steps. You keep each intermediate result in a variable with a clear name and then use it on the next line. So you first read the data and convert it, then calculate and finally print. If the result is wrong, you can print every step and see where it goes astray.",
+  "example": {
+    "code": "price = float(input(\"Price: \"))\npeople = int(input(\"People: \"))\ntip = price * 10 / 100\ntotal = price + tip\nprint(f\"Each: {total / people:.2f} €\")",
+    "explanation": "First the 10% tip is calculated, then the total and finally each person's share. Every step is on its own line, with a name that says what it holds."
+  },
+  "task": "Work out how much fuel and money a trip needs. The program already reads the distance in km, the consumption in litres per 100 km and the price per litre in euros.\n\nPrint two lines with two decimal places each. For `200`, `6` and `1.5`:\n\n```\nFuel: 12.00 l\nCost: 18.00 €\n```",
+  "hints": [
+    "First find how many times 100 km fits into the distance, then how many litres that is. The price comes from the litres.",
+    "`fuel = distance / 100 * consumption`, and `cost` is the litres times the price. Print both with f-strings and `:.2f`."
+  ],
+  "solutionExplanation": "`distance / 100` says how many 100 km stretches there are, and multiplied by the consumption it gives the litres. `cost` uses the `fuel` already calculated, and `:.2f` shows two decimal places.",
+  "whyItMatters": "Exactly these steps are behind delivery calculators, electricity bills and every form that works out a price."
+}

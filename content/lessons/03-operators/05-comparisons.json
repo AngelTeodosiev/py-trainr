@@ -1,0 +1,22 @@
+{
+  "id": "03-operators/05-comparisons",
+  "concept": "comparison operators",
+  "starterCode": "age = int(input())\n\n# Line 1: is age 18 or more?\n\n# Line 2: is age exactly 18?\n",
+  "stdin": "20\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "20\n", "expected": "True\nFalse\n" },
+      { "stdin": "15\n", "expected": "False\nFalse\n" },
+      { "stdin": "18\n", "expected": "True\nTrue\n", "hidden": true }
+    ]
+  },
+  "solution": "age = int(input())\nprint(age >= 18)\nprint(age == 18)\n",
+  "mistakes": [
+    "speed = 50\nprint(speed > 30)\nprint(speed == 60)\nprint(speed != 60)\n",
+    "age = int(input())\nprint(age > 18)\nprint(age == 18)\n",
+    "age = int(input())\nprint(age >= 18)\nprint(age = 18)\n",
+    "age = int(input())\nprint(age <= 18)\nprint(age == 18)\n",
+    "age = int(input())\nprint(age >= 18)\nprint(age != 18)\n"
+  ]
+}

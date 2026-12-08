@@ -1,0 +1,15 @@
+{
+  "title": "input() with a question",
+  "theory": "So far `input()` has been waiting silently, and the user did not know what to type. Inside the brackets you can write a text called a prompt: `input(\"Name: \")` shows it first and then reads the line. The conversion can happen on the same line: `age = int(input(\"Age: \"))`. The inner function `input()` runs first, and then `int()` turns the text it read into a number. Here what is typed does not appear on the screen, so in the output the prompts sit next to each other on one line.",
+  "example": {
+    "code": "name = input(\"Your name: \")\nyear = int(input(\"Birth year: \"))\nprint(f\"{name}: {2027 - year}\")",
+    "explanation": "Each prompt says what to type. `year` is a number from its very first line, so it can be used in a subtraction right away."
+  },
+  "task": "Write a program that asks for the width of a room with the prompt `Width: ` and for its length with the prompt `Length: ` (both have a space after the colon). Then print the area in the form `Area: 20`. The sizes are integers.\n\nThe field under the editor contains `4` and `5`. The output will look like this:\n\n```\nWidth: Length: Area: 20\n```",
+  "hints": [
+    "The text of the prompt goes in quotes inside the brackets of `input`. What you read is text, and you are going to multiply.",
+    "Each of the two lines looks like `width = int(input(\"Width: \"))`. At the end print an f-string in which you multiply the two variables."
+  ],
+  "solutionExplanation": "Each `input()` shows its prompt and returns the typed text, and `int()` turns it into a number. That is why `width * length` is a real multiplication.",
+  "whyItMatters": "Terminal programs such as installers and setup scripts ask the user exactly like this."
+}

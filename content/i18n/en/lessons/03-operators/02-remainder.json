@@ -1,0 +1,16 @@
+{
+  "title": "Remainder",
+  "theory": "The `%` operator gives the **remainder** of a division: what is not enough for one more whole group. `17 % 5` is `2`, because three fives make 15 and 2 are left. When a number divides exactly, the remainder is `0`: `15 % 5` is `0`. Here `%` does not mean percent. Together `//` and `%` answer two questions: how many full groups there are and how much is left.",
+  "analogy": "You deal cards equally to the players: `//` is how many cards each one gets, and `%` is how many stay in your hand.",
+  "example": {
+    "code": "apples = 23\nprint(apples // 4)\nprint(apples % 4)",
+    "explanation": "23 apples shared between 4 children: each gets `5`, and `3` stay in the basket."
+  },
+  "task": "The program reads a duration in seconds. Print on two lines how many **full minutes** that is and how many **seconds are left**. For `135` you should get:\n\n```\n2\n15\n```",
+  "hints": [
+    "A minute is 60 seconds. One operator gives the full groups of 60, and the other gives what is left.",
+    "The first line is `total // 60`, and the second uses `%` with the same number."
+  ],
+  "solutionExplanation": "`total // 60` counts the full minutes, and `total % 60` gives the seconds that are not enough for another minute. For `135` these are `2` and `15`.",
+  "whyItMatters": "The remainder is used for clocks and timers, for checking whether a number is even and for alternating things in a list or a table."
+}

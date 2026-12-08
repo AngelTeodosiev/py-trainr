@@ -1,0 +1,16 @@
+{
+  "title": "Le reste d'une division",
+  "theory": "L'opérateur `%` donne le **reste** d'une division : ce qui ne suffit pas pour un groupe complet de plus. `17 % 5` vaut `2`, parce que trois fois 5 font 15 et il reste 2. Quand un nombre se divise exactement, le reste est `0` : `15 % 5` vaut `0`. Ici, `%` ne veut pas dire pourcentage. Ensemble, `//` et `%` répondent à deux questions : combien il y a de groupes complets et combien il reste.",
+  "analogy": "Tu distribues des cartes également entre les joueurs : `//` est le nombre de cartes que chacun reçoit, et `%` le nombre de cartes qui te restent en main.",
+  "example": {
+    "code": "apples = 23\nprint(apples // 4)\nprint(apples % 4)",
+    "explanation": "23 pommes partagées entre 4 enfants : chacun en reçoit `5`, et `3` restent dans le panier."
+  },
+  "task": "Le programme lit une durée en secondes. Affiche sur deux lignes combien de **minutes complètes** cela fait et combien de **secondes il reste**. Pour `135`, tu dois obtenir :\n\n```\n2\n15\n```",
+  "hints": [
+    "Une minute compte 60 secondes. Un opérateur donne les groupes complets de 60, et l'autre ce qui reste.",
+    "La première ligne est `total // 60`, et la deuxième utilise `%` avec le même nombre."
+  ],
+  "solutionExplanation": "`total // 60` compte les minutes complètes, et `total % 60` donne les secondes qui ne suffisent pas pour une autre minute. Pour `135`, ce sont `2` et `15`.",
+  "whyItMatters": "Le reste sert aux horloges et aux minuteries, à vérifier si un nombre est pair et à alterner des éléments dans une liste ou un tableau."
+}

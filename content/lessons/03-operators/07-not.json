@@ -1,0 +1,21 @@
+{
+  "id": "03-operators/07-not",
+  "concept": "negation with not",
+  "starterCode": "answer = input()\nis_member = answer == \"yes\"\n\n# Print True if the person has to pay the entry fee\n",
+  "stdin": "no\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "no\n", "expected": "True\n" },
+      { "stdin": "yes\n", "expected": "False\n" },
+      { "stdin": "maybe\n", "expected": "True\n", "hidden": true }
+    ]
+  },
+  "solution": "answer = input()\nis_member = answer == \"yes\"\nprint(not is_member)\n",
+  "mistakes": [
+    "is_open = False\nprint(not is_open)\nprint(not 5 > 3)\n",
+    "answer = input()\nis_member = answer == \"yes\"\nprint(is_member)\n",
+    "answer = input()\nis_member = answer == \"yes\"\nprint(answer == \"no\")\n",
+    "answer = input()\nis_member = answer == \"yes\"\nprint(True)\n"
+  ]
+}

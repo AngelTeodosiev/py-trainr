@@ -1,0 +1,15 @@
+{
+  "title": "Reversing with not",
+  "theory": "The `not` operator reverses a boolean value: `not True` is `False`, and `not False` is `True`. You write it **before** the value or the comparison. It is handy when you have a variable that answers one question and you need the opposite. Names such as `is_open` or `is_member` make this kind of code read almost like a sentence: `not is_open`.",
+  "example": {
+    "code": "is_open = False\nprint(not is_open)\nprint(not 5 > 3)",
+    "explanation": "`is_open` is `False`, so `not is_open` is `True`. `5 > 3` is true, and `not` turns it into `False`."
+  },
+  "task": "Members of a club get in free, and everyone else pays a fee. The program reads an answer and stores in `is_member` whether it is `yes`. Print `True` if the person **has to pay** and `False` if they do not. Use `not`.",
+  "hints": [
+    "Whoever is not a member pays. You have a variable that says the opposite of what you need.",
+    "Put `not` before `is_member` and print the result."
+  ],
+  "solutionExplanation": "`not is_member` is `True` for every answer other than `yes`. The comparison `answer == \"no\"` would miss `maybe`, for example.",
+  "whyItMatters": "`not` is used for checks such as “not signed in”, “not paid” or “the file does not exist”."
+}
