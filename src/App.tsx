@@ -9,6 +9,7 @@ import { appStore } from "./features/progress/store";
 import { NetworkStatus } from "./features/pwa/NetworkStatus";
 import { UpdateBanner } from "./features/pwa/UpdateBanner";
 import { PythonStatus } from "./features/python/PythonStatus";
+import { ThemeToggle } from "./features/theme/ThemeToggle";
 import { LanguageSwitcher, useLanguage } from "./i18n/LanguageSwitcher";
 
 // The lesson page and the scratchpad bring CodeMirror, markdown-it and Shiki. They load on
@@ -68,6 +69,7 @@ export function App() {
           <PythonStatus />
           <NetworkStatus />
         </div>
+        <ThemeToggle />
         <LanguageSwitcher />
       </header>
       <UpdateBanner />

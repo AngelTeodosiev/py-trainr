@@ -45,6 +45,8 @@ export interface Settings {
   language?: string;
   /** The one-time iOS tip about exporting a backup was dismissed. */
   iosBackupTipDismissed?: boolean;
+  /** "system" (default) follows prefers-color-scheme (src/features/theme). */
+  theme?: "system" | "light" | "dark";
 }
 
 export const keys = {

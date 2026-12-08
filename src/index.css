@@ -403,6 +403,11 @@ textarea,
   min-height: 10rem;
 }
 
+.code-editor:has(.cm-focused) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
