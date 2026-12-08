@@ -25,7 +25,7 @@ Py-TrainR
 │   └── Module 1…7
 │       └── Lesson
 ├── Scratchpad
-└── Settings (#/settings: language, install, export / import; theme arrives in Phase 4b)
+└── Settings (#/settings: language, theme, install, export / import)
 ```
 
 ## 4. Top app bar (56 px)
@@ -84,21 +84,81 @@ Learners copied the example instead of solving the task (Phase 2 acceptance test
 - On desktop the task sits directly above the editor, in the workspace column; the lesson column ends with
   the example.
 
-## 7. Color tokens (starting point, verify contrast in real components)
+## 7. Color tokens
 
-| Role | Light | Dark |
+Every color lives in `src/theme.css`; components use only the tokens. `src/theme/contrast.test.ts` measures
+each pair below in both themes and fails the build if one drops under WCAG AA (4.5:1 for text, 3:1 for
+borders and the focus ring).
+
+**Brand (from the logo):** navy-900 `#001B3D`, navy-700 `#002E7E`, gold-400 `#FDCC02`, blue-500 `#0078E4`,
+white.
+
+- Gold never carries text on white (1.52:1). Text on gold is navy (8.16:1 light, 11.28:1 dark). Gold marks
+  the *selected* thing: the current tab, the chosen language, the current lesson in the drawer, the
+  hint border.
+- White on brand blue is 4.37:1, under AA for small text. Buttons with white text (Run) therefore use a
+  darker shade of it, `--color-accent` `#0070D6` (4.90:1). Brand blue itself marks the current editor line
+  (a 3 px bar and a light tint, never behind text alone).
+- Primary (Check, Continue) is navy-700 with white text in light, gold with navy text in dark.
+- Status is never shown by color alone: ✓ / ✗ and a text, plus a robot face (§7a).
+
+Ratios: the lowest of the token on `--color-bg`, `--color-surface` and `--color-surface-muted`.
+
+| Token | Role | Light | min ratio | Dark | min ratio | Needs |
+|---|---|---|---|---|---|---|
+| `--color-bg` | Page background | `#f4f6fa` | — | `#001b3d` | — | — |
+| `--color-surface` | Cards, app bar, editor | `#ffffff` | — | `#0a2a55` | — | — |
+| `--color-surface-muted` | Example, gutters, inline code | `#e9eef5` | — | `#05214a` | — | — |
+| `--color-text` | Body text | `#0f1e36` | 14.30 | `#f2f5fa` | 13.03 | 4.5:1 |
+| `--color-heading` | Headings | `#002e7e` | 10.65 | `#ffffff` | 14.23 | 4.5:1 |
+| `--color-text-muted` | Secondary text | `#46536b` | 6.65 | `#b4c2d8` | 7.90 | 4.5:1 |
+| `--color-link` | Links, link buttons | `#005bb5` | 5.69 | `#7cc0ff` | 7.35 | 4.5:1 |
+| `--color-success` | Success text | `#146c2e` | 5.60 | `#7ee29a` | 8.97 | 4.5:1 |
+| `--color-error` | Error text | `#b3261e` | 5.61 | `#ff9b91` | 7.02 | 4.5:1 |
+| `--color-border` | Input and button borders | `#75839b` | 3.29 | `#8193b2` | 4.58 | 3:1 |
+| `--color-focus` | Focus ring | `#002e7e` | 10.65 | `#fdcc02` | 9.36 | 3:1 |
+| `--code-text` | Code text | `#0f1e36` | 14.30 | `#e8eef6` | 12.20 | 4.5:1 |
+| `--code-keyword` | Code: keywords, True/False/None | `#7a2aa8` | 6.61 | `#dcaaff` | 7.62 | 4.5:1 |
+| `--code-string` | Code: strings | `#0b6b3a` | 5.67 | `#8ee3a5` | 9.27 | 4.5:1 |
+| `--code-comment` | Code: comments | `#545f73` | 5.52 | `#a3b0c4` | 6.48 | 4.5:1 |
+| `--code-number` | Code: numbers | `#005bb5` | 5.69 | `#8ccaff` | 8.14 | 4.5:1 |
+| `--code-function` | Code: function and class names | `#8a4500` | 6.14 | `#ffcf70` | 9.77 | 4.5:1 |
+| `--code-punctuation` | Code: punctuation | `#3a475e` | 8.03 | `#c5d0df` | 9.13 | 4.5:1 |
+
+| Pair (text on fill) | Use | Light | Dark | Needs |
+|---|---|---|---|---|
+| `--color-on-accent` on `--color-accent` | Run button | `#ffffff` on `#0070d6`: 4.90 | `#ffffff` on `#0070d6`: 4.90 | 4.5:1 |
+| `--color-on-primary` on `--color-primary` | Check button, Continue | `#ffffff` on `#002e7e`: 12.41 | `#001b3d` on `#fdcc02`: 11.28 | 4.5:1 |
+| `--color-on-gold` on `--color-gold` | Selected tab, language, current lesson | `#002e7e` on `#fdcc02`: 8.16 | `#001b3d` on `#fdcc02`: 11.28 | 4.5:1 |
+| `--color-text` on `--color-info-bg` | Info message, update banner | `#0f1e36` on `#fff3c4`: 14.98 | `#f2f5fa` on `#3a3205`: 11.73 | 4.5:1 |
+| `--color-success` on `--color-success-bg` | Success message | `#146c2e` on `#e2f3e7`: 5.66 | `#7ee29a` on `#0d3a22`: 8.04 | 4.5:1 |
+| `--color-error` on `--color-error-bg` | Error message | `#b3261e` on `#fbe5e3`: 5.42 | `#ff9b91` on `#4a1518`: 7.33 | 4.5:1 |
+| `--color-on-badge` on `--color-badge` | Offline badge | `#ffffff` on `#46536b`: 7.75 | `#001b3d` on `#b4c2d8`: 9.52 | 4.5:1 |
+
+Lesson code (Shiki's css-variables theme) and the editor (a CodeMirror `HighlightStyle`) read the same
+`--code-*` tokens, so a theme switch restyles both without re-highlighting or recreating the editor.
+
+**Theme choice.** `settings.theme` is `system` (default), `light` or `dark`. `system` follows
+`prefers-color-scheme` and reacts when it changes. The theme is applied to `<html data-theme>` before the
+first render, and `<meta name="theme-color">` follows it (the app bar color). The top-bar button cycles
+System → Light → Dark (◐ ☀ ☾, its label names the current and the next choice); the settings page offers
+the same choice as radio buttons.
+
+## 7a. Robot faces
+
+The robot from the logo, as text in IBM Plex Mono. It has no name. The faces are `aria-hidden="true"` and
+always sit next to a text that says the same thing, so screen readers read only that text. One map:
+`src/features/mascot/faces.ts`.
+
+| Face | State | Where |
 |---|---|---|
-| Background | `#F8FAFC` | `#0F172A` |
-| Surface / cards | `#FFFFFF` | `#1E293B` |
-| Editor background | `#F1F5F9` | `#0B1120` |
-| Text | `#0F172A` | `#F1F5F9` |
-| Secondary text | `#475569` | `#94A3B8` |
-| Primary accent | `#2563EB` | `#3B82F6` |
-| Secondary accent | `#D97706` | `#FBBF24` |
-| Success | `#15803D` (bg `#DCFCE7`) | `#4ADE80` (bg `#052E16`) |
-| Error | `#B91C1C` (bg `#FEE2E2`) | `#F87171` (bg `#450A0A`) |
-
-Theme default: follow the system (`prefers-color-scheme`); the user can override and the choice is saved.
+| `{-_-}` | Idle, Python ready | Python status; results before a run, or after a run without tests |
+| `{'.'}` | Python loading or restarting; code running | Python status; results |
+| `{^_^}` | All tests passed | Results heading |
+| `{'o'}` | A test failed, an error, Python could not start | Results heading; Python status |
+| `{'?'}` | Hint shown | Each hint heading |
+| `{x_x}` | Timeout | Results heading |
+| `{-.-}` | Offline | Offline badge |
 
 ## 8. Typography
 
@@ -107,8 +167,20 @@ Theme default: follow the system (`prefers-color-scheme`); the user can override
   (Bulgarian) subsets, `woff2`, `font-display: swap`, with `unicode-range` so a page downloads only the
   subsets it uses. All twelve files (≈ 180 KB) are precached for offline use.
 - They are used only through the tokens `--font-sans` and `--font-mono`, so a font changes in one place.
-- Lesson title 22 px / 1.3 / 600. Body 16 px / 1.6, max width 65ch.
-- Code 14–15 px / 1.5; Plex Mono has a clear 0/O and 1/l/I.
+- **Bulgarian letter forms.** With `lang="bg"` IBM Plex switches to its Bulgarian forms (д, т, в drawn like
+  g, m, b). The architect chose the standard Cyrillic forms: `:lang(bg) { font-feature-settings: "locl" 0; }`
+  turns off only the localized forms. `lang` stays `bg` for screen readers, hyphenation and spelling.
+- Type scale (tokens in `src/theme.css`): `--text-sm` 14 px (secondary, status on phones), `--text-base`
+  16 px (body, section headings), `--text-lg` 22 px (lesson title, 600), `--text-xl` 28 px (home heading).
+  Line height 1.6 for lesson text, 1.3 for headings. Lesson text max width 65ch.
+- Spacing `--space-1…6` (4, 8, 12, 16, 24 px); radius `--radius-sm` 4 px (buttons, inputs, messages),
+  `--radius-md` 8 px (example block). Flat style: no shadows or gradients; separation by surface color
+  and 1 px dividers.
+- Code 14 px / 1.5; Plex Mono has a clear 0/O and 1/l/I.
+- **Logo.** The square logo with its dark background is the only logo (`brand/py-trainr-logo.png`), also on
+  light backgrounds, with rounded corners. Top bar: 32 px next to "Py-TrainR" (under 420 px the logo stands
+  alone and the name stays for screen readers, so the top row fits). Home: 160 px (120 px on phones)
+  above the heading. In both places it is decorative (`alt=""`): the name is in the text next to it.
 - Editor font size adjustable in settings.
 
 ## 9. States and micro-interactions
@@ -124,7 +196,8 @@ Theme default: follow the system (`prefers-color-scheme`); the user can override
 | Offline | "Offline" badge in the top bar. "Ready offline" once the app and Python are cached |
 | New version | Banner "New version available" with **Reload**; never reloads on its own, saves first |
 
-Animations only to explain a change. Respect `prefers-reduced-motion`.
+Animations only to explain a change. With `prefers-reduced-motion: reduce` every animation and transition
+is cut to near zero and smooth scrolling is off (`src/index.css`).
 
 ## 10. Accessibility (WCAG 2.1 AA)
 
