@@ -1,0 +1,38 @@
+{
+  "id": "03-operators/12-slices",
+  "concept": "part of a string with a slice",
+  "starterCode": "date = input()\n\n# The date looks like 2027-03-15. Print it as 15.03.2027\n",
+  "stdin": "2027-03-15\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "2027-03-15\n",
+        "expected": "15.03.2027\n"
+      },
+      {
+        "stdin": "2027-11-02\n",
+        "expected": "02.11.2027\n"
+      },
+      {
+        "stdin": "2027-01-01\n",
+        "expected": "01.01.2027\n",
+        "hidden": true
+      },
+      {
+        "stdin": "2027-12-31\n",
+        "expected": "31.12.2027\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "date = input()\nyear = date[:4]\nmonth = date[5:7]\nday = date[8:]\nprint(day + \".\" + month + \".\" + year)\n",
+  "mistakes": [
+    "word = \"keyboard\"\nprint(word[1:4])\nprint(word[:3])\nprint(word[2:])\n",
+    "date = input()\nprint(date[8:] + \".\" + date[5:6] + \".\" + date[:4])\n",
+    "date = input()\nprint(date[8:] + \".\" + date[5:7] + \".\" + date[:3])\n",
+    "date = input()\nprint(date[7:] + \".\" + date[5:7] + \".\" + date[:4])\n",
+    "date = input()\nprint(date[8:] + date[5:7] + date[:4])\n",
+    "print(\"15.03.2027\")\n"
+  ]
+}

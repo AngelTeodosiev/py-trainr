@@ -38,7 +38,12 @@
         "03-operators/06-and-or",
         "03-operators/07-not",
         "03-operators/08-input-prompt",
-        "03-operators/09-trip-cost"
+        "03-operators/09-trip-cost",
+        "03-operators/10-length-repeat",
+        "03-operators/11-index",
+        "03-operators/12-slices",
+        "03-operators/13-string-methods",
+        "03-operators/14-in"
       ]
     }
   ]

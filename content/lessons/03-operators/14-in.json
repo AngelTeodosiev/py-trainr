@@ -1,0 +1,43 @@
+{
+  "id": "03-operators/14-in",
+  "concept": "checking whether a text contains another with in",
+  "starterCode": "message = input()\n\n# Print True if the message contains \"help\" in any letter case\n",
+  "stdin": "I need help\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "I need help\n",
+        "expected": "True\n"
+      },
+      {
+        "stdin": "All is fine\n",
+        "expected": "False\n"
+      },
+      {
+        "stdin": "HELP me\n",
+        "expected": "True\n",
+        "hidden": true
+      },
+      {
+        "stdin": "h\n",
+        "expected": "False\n",
+        "hidden": true
+      },
+      {
+        "stdin": "Helpful tips\n",
+        "expected": "True\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "message = input()\nprint(\"help\" in message.lower())\n",
+  "mistakes": [
+    "word = \"Banana\"\nprint(\"nan\" in word)\nprint(\"b\" in word)\nprint(\"b\" in word.lower())\n",
+    "message = input()\nprint(\"help\" in message)\n",
+    "message = input()\nprint(message.lower() in \"help\")\n",
+    "message = input()\nprint(message.lower() == \"help\")\n",
+    "message = input()\nprint(\"help\" in message.upper())\n",
+    "print(True)\n"
+  ]
+}

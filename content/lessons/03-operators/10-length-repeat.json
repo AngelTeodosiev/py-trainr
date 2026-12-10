@@ -1,0 +1,38 @@
+{
+  "id": "03-operators/10-length-repeat",
+  "concept": "length with len() and repeating text with *",
+  "starterCode": "title = input()\n\n# Print a line of \"=\" as long as the title, the title, and the line again\n",
+  "stdin": "Menu\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "Menu\n",
+        "expected": "====\nMenu\n====\n"
+      },
+      {
+        "stdin": "Shopping list\n",
+        "expected": "=============\nShopping list\n=============\n"
+      },
+      {
+        "stdin": "A\n",
+        "expected": "=\nA\n=\n",
+        "hidden": true
+      },
+      {
+        "stdin": "Plans for 2027\n",
+        "expected": "==============\nPlans for 2027\n==============\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "title = input()\nline = \"=\" * len(title)\nprint(line)\nprint(title)\nprint(line)\n",
+  "mistakes": [
+    "word = \"Python\"\nprint(len(word))\nprint(\"ha\" * 3)\nprint(\"-\" * len(word))\n",
+    "title = input()\nline = \"=\" * 4\nprint(line)\nprint(title)\nprint(line)\n",
+    "title = input()\nline = \"=\" * len(\"title\")\nprint(line)\nprint(title)\nprint(line)\n",
+    "title = input()\nline = \"=\" * title\nprint(line)\nprint(title)\nprint(line)\n",
+    "title = input()\nprint(\"=\")\nprint(title)\nprint(\"=\")\n",
+    "title = input()\nprint(title)\nprint(\"=\" * len(title))\n"
+  ]
+}

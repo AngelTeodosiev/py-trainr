@@ -1,0 +1,38 @@
+{
+  "id": "03-operators/13-string-methods",
+  "concept": "string methods return a new string",
+  "starterCode": "name = input()\n\n# Make a user name and print it in square brackets\n",
+  "stdin": "  Ana Petrova  \n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "  Ana Petrova  \n",
+        "expected": "[ana_petrova]\n"
+      },
+      {
+        "stdin": "IVAN\n",
+        "expected": "[ivan]\n"
+      },
+      {
+        "stdin": "  B \n",
+        "expected": "[b]\n",
+        "hidden": true
+      },
+      {
+        "stdin": "Maria Ivanova Koleva \n",
+        "expected": "[maria_ivanova_koleva]\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "name = input()\nclean = name.strip().lower().replace(\" \", \"_\")\nprint(\"[\" + clean + \"]\")\n",
+  "mistakes": [
+    "word = \"  Hello \"\nclean = word.strip()\nprint(\"[\" + clean.upper() + \"]\")\nprint(\"[\" + clean.replace(\"l\", \"L\") + \"]\")\nprint(\"[\" + word + \"]\")\n",
+    "name = input()\nname.strip()\nname.lower()\nname.replace(\" \", \"_\")\nprint(\"[\" + name + \"]\")\n",
+    "name = input()\nclean = name.lower().replace(\" \", \"_\")\nprint(\"[\" + clean + \"]\")\n",
+    "name = input()\nclean = name.replace(\" \", \"_\").strip().lower()\nprint(\"[\" + clean + \"]\")\n",
+    "name = input()\nclean = name.strip().replace(\" \", \"_\")\nprint(\"[\" + clean + \"]\")\n",
+    "name = input()\nclean = name.strip().lower().replace(\" \", \"_\")\nprint(clean)\n"
+  ]
+}

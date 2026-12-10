@@ -84,6 +84,14 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | подкана (на `input()`) | prompt | invite | |
 | средна стойност | average | moyenne | |
 | `NameError`, `TypeError` | name error, type error | erreur de nom, erreur de type | error names stay in English in code format |
+| знак (в низ) | character | caractère | |
+| дължина (`len()`) | length | longueur | |
+| повтарям (низ с `*`) | repeat | répéter | |
+| индекс (позиция) | index | index | FR: not *indice*, which is the hint |
+| срез | slice | tranche | |
+| метод | method | méthode | |
+| главни / малки букви | uppercase / lowercase | majuscules / minuscules | |
+| `IndexError` | index error | erreur d'index | error name stays in English in code format |
 
 ## Interface terms
 

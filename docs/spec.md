@@ -36,7 +36,7 @@ Progress and drafts are stored locally in IndexedDB. Works offline after the fir
 |---|---|---|
 | 1 | First steps | What Python is; first program; `print()`; comments; running code |
 | 2 | Variables and types | Variables; assignment; `int`, `float`, `str`, `bool`; `type()`; conversions |
-| 3 | Operators and input | Arithmetic and logical operators; `input()`; converting input; calculations |
+| 3 | Operators, input and text | Arithmetic and logical operators; `input()`; converting input; calculations; strings: `len()`, repetition with `*`, indexing, slicing, `.upper()` `.lower()` `.strip()` `.replace()`, `in` |
 | 4 | Conditions and loops | `if/elif/else`; comparisons; `for`; `while`; `break/continue` |
 | 5 | Collections | `list`, `tuple`, `dict`, `set`; indexing; iteration; common operations |
 | 6 | Functions and modules | `def`; parameters; `return`; scope; `import`; standard library |
