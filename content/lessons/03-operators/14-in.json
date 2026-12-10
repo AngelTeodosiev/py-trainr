@@ -28,6 +28,11 @@
         "stdin": "Helpful tips\n",
         "expected": "True\n",
         "hidden": true
+      },
+      {
+        "stdin": "Hello there\n",
+        "expected": "False\n",
+        "hidden": true
       }
     ]
   },
@@ -38,6 +43,7 @@
     "message = input()\nprint(message.lower() in \"help\")\n",
     "message = input()\nprint(message.lower() == \"help\")\n",
     "message = input()\nprint(\"help\" in message.upper())\n",
-    "print(True)\n"
+    "print(True)\n",
+    "message = input()\nprint(\"el\" in message.lower())\n"
   ]
 }

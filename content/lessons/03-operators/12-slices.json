@@ -23,6 +23,11 @@
         "stdin": "2027-12-31\n",
         "expected": "31.12.2027\n",
         "hidden": true
+      },
+      {
+        "stdin": "1999-07-04\n",
+        "expected": "04.07.1999\n",
+        "hidden": true
       }
     ]
   },
@@ -33,6 +38,7 @@
     "date = input()\nprint(date[8:] + \".\" + date[5:7] + \".\" + date[:3])\n",
     "date = input()\nprint(date[7:] + \".\" + date[5:7] + \".\" + date[:4])\n",
     "date = input()\nprint(date[8:] + date[5:7] + date[:4])\n",
-    "print(\"15.03.2027\")\n"
+    "print(\"15.03.2027\")\n",
+    "date = input()\nprint(date[8:] + \".\" + date[5:7] + \".2027\")\n"
   ]
 }
