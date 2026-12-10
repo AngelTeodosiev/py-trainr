@@ -1,0 +1,15 @@
+{
+  "title": "Les lettres par leur numéro",
+  "theory": "Chaque caractère d'une chaîne a un numéro de position, appelé index, et on l'obtient avec des crochets : `word[0]`. On compte à partir de **0**, donc `word[0]` est le premier caractère et `word[1]` le deuxième. Les index négatifs comptent depuis la fin : `word[-1]` est le dernier caractère. Si tu demandes une position qui n'existe pas, par exemple `word[10]` dans un mot de 4 lettres, le programme s'arrête avec l'erreur `IndexError: string index out of range`. Dans un mot de longueur `len(word)`, le dernier index vaut un de moins.",
+  "example": {
+    "code": "word = \"Python\"\nprint(word[0])\nprint(word[1])\nprint(word[-2])",
+    "explanation": "`word[0]` est `P`, et `word[1]` est `y`. `word[-2]` est l'avant-dernière lettre, `o`."
+  },
+  "task": "Le programme lit un mot. Affiche sa première et sa dernière lettre l'une à côté de l'autre, sans espace.\n\nPour `garden`, la sortie est :\n\n```\ngn\n```",
+  "hints": [
+    "On compte à partir de 0, et il existe un index négatif pour la fin. On colle deux chaînes avec `+`.",
+    "La première lettre est `word[0]`, la dernière est `word[-1]`. Colle-les dans un seul `print`."
+  ],
+  "solutionExplanation": "`word[0]` et `word[-1]` fonctionnent quelle que soit la longueur. Dans un mot d'une seule lettre, les deux index désignent le même caractère, qui est donc affiché deux fois.",
+  "whyItMatters": "Les index servent à former des initiales et à vérifier par quel caractère commence ou finit une ligne d'un fichier."
+}

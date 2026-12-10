@@ -1,0 +1,15 @@
+{
+  "title": "Searching with in",
+  "theory": "The `in` operator checks whether one string occurs inside another and gives `True` or `False`. You write it like this: `\"na\" in word`, that is, first what you are looking for, then where you are looking. What you look for has to appear all together and in the same order. Uppercase and lowercase letters are different: `\"a\" in \"ANA\"` is `False`. That is why you often apply `.lower()` first.",
+  "example": {
+    "code": "word = \"Banana\"\nprint(\"nan\" in word)\nprint(\"b\" in word)\nprint(\"b\" in word.lower())",
+    "explanation": "`nan` occurs in the middle of the word. `b` is missing because the word starts with an uppercase `B`, but after `.lower()` it is found."
+  },
+  "task": "The program reads a message. Print `True` if `help` occurs in it, whether the letters are uppercase or lowercase, and `False` if it does not. Words such as `Helpful` count too.",
+  "hints": [
+    "Make all the letters of the message the same case before you search. The text you are looking for goes to the left of `in`.",
+    "Print the check directly: `\"help\" in` followed by the message with `.lower()`."
+  ],
+  "solutionExplanation": "`message.lower()` turns `HELP` and `Help` into `help`, and `in` checks whether this sequence of letters occurs anywhere in the text.",
+  "whyItMatters": "`in` is used to filter lines in log files, to search through messages and to check whether an address contains `@`."
+}

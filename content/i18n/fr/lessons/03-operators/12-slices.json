@@ -1,0 +1,15 @@
+{
+  "title": "Découper une partie",
+  "theory": "Avec une tranche, tu prends plusieurs caractères voisins d'un coup : `word[1:4]` donne les caractères d'index 1, 2 et 3. Le premier nombre indique où la tranche commence, et le second où elle s'arrête, **sans** l'inclure. Si tu omets le premier nombre, la tranche part du début : `word[:3]`. Si tu omets le second, elle va jusqu'à la fin : `word[2:]`. La chaîne ne change pas, et la tranche est une nouvelle chaîne.",
+  "example": {
+    "code": "word = \"keyboard\"\nprint(word[1:4])\nprint(word[:3])\nprint(word[2:])",
+    "explanation": "La première ligne donne `eyb` : de l'index 1 jusqu'à l'index 4, sans l'inclure. `word[:3]` vaut `key`, et `word[2:]` est tout à partir de la troisième lettre, `yboard`."
+  },
+  "task": "Le programme lit une date écrite comme `2027-03-15` (année, mois, jour). Affiche-la sous la forme `15.03.2027` : le jour, le mois et l'année séparés par des points.",
+  "hints": [
+    "Les index commencent à 0, et les tirets occupent aussi des positions. Découpe séparément l'année, le mois et le jour, puis colle-les avec des points.",
+    "L'année est `date[:4]`, et le mois est `date[5:7]`. Le jour commence à l'index 8 et va jusqu'à la fin."
+  ],
+  "solutionExplanation": "Chaque partie de la date est toujours au même endroit, donc la même tranche convient pour toutes les dates. `+` colle les parties dans le nouvel ordre.",
+  "whyItMatters": "Les tranches permettent d'extraire des parties de dates, de codes de produits et de numéros écrits dans un format fixe."
+}

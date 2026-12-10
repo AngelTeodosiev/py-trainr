@@ -1,0 +1,15 @@
+{
+  "title": "Chercher avec in",
+  "theory": "L'opérateur `in` vérifie si une chaîne se trouve dans une autre et donne `True` ou `False`. Il s'écrit ainsi : `\"na\" in word`, c'est-à-dire d'abord ce que tu cherches, puis l'endroit où tu cherches. Ce que tu cherches doit apparaître d'un seul bloc et dans le même ordre. Les majuscules et les minuscules sont différentes : `\"a\" in \"ANA\"` vaut `False`. C'est pourquoi on applique souvent `.lower()` d'abord.",
+  "example": {
+    "code": "word = \"Banana\"\nprint(\"nan\" in word)\nprint(\"b\" in word)\nprint(\"b\" in word.lower())",
+    "explanation": "`nan` se trouve au milieu du mot. `b` est absent, car le mot commence par un `B` majuscule, mais après `.lower()` on le trouve."
+  },
+  "task": "Le programme lit un message. Affiche `True` si `help` s'y trouve, que les lettres soient en majuscules ou en minuscules, et `False` sinon. Les mots comme `Helpful` comptent aussi.",
+  "hints": [
+    "Mets toutes les lettres du message dans la même casse avant de chercher. Le texte cherché se place à gauche de `in`.",
+    "Affiche directement la vérification : `\"help\" in` suivi du message avec `.lower()`."
+  ],
+  "solutionExplanation": "`message.lower()` transforme `HELP` et `Help` en `help`, et `in` vérifie si cette suite de lettres se trouve quelque part dans le texte.",
+  "whyItMatters": "`in` sert à filtrer les lignes des fichiers journaux, à chercher dans des messages et à vérifier qu'une adresse contient `@`."
+}
