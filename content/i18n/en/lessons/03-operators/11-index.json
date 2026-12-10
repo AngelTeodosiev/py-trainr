@@ -1,0 +1,15 @@
+{
+  "title": "Letters by number",
+  "theory": "Every character in a string has a position number, called an index, and you get it with square brackets: `word[0]`. Counting starts at **0**, so `word[0]` is the first character and `word[1]` is the second. Negative indexes count from the end: `word[-1]` is the last character. If you ask for a position that does not exist, for example `word[10]` in a word of 4 letters, the program stops with the error `IndexError: string index out of range`. In a word of length `len(word)` the last index is one less.",
+  "example": {
+    "code": "word = \"Python\"\nprint(word[0])\nprint(word[1])\nprint(word[-2])",
+    "explanation": "`word[0]` is `P`, and `word[1]` is `y`. `word[-2]` is the second letter from the end, `o`."
+  },
+  "task": "The program reads a word. Print its first and last letters next to each other, with no space.\n\nFor `garden` the output is:\n\n```\ngn\n```",
+  "hints": [
+    "Counting starts at 0, and there is a negative index for the end. Two strings are joined with `+`.",
+    "The first letter is `word[0]`, the last one is `word[-1]`. Join them in one `print`."
+  ],
+  "solutionExplanation": "`word[0]` and `word[-1]` work for any length. In a one-letter word both indexes point to the same character, so it is printed twice.",
+  "whyItMatters": "Indexes are used to make initials and to check which character a line in a file starts or ends with."
+}

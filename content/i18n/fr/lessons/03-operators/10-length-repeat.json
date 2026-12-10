@@ -1,0 +1,15 @@
+{
+  "title": "len() et la répétition",
+  "theory": "La fonction `len()` indique combien de caractères contient une chaîne de caractères, c'est-à-dire sa longueur. Tous les caractères comptent : lettres, chiffres, espaces et signes de ponctuation, donc `len(\"Hi all!\")` vaut `7`. Avec l'opérateur `*`, une chaîne peut être répétée : `\"ab\" * 3` donne `ababab`. D'un côté il y a du texte, de l'autre un nombre entier. Les deux ensemble permettent de créer des éléments qui ont exactement la bonne longueur, par exemple un trait sous un titre.",
+  "example": {
+    "code": "word = \"Python\"\nprint(len(word))\nprint(\"ha\" * 3)\nprint(\"-\" * len(word))",
+    "explanation": "`Python` compte 6 caractères, donc `len(word)` vaut `6`, et la dernière ligne affiche 6 tirets. `\"ha\" * 3` répète le texte trois fois sans espaces."
+  },
+  "task": "Le programme lit un titre. Affiche-le dans un cadre : une ligne de signes `=` exactement aussi longue que le titre, puis le titre lui-même et enfin la même ligne une autre fois.\n\nPour `Menu`, la sortie est :\n\n```\n====\nMenu\n====\n```",
+  "hints": [
+    "Le nombre de signes `=` dépend du titre saisi. Il existe une fonction qui compte les caractères, et `*` répète une chaîne.",
+    "Crée la ligne une seule fois : `line = \"=\" * len(title)`. Affiche ensuite `line`, `title` et encore `line`."
+  ],
+  "solutionExplanation": "`len(title)` donne le nombre de caractères, et `\"=\" * ...` crée une chaîne de la même longueur. La ligne est gardée dans une variable pour servir deux fois.",
+  "whyItMatters": "C'est ainsi qu'on aligne des tableaux, des reçus et des messages dans un terminal, et `len()` permet par exemple de vérifier qu'un mot de passe est assez long."
+}

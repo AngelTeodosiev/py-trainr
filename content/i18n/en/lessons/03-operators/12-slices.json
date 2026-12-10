@@ -1,0 +1,15 @@
+{
+  "title": "Cutting out a part",
+  "theory": "With a slice you take several neighbouring characters at once: `word[1:4]` gives the characters with indexes 1, 2 and 3. The first number is where the slice starts, and the second is where it stops, **without** including it. If you leave out the first number, the slice starts at the beginning: `word[:3]`. If you leave out the second, it goes to the end: `word[2:]`. The string does not change, and the slice is a new string.",
+  "example": {
+    "code": "word = \"keyboard\"\nprint(word[1:4])\nprint(word[:3])\nprint(word[2:])",
+    "explanation": "The first line gives `eyb`: from index 1 up to index 4, without it. `word[:3]` is `key`, and `word[2:]` is everything from the third letter on, `yboard`."
+  },
+  "task": "The program reads a date written like `2027-03-15` (year, month, day). Print it in the form `15.03.2027`: day, month and year with dots between them.",
+  "hints": [
+    "Indexes start at 0, and the dashes take up positions too. Cut out the year, the month and the day separately, then join them with dots.",
+    "The year is `date[:4]`, and the month is `date[5:7]`. The day starts at index 8 and goes to the end."
+  ],
+  "solutionExplanation": "Each part of the date is always in the same place, so the same slice works for every date. `+` joins the parts in the new order.",
+  "whyItMatters": "Slices pull out parts of dates, product codes and numbers written in a fixed format."
+}

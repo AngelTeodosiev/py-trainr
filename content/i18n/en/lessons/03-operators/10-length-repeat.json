@@ -1,0 +1,15 @@
+{
+  "title": "len() and repetition",
+  "theory": "The `len()` function tells you how many characters a string has, that is, its length. Every character counts: letters, digits, spaces and punctuation, so `len(\"Hi all!\")` is `7`. With the `*` operator a string can be repeated: `\"ab\" * 3` gives `ababab`. One side is text and the other is an integer. Together they make things with exactly the right length, such as a line under a heading.",
+  "example": {
+    "code": "word = \"Python\"\nprint(len(word))\nprint(\"ha\" * 3)\nprint(\"-\" * len(word))",
+    "explanation": "`Python` has 6 characters, so `len(word)` is `6`, and the last line prints 6 dashes. `\"ha\" * 3` repeats the text three times with no spaces."
+  },
+  "task": "The program reads a title. Print it in a frame: a line of `=` characters exactly as long as the title, then the title itself, and finally the same line once more.\n\nFor `Menu` the output is:\n\n```\n====\nMenu\n====\n```",
+  "hints": [
+    "How many `=` characters you need depends on the title that was entered. There is a function that counts characters, and `*` repeats a string.",
+    "Make the line once: `line = \"=\" * len(title)`. Then print `line`, `title` and `line` again."
+  ],
+  "solutionExplanation": "`len(title)` gives the number of characters, and `\"=\" * ...` makes a string of the same length. The line is kept in a variable so that it can be used twice.",
+  "whyItMatters": "This is how tables, receipts and terminal messages are lined up, and `len()` checks, for example, whether a password is long enough."
+}

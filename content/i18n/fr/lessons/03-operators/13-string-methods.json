@@ -1,0 +1,15 @@
+{
+  "title": "Les méthodes des chaînes",
+  "theory": "Une méthode est une fonction qui s'écrit après la valeur, avec un point : `word.upper()`. `.upper()` met toutes les lettres en majuscules, et `.lower()` les met en minuscules. `.strip()` retire les espaces au début et à la fin, mais pas celles du milieu. `.replace(\"a\", \"o\")` remplace chaque `a` par `o`. Les méthodes **ne modifient pas** la chaîne, elles en renvoient une nouvelle, donc tu gardes le résultat : `word = word.lower()`. Les méthodes peuvent s'écrire l'une après l'autre : `word.strip().lower()` retire d'abord les espaces, puis met les lettres en minuscules.",
+  "example": {
+    "code": "word = \"  Hello \"\nclean = word.strip()\nprint(\"[\" + clean.upper() + \"]\")\nprint(\"[\" + clean.replace(\"l\", \"L\") + \"]\")\nprint(\"[\" + word + \"]\")",
+    "explanation": "Les crochets `[ ]` montrent où le texte commence et finit, pour que les espaces soient visibles. La dernière ligne prouve que `word` est le même qu'au début."
+  },
+  "task": "Crée un nom d'utilisateur à partir du nom saisi : retire les espaces au début et à la fin, mets toutes les lettres en minuscules et remplace les espaces restantes par `_`. Affiche le résultat entre crochets.\n\nSi la saisie est `  Ana Petrova  `, la sortie est :\n\n```\n[ana_petrova]\n```",
+  "hints": [
+    "Il te faut trois méthodes. L'ordre compte : si tu remplaces d'abord les espaces, celles des extrémités deviennent aussi des `_`. Garde ce que renvoie chaque méthode.",
+    "Les méthodes peuvent s'enchaîner : `clean = name.strip().lower().replace(...)`. Affiche ensuite `\"[\" + clean + \"]\"`."
+  ],
+  "solutionExplanation": "Chaque méthode renvoie une nouvelle chaîne, et la suivante travaille dessus. `.strip()` vient avant `.replace()`, pour que les espaces des extrémités ne se transforment pas en `_`.",
+  "whyItMatters": "C'est ainsi qu'on nettoie la saisie des formulaires, pour que `Ana`, `ana ` et `ANA` ne deviennent pas trois utilisateurs différents."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "03-operators/11-index",
+  "concept": "one character by its index",
+  "starterCode": "word = input()\n\n# Print the first and the last letter, next to each other\n",
+  "stdin": "garden\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "garden\n",
+        "expected": "gn\n"
+      },
+      {
+        "stdin": "Sofia\n",
+        "expected": "Sa\n"
+      },
+      {
+        "stdin": "a\n",
+        "expected": "aa\n",
+        "hidden": true
+      },
+      {
+        "stdin": "on\n",
+        "expected": "on\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "word = input()\nprint(word[0] + word[-1])\n",
+  "mistakes": [
+    "word = \"Python\"\nprint(word[0])\nprint(word[1])\nprint(word[-2])\n",
+    "word = input()\nprint(word[1] + word[-1])\n",
+    "word = input()\nprint(word[0] + word[len(word)])\n",
+    "word = input()\nprint(word[0])\nprint(word[-1])\n",
+    "word = input()\nprint(word(0) + word(-1))\n",
+    "print(\"gn\")\n"
+  ]
+}

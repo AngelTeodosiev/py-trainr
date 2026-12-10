@@ -1,0 +1,15 @@
+{
+  "title": "String methods",
+  "theory": "A method is a function written after the value, with a dot: `word.upper()`. `.upper()` makes all letters uppercase, and `.lower()` makes them lowercase. `.strip()` removes the spaces at the beginning and at the end, but not the ones in the middle. `.replace(\"a\", \"o\")` replaces every `a` with `o`. Methods **do not change** the string but return a new one, so you keep the result: `word = word.lower()`. Methods can be written one after another: `word.strip().lower()` first removes the spaces, then makes the letters lowercase.",
+  "example": {
+    "code": "word = \"  Hello \"\nclean = word.strip()\nprint(\"[\" + clean.upper() + \"]\")\nprint(\"[\" + clean.replace(\"l\", \"L\") + \"]\")\nprint(\"[\" + word + \"]\")",
+    "explanation": "The brackets `[ ]` show where the text starts and ends, so that the spaces are visible. The last line proves that `word` is the same as at the beginning."
+  },
+  "task": "Make a username from the name that is entered: remove the spaces at the beginning and at the end, make all letters lowercase and replace the remaining spaces with `_`. Print the result in square brackets.\n\nIf `  Ana Petrova  ` is entered, the output is:\n\n```\n[ana_petrova]\n```",
+  "hints": [
+    "You need three methods. The order matters: if you replace the spaces first, the ones at the ends become `_` too. Keep what each method returns.",
+    "Methods can be chained: `clean = name.strip().lower().replace(...)`. Then print `\"[\" + clean + \"]\"`."
+  ],
+  "solutionExplanation": "Each method returns a new string, and the next one works on it. `.strip()` comes before `.replace()`, so that the spaces at the ends do not turn into `_`.",
+  "whyItMatters": "This is how form input is cleaned up, so that `Ana`, `ana ` and `ANA` do not become three different users."
+}
