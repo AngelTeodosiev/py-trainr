@@ -1,0 +1,35 @@
+{
+  "id": "05-lists-dicts/06-sorted",
+  "concept": "sorted() returns a new sorted list; reverse=True sorts from the largest",
+  "starterCode": "points = []\n\n# Read the points into the list as whole numbers, then print them\n# from the smallest, from the largest and in the order they were entered\n",
+  "stdin": "40 15 100 15\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "40 15 100 15\n",
+        "expected": "Ascending: [15, 15, 40, 100]\nDescending: [100, 40, 15, 15]\nEntered: [40, 15, 100, 15]\n"
+      },
+      { "stdin": "7\n", "expected": "Ascending: [7]\nDescending: [7]\nEntered: [7]\n" },
+      {
+        "stdin": "100 2 33\n",
+        "expected": "Ascending: [2, 33, 100]\nDescending: [100, 33, 2]\nEntered: [100, 2, 33]\n",
+        "hidden": true
+      },
+      {
+        "stdin": "-5 0 5 -10\n",
+        "expected": "Ascending: [-10, -5, 0, 5]\nDescending: [5, 0, -5, -10]\nEntered: [-5, 0, 5, -10]\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "points = []\nfor p in input().split():\n    points.append(int(p))\nprint(f\"Ascending: {sorted(points)}\")\nprint(f\"Descending: {sorted(points, reverse=True)}\")\nprint(f\"Entered: {points}\")\n",
+  "mistakes": [
+    "words = [\"pear\", \"apple\", \"fig\"]\nprint(sorted(words))\nprint(words)\n",
+    "points = []\nfor p in input().split():\n    points.append(int(p))\npoints.sort()\nprint(f\"Ascending: {points}\")\nprint(f\"Descending: {sorted(points, reverse=True)}\")\nprint(f\"Entered: {points}\")\n",
+    "points = []\nfor p in input().split():\n    points.append(int(p))\nprint(f\"Ascending: {points.sort()}\")\nprint(f\"Descending: {sorted(points, reverse=True)}\")\nprint(f\"Entered: {points}\")\n",
+    "points = []\nfor p in input().split():\n    points.append(int(p))\nprint(f\"Ascending: {sorted(points)}\")\nprint(f\"Descending: {sorted(points)}\")\nprint(f\"Entered: {points}\")\n",
+    "points = input().split()\nprint(f\"Ascending: {sorted(points)}\")\nprint(f\"Descending: {sorted(points, reverse=True)}\")\nprint(f\"Entered: {points}\")\n",
+    "print(\"Ascending: [15, 15, 40, 100]\")\nprint(\"Descending: [100, 40, 15, 15]\")\nprint(\"Entered: [40, 15, 100, 15]\")\n"
+  ]
+}

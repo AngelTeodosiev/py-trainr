@@ -1,5 +1,5 @@
 {
-  "id": "05-lists-dicts/07-dict-counting",
+  "id": "05-lists-dicts/08-dict-counting",
   "concept": "adding and updating keys, and a for loop over a dictionary",
   "starterCode": "votes = input().split()\ncounts = {}\n\n# Count the votes for each color, then print every color with its count\n",
   "stdin": "red blue red green red blue\n",

@@ -1,0 +1,15 @@
+{
+  "title": "Trier",
+  "theory": "`sorted(...)` renvoie une nouvelle liste, triée du plus petit au plus grand. Le texte est trié par ordre alphabétique. Si tu ajoutes `reverse=True`, l'ordre est inversé : `sorted(points, reverse=True)` commence par le plus grand. L'ancienne liste reste intacte. Les listes ont aussi une méthode `.sort()`, qui trie la liste elle-même et ne renvoie rien, donc `print(points.sort())` affiche `None`.",
+  "example": {
+    "code": "words = [\"pear\", \"apple\", \"fig\"]\nprint(sorted(words))\nprint(words)",
+    "explanation": "`sorted(words)` donne les mots par ordre alphabétique : `['apple', 'fig', 'pear']`. La deuxième ligne montre que `words` a gardé son ancien ordre."
+  },
+  "task": "Le programme lit des points en nombres entiers sur une ligne, séparés par une espace. Rassemble-les dans la liste `points` sous forme de nombres. Affiche-les triés du plus petit, du plus grand et dans l'ordre où ils ont été entrés.\n\nPour `40 15 100 15` :\n\n```\nAscending: [15, 15, 40, 100]\nDescending: [100, 40, 15, 15]\nEntered: [40, 15, 100, 15]\n```",
+  "hints": [
+    "La dernière ligne demande l'ancien ordre, donc ne trie pas la liste elle-même. Utilise une fonction qui en renvoie une nouvelle.",
+    "`sorted(points)` pour la première ligne, `sorted(points, reverse=True)` pour la deuxième et `points` tel quel pour la troisième."
+  ],
+  "solutionExplanation": "`sorted()` renvoie chaque fois une nouvelle liste, donc `points` reste dans l'ordre d'entrée. Les nombres sont transformés avec `int`, sinon `\"100\"` viendrait avant `\"2\"`.",
+  "whyItMatters": "Un classement, les produits les moins chers d'abord, une liste de noms par ordre alphabétique : on trie partout où des gens lisent des listes."
+}

@@ -74,9 +74,10 @@
         "05-lists-dicts/03-split",
         "05-lists-dicts/04-for-list",
         "05-lists-dicts/05-sum-min-max",
-        "05-lists-dicts/06-dicts",
-        "05-lists-dicts/07-dict-counting",
-        "05-lists-dicts/08-sets"
+        "05-lists-dicts/06-sorted",
+        "05-lists-dicts/07-dicts",
+        "05-lists-dicts/08-dict-counting",
+        "05-lists-dicts/09-sets"
       ]
     }
   ]

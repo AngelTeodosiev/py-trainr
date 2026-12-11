@@ -1,0 +1,15 @@
+{
+  "title": "Counting with a dictionary",
+  "theory": "A dictionary can be changed. `stock[\"clips\"] = 50` adds a new key if it does not exist, or changes its value if it already does. This turns a dictionary into a counter: the key is the thing you count, and the value is how many times it appears. The first time, the key does not exist yet, so you put `1`, and after that you add 1. `for name in stock:` goes through the keys in the order they were added.",
+  "example": {
+    "code": "stock = {\"pens\": 10}\nstock[\"pens\"] = stock[\"pens\"] - 3\nstock[\"clips\"] = 50\nfor name in stock:\n    print(name, stock[name])",
+    "explanation": "The pens go down from `10` to `7`, and `clips` is a new key. The loop prints both keys with their values: `pens 7` and `clips 50`."
+  },
+  "task": "The program reads votes for colors on one line, separated by spaces. Count the votes for each color and print each color with its count, in the order in which the color first appears.\n\nFor `red blue red green red blue`:\n\n```\nred: 3\nblue: 2\ngreen: 1\n```",
+  "hints": [
+    "You cannot add 1 to a key that does not exist yet. First check whether the color is already in the dictionary.",
+    "In `for vote in votes:` use `if vote in counts:` for `counts[vote] += 1` and `else:` for `counts[vote] = 1`. Then go through `counts` and print each line."
+  ],
+  "solutionExplanation": "The first vote for a color creates the key with the value `1`, and every next one increases it. The dictionary remembers the order of addition, so the colors come out in the order they appeared.",
+  "whyItMatters": "Counting words, votes, sales per product or errors by type: a dictionary used as a counter is one of the most useful tricks in programming."
+}

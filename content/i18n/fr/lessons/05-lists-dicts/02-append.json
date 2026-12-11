@@ -1,0 +1,15 @@
+{
+  "title": "Ajouter à une liste",
+  "theory": "Une liste peut commencer vide : `scores = []`. La méthode `.append()` ajoute un élément à la fin : `scores.append(12)`. Contrairement aux méthodes des chaînes, `.append()` modifie la liste elle-même et n'en renvoie pas une nouvelle. Tu écris donc seulement `scores.append(12)`, sans `scores =` devant. Ainsi, une boucle peut rassembler des valeurs jusqu'à ce qu'il n'y en ait plus.",
+  "example": {
+    "code": "scores = []\nscores.append(12)\nscores.append(7)\nprint(scores)\nprint(len(scores))",
+    "explanation": "La liste commence vide et devient `[12, 7]` après les deux ajouts. Les éléments restent dans l'ordre où ils ont été ajoutés, et `len(scores)` vaut `2`."
+  },
+  "task": "Le programme lit des noms d'invités, un par ligne, jusqu'à une ligne vide. Rassemble les noms dans la liste `guests`. À la fin, affiche la liste et le nombre d'invités.\n\nPour `Ana`, `Ivo`, `Mila` et une ligne vide :\n\n```\n['Ana', 'Ivo', 'Mila']\nGuests: 3\n```\n\nSi la première ligne est vide, la liste reste `[]`.",
+  "hints": [
+    "La ligne vide doit seulement arrêter la boucle, pas entrer dans la liste. Vérifie-la avant d'ajouter.",
+    "Dans `while True:`, lis `name = input()`. Si `name == \"\"`, fais `break`, sinon `guests.append(name)`. Après la boucle, affiche `guests` et `len(guests)`."
+  ],
+  "solutionExplanation": "`guests = []` est avant la boucle, donc la liste garde tous les noms. La vérification de la ligne vide vient avant `.append()`, donc la ligne vide arrête la boucle et n'entre pas dans la liste.",
+  "whyItMatters": "Tu sais rarement à l'avance combien de choses vont arriver : des commandes, des réponses, des mesures. Une liste vide et `.append()` dans une boucle, c'est la façon habituelle de les rassembler."
+}

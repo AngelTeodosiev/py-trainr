@@ -1,40 +1,37 @@
 {
   "id": "05-lists-dicts/05-sum-min-max",
-  "concept": "sum(), min(), max() and sorted() on a list of numbers",
-  "starterCode": "temps = []\n\n# Read the temperatures into the list as whole numbers,\n# then print the lowest, the highest, the average and the sorted list\n",
+  "concept": "sum(), min() and max() on a list of numbers",
+  "starterCode": "temps = []\n\n# Read the temperatures into the list as whole numbers,\n# then print the lowest, the highest and the average\n",
   "stdin": "12 -3 8 5\n",
   "check": {
     "type": "output",
     "cases": [
-      {
-        "stdin": "12 -3 8 5\n",
-        "expected": "Lowest: -3\nHighest: 12\nAverage: 5.5\nSorted: [-3, 5, 8, 12]\n"
-      },
-      { "stdin": "7\n", "expected": "Lowest: 7\nHighest: 7\nAverage: 7.0\nSorted: [7]\n" },
+      { "stdin": "12 -3 8 5\n", "expected": "Lowest: -3\nHighest: 12\nAverage: 5.5\n" },
+      { "stdin": "7\n", "expected": "Lowest: 7\nHighest: 7\nAverage: 7.0\n" },
       {
         "stdin": "20 9 15\n",
-        "expected": "Lowest: 9\nHighest: 20\nAverage: 14.7\nSorted: [9, 15, 20]\n",
+        "expected": "Lowest: 9\nHighest: 20\nAverage: 14.7\n",
         "hidden": true
       },
       {
         "stdin": "-5 -1 -10\n",
-        "expected": "Lowest: -10\nHighest: -1\nAverage: -5.3\nSorted: [-10, -5, -1]\n",
+        "expected": "Lowest: -10\nHighest: -1\nAverage: -5.3\n",
         "hidden": true
       },
       {
         "stdin": "100 2 33\n",
-        "expected": "Lowest: 2\nHighest: 100\nAverage: 45.0\nSorted: [2, 33, 100]\n",
+        "expected": "Lowest: 2\nHighest: 100\nAverage: 45.0\n",
         "hidden": true
       }
     ]
   },
-  "solution": "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {sum(temps) / len(temps):.1f}\")\nprint(f\"Sorted: {sorted(temps)}\")\n",
+  "solution": "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {sum(temps) / len(temps):.1f}\")\n",
   "mistakes": [
-    "heights = [172, 165, 180]\nprint(max(heights))\nprint(sum(heights))\nprint(sorted(heights))\n",
-    "temps = input().split()\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {len(temps):.1f}\")\nprint(f\"Sorted: {sorted(temps)}\")\n",
-    "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {sum(temps) / len(temps):.1f}\")\nprint(f\"Sorted: {temps.sort()}\")\n",
-    "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {sum(temps) // len(temps):.1f}\")\nprint(f\"Sorted: {sorted(temps)}\")\n",
-    "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {temps[0]}\")\nprint(f\"Highest: {temps[-1]}\")\nprint(f\"Average: {sum(temps) / len(temps):.1f}\")\nprint(f\"Sorted: {sorted(temps)}\")\n",
-    "print(\"Lowest: -3\")\nprint(\"Highest: 12\")\nprint(\"Average: 5.5\")\nprint(\"Sorted: [-3, 5, 8, 12]\")\n"
+    "heights = [172, 165, 180]\nprint(min(heights))\nprint(max(heights))\nprint(sum(heights))\n",
+    "temps = input().split()\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {len(temps):.1f}\")\n",
+    "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {sum(temps) // len(temps):.1f}\")\n",
+    "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {temps[0]}\")\nprint(f\"Highest: {temps[-1]}\")\nprint(f\"Average: {sum(temps) / len(temps):.1f}\")\n",
+    "temps = []\nfor t in input().split():\n    temps.append(int(t))\nprint(f\"Lowest: {min(temps)}\")\nprint(f\"Highest: {max(temps)}\")\nprint(f\"Average: {sum(temps) / 2:.1f}\")\n",
+    "print(\"Lowest: -3\")\nprint(\"Highest: 12\")\nprint(\"Average: 5.5\")\n"
   ]
 }

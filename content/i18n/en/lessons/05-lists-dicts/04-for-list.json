@@ -1,0 +1,15 @@
+{
+  "title": "Looping over a list",
+  "theory": "`for` goes through a list the same way it goes through the letters of a string: on each iteration the variable gets the next item. `for km in distances:` runs the block once for every number in `distances`. Inside, you can build a total and count things, as in the lesson \"A total with a loop\". Careful: after `.split()` the items are text, so convert them with `int()` before you calculate with them.",
+  "example": {
+    "code": "distances = [3, 8, 5]\nfor km in distances:\n    print(km * 1000)",
+    "explanation": "The loop runs three times, once for each distance, and prints the meters: `3000`, `8000` and `5000`."
+  },
+  "task": "The program reads prices in whole euros on one line, separated by spaces. Print their total and how many of them are 10 € or more.\n\nFor `4 12 7 18`:\n\n```\nTotal: 41 €\nExpensive: 2\n```",
+  "hints": [
+    "You need two variables that start at 0 before the loop: one for the total and one for the count. Each price is text until you convert it.",
+    "In `for price in prices:` do `value = int(price)`, add it to `total`, and if `value >= 10`, increase `expensive` by 1."
+  ],
+  "solutionExplanation": "The total and the counter are created before the loop, so they keep their values between iterations. The condition is `>= 10`, because a price of exactly 10 € counts too.",
+  "whyItMatters": "A shop receipt, the sum of a month's expenses, the number of orders above a certain amount: all of them are a loop over a list with a running total."
+}

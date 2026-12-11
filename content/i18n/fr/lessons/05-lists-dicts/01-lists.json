@@ -1,0 +1,15 @@
+{
+  "title": "Les listes",
+  "theory": "Une liste garde plusieurs valeurs sous un seul nom. Tu l'écris entre crochets, avec les valeurs séparées par des virgules : `colors = [\"red\", \"green\", \"blue\"]`. Chaque valeur de la liste est un **élément**. Tu prends les éléments par leur index, exactement comme les caractères d'une chaîne : le premier est `colors[0]`, le dernier est `colors[-1]`. `len(colors)` donne le nombre d'éléments. Si tu demandes un index qui n'existe pas, Python s'arrête avec `IndexError`, comme avec les chaînes.",
+  "example": {
+    "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors)\nprint(colors[0])\nprint(colors[-1])\nprint(len(colors))",
+    "explanation": "`print(colors)` montre toute la liste avec ses crochets et ses guillemets. Viennent ensuite le premier et le dernier élément, et enfin leur nombre : `3`."
+  },
+  "task": "Le code contient une liste `days` avec les jours du lundi au dimanche. Le programme lit un numéro de jour de 1 à 7. Affiche le numéro, le nombre de jours dans la liste et le nom du jour, sous la forme `Day 3 of 7: Wed`.\n\nPrends le nombre de jours dans la liste au lieu de l'écrire à la main.",
+  "hints": [
+    "On compte les jours à partir de 1, mais les index commencent à 0. Quel index a le jour numéro 3?",
+    "Le nom du jour est `days[n - 1]`, et le nombre est `len(days)`. Mets-les dans une seule f-string."
+  ],
+  "solutionExplanation": "Le jour numéro `n` est à l'index `n - 1`, parce que les index commencent à 0. `len(days)` compte les éléments, donc le nombre change tout seul si la liste change.",
+  "whyItMatters": "Presque tous les programmes travaillent avec une suite de choses : des produits dans un panier, des messages dans une boîte, des lignes dans un tableau. La liste est l'endroit où tu les gardes."
+}

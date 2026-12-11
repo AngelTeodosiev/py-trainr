@@ -1,0 +1,15 @@
+{
+  "title": "Le plus petit, le plus grand, la somme",
+  "theory": "Python a des fonctions toutes prêtes pour les listes. `min()` donne le plus petit élément, `max()` le plus grand, et `sum()` la somme des nombres. La moyenne est `sum(...) / len(...)`. Ces fonctions marchent correctement avec des nombres. Si les éléments sont du texte, `min()` et `max()` les comparent comme des mots dans un dictionnaire, caractère par caractère, donc `\"100\"` sort plus petit que `\"2\"`. C'est pourquoi tu transformes d'abord en nombres les morceaux de `.split()`.",
+  "example": {
+    "code": "heights = [172, 165, 180]\nprint(min(heights))\nprint(max(heights))\nprint(sum(heights))",
+    "explanation": "`min` trouve `165`, `max` trouve `180`, et `sum` additionne les trois nombres pour obtenir `517`. Pas besoin de boucle, parce que les fonctions parcourent la liste elles-mêmes."
+  },
+  "task": "Le programme lit des températures en degrés entiers sur une ligne, séparées par une espace. Certaines peuvent être négatives. Rassemble-les dans la liste `temps` sous forme de nombres et affiche la plus basse, la plus haute et la moyenne avec un chiffre après le point décimal.\n\nPour `12 -3 8 5` :\n\n```\nLowest: -3\nHighest: 12\nAverage: 5.5\n```",
+  "hints": [
+    "Fais d'abord une liste de nombres : parcours les morceaux de `.split()` et ajoute chacun comme `int`. Ensuite, les fonctions toutes prêtes font le reste.",
+    "`for t in input().split():` et `temps.append(int(t))`. La moyenne est `sum(temps) / len(temps)`, affichée avec `:.1f`."
+  ],
+  "solutionExplanation": "Les températures entrent dans la liste comme nombres, donc `min` et `max` les comparent par leur valeur, et non comme du texte. `:.1f` arrondit la moyenne à un chiffre, donc `14.666…` devient `14.7`.",
+  "whyItMatters": "La valeur la plus basse, la plus haute et la moyenne sont les premières questions qu'on pose à n'importe quelles données : des notes, des prix, des mesures."
+}

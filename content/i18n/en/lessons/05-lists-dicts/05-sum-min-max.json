@@ -1,0 +1,15 @@
+{
+  "title": "Smallest, largest, total",
+  "theory": "Python has ready-made functions for lists. `min()` gives the smallest item, `max()` the largest, and `sum()` the total of the numbers. The average is `sum(...) / len(...)`. The functions work correctly with numbers. If the items are text, `min()` and `max()` compare them like words in a dictionary, character by character, so `\"100\"` comes out smaller than `\"2\"`. That is why you first convert the parts from `.split()` to numbers.",
+  "example": {
+    "code": "heights = [172, 165, 180]\nprint(min(heights))\nprint(max(heights))\nprint(sum(heights))",
+    "explanation": "`min` finds `165`, `max` finds `180`, and `sum` adds the three numbers up to `517`. No loop is needed, because the functions go through the list themselves."
+  },
+  "task": "The program reads temperatures in whole degrees on one line, separated by spaces. Some may be negative. Collect them in the list `temps` as numbers and print the lowest, the highest and the average with one digit after the decimal point.\n\nFor `12 -3 8 5`:\n\n```\nLowest: -3\nHighest: 12\nAverage: 5.5\n```",
+  "hints": [
+    "First build a list of numbers: go through the parts from `.split()` and add each one as an `int`. Then the ready-made functions do the rest.",
+    "`for t in input().split():` and `temps.append(int(t))`. The average is `sum(temps) / len(temps)`, printed with `:.1f`."
+  ],
+  "solutionExplanation": "The temperatures go into the list as numbers, so `min` and `max` compare them by value, not as text. `:.1f` rounds the average to one digit, so `14.666…` becomes `14.7`.",
+  "whyItMatters": "The lowest and highest value and the average are the first questions you ask about any data: grades, prices, measurements."
+}

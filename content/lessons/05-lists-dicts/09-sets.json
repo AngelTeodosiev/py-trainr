@@ -1,5 +1,5 @@
 {
-  "id": "05-lists-dicts/08-sets",
+  "id": "05-lists-dicts/09-sets",
   "concept": "a set keeps each value once; set() removes duplicates",
   "starterCode": "names = input().split()\n\n# Print the number of visits, the number of different people\n# and their names in alphabetical order\n",
   "stdin": "Ana Ivo Ana Mila Ivo Ana\n",

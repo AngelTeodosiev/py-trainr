@@ -1,0 +1,15 @@
+{
+  "title": "Les ensembles",
+  "theory": "Un ensemble garde chaque valeur une seule fois. `set(...)` fait un ensemble à partir d'une liste ou d'une chaîne et enlève les doublons : `set(\"banana\")` contient seulement `b`, `a` et `n`. `len()` et `in` marchent aussi avec lui. Un ensemble n'a pas d'ordre, donc il n'a pas d'index, et `print` peut montrer ses éléments dans le désordre. Quand l'ordre compte, `sorted()` le transforme en liste triée.",
+  "example": {
+    "code": "letters = set(\"banana\")\nprint(len(letters))\nprint(\"n\" in letters)",
+    "explanation": "`banana` a six lettres, mais seulement trois différentes, donc `len` donne `3`. `\"n\" in letters` vaut `True`."
+  },
+  "task": "Le programme lit les noms des visiteurs de la journée sur une ligne, séparés par une espace. Certains sont venus plus d'une fois. Affiche le nombre de visites, le nombre de personnes différentes et leurs noms par ordre alphabétique, une seule fois chacun.\n\nPour `Ana Ivo Ana Mila Ivo Ana` :\n\n```\nVisits: 6\nDifferent people: 3\nPeople: ['Ana', 'Ivo', 'Mila']\n```",
+  "hints": [
+    "Les visites, ce sont tous les noms, et les personnes, ce sont les noms sans doublons. Quelque chose qui enlève les doublons te donnera le second.",
+    "`unique = set(names)`. Les nombres sont `len(names)` et `len(unique)`, et la liste triée est `sorted(unique)`."
+  ],
+  "solutionExplanation": "`names` garde chaque visite, et `set(names)` garde chaque personne une fois. `sorted()` renvoie une liste triée, donc les noms sortent par ordre alphabétique, quel que soit l'ordre dans lequel l'ensemble les garde.",
+  "whyItMatters": "Des visiteurs uniques, des produits différents dans des commandes, des mots sans doublons : un ensemble répond à la question « combien de différents » en une ligne de code."
+}

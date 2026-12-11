@@ -1,5 +1,5 @@
 {
-  "id": "05-lists-dicts/06-dicts",
+  "id": "05-lists-dicts/07-dicts",
   "concept": "a dictionary: looking up a value by its key, and in",
   "starterCode": "prices = {\"apple\": 1.2, \"bread\": 2.5, \"milk\": 1.8, \"cheese\": 6.4}\nitem = input()\n\n# Print the price of the item, or a message if there is no price for it\n",
   "stdin": "bread\n",
