@@ -1,0 +1,15 @@
+{
+  "title": "Renvoyer une valeur : return",
+  "theory": "`print` montre une valeur à l'écran, mais le programme ne peut pas s'en servir ensuite. `return` **renvoie** la valeur à l'endroit où la fonction a été appelée. Là, tu peux la garder dans une variable, calculer avec elle ou l'afficher : `result = double(5)`. `return` termine aussi la fonction, donc les lignes après lui ne s'exécutent pas. Une fonction sans `return` renvoie `None`, qui veut dire « rien ».",
+  "example": {
+    "code": "def double(x):\n    return x * 2\n\n\nresult = double(5)\nprint(result + 1)\nprint(double(double(3)))",
+    "explanation": "`double(5)` renvoie `10`, qui va dans `result`, et `11` est affiché. Dans la dernière ligne, `double(3)` renvoie `6`, et `double(6)` renvoie `12`."
+  },
+  "task": "Écris la fonction `to_fahrenheit(celsius)`, qui convertit des degrés Celsius en Fahrenheit et **renvoie** le résultat. La formule est `celsius * 9 / 5 + 32`.\n\nLa vérification appelle la fonction avec différents nombres et compare ce qu'elle renvoie. Tu n'as donc pas besoin de l'appeler ni d'afficher quoi que ce soit. `pass` dans le code de départ veut dire « rien » et reste là seulement jusqu'à ce que tu écrives le corps.",
+  "hints": [
+    "La vérification regarde ce que la fonction renvoie, pas ce qu'elle affiche. Quel mot renvoie une valeur?",
+    "Remplace `pass` par `return` et la formule : `return celsius * 9 / 5 + 32`."
+  ],
+  "solutionExplanation": "`return` rend le résultat à celui qui a appelé la fonction. Avec `print`, la fonction montrerait le nombre, mais renverrait `None`, et la vérification ne le recevrait pas.",
+  "whyItMatters": "La plupart des fonctions dans les vrais programmes n'affichent rien : elles renvoient un prix, une réponse ou le résultat d'une vérification. Ensuite, un autre code décide quoi en faire."
+}

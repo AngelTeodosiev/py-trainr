@@ -1,0 +1,16 @@
+{
+  "title": "Ta première fonction",
+  "theory": "Une fonction est un bloc de code avec un nom, que tu écris une fois et que tu exécutes quand tu veux. Tu la crées avec `def`, un nom, des parenthèses et un deux-points : `def greet():`. Les lignes à l'intérieur sont en retrait, comme avec `if` et `for`. Le `def` lui-même mémorise seulement la fonction et n'exécute encore rien. Son code s'exécute quand tu l'**appelles** avec son nom et les parenthèses : `greet()`. La fonction doit être créée avant le premier appel, sinon Python s'arrête avec `NameError`.",
+  "analogy": "Une fonction, c'est comme une recette : tu l'écris une fois dans ton cahier, et tu cuisines avec elle chaque fois que tu l'ouvres.",
+  "example": {
+    "code": "def greet():\n    print(\"Hello!\")\n    print(\"Welcome to Py-TrainR.\")\n\n\ngreet()\ngreet()",
+    "explanation": "`def` crée la fonction `greet`, mais rien n'apparaît encore à l'écran. Les deux appels l'exécutent deux fois, donc les deux lignes sont affichées deux fois."
+  },
+  "task": "La partie du bas est déjà prête : elle lit un titre et l'encadre de lignes en appelant la fonction `line()`. Écris la fonction `line()` au-dessus. Elle affiche une ligne de 20 signes `=`.\n\nPour `Report` :\n\n```\n====================\nReport\n====================\n```",
+  "hints": [
+    "La fonction doit exister avant son premier appel, alors écris-la tout en haut. Son corps est en retrait.",
+    "Commence par `def line():` et, à la ligne suivante, en retrait, affiche `\"=\" * 20`."
+  ],
+  "solutionExplanation": "`def line():` crée la fonction, et son corps en retrait affiche 20 signes `=`. Chaque `line()` dans la partie du bas l'exécute de nouveau, donc la ligne apparaît au-dessus et en dessous du titre.",
+  "whyItMatters": "Quand le même morceau de code sert à plusieurs endroits, une fonction le garde à un seul endroit. Corrige-le là, et il est corrigé partout."
+}

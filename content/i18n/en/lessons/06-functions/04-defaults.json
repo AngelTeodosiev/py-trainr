@@ -1,0 +1,15 @@
+{
+  "title": "A default value",
+  "theory": "A parameter can have a **default value**: `def greet(name, greeting=\"Hello\"):`. If you do not pass an argument for it in the call, it takes this value. If you do, your value wins. Parameters with a default value are written after the ones without. You can also pass an argument by name: `greet(\"Mila\", greeting=\"Hi\")`, which is clearer to read.",
+  "example": {
+    "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\n\nprint(greet(\"Ana\"))\nprint(greet(\"Ivo\", \"Hi\"))\nprint(greet(\"Mila\", greeting=\"Good morning\"))",
+    "explanation": "The first call has no second argument and takes `\"Hello\"`. The second passes `\"Hi\"` by position, the third passes `\"Good morning\"` by name."
+  },
+  "task": "The function `with_tip(amount, percent)` should return the bill together with the tip: `amount + amount * percent / 100`. Add a default tip of 15 %, so that `with_tip(100)` returns `115` and `with_tip(100, 20)` returns `120`.",
+  "hints": [
+    "The default value goes in the brackets of `def`, after the name of the parameter.",
+    "The first line becomes `def with_tip(amount, percent=15):`, and the body returns the formula from the task."
+  ],
+  "solutionExplanation": "`percent=15` makes the second argument optional. When it is missing, the function uses 15, and when it is passed, by position or by name, it uses that value.",
+  "whyItMatters": "Default values keep the usual case short without losing flexibility. Many built-in functions work this way, for example `sorted()` with `reverse=False`."
+}

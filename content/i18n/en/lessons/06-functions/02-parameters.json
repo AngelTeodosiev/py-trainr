@@ -1,0 +1,15 @@
+{
+  "title": "Parameters",
+  "theory": "A function can take values. In the brackets of `def` you write names called **parameters**: `def greet(name):`. At each call you pass a value called an **argument**: `greet(\"Ana\")`. Inside the function, the parameter works like a variable with that value. There can be several parameters, separated by commas, and the arguments are matched to them in order. If you pass more or fewer arguments, Python stops with `TypeError`.",
+  "example": {
+    "code": "def greet(name):\n    print(f\"Hello, {name}!\")\n\n\ngreet(\"Ana\")\ngreet(\"Ivo\")",
+    "explanation": "In the first call `name` is `\"Ana\"`, in the second it is `\"Ivo\"`. One function gives two different lines because it gets a different argument."
+  },
+  "task": "The lower part of the code reads a title and prints a line of `*` above it and a line of `-` below it, exactly as long as the title. Write the function `line(char, length)`, which prints the character `char` repeated `length` times.\n\nFor `Report`:\n\n```\n******\nReport\n------\n```",
+  "hints": [
+    "Both parameters come from outside at every call. Use them inside instead of typing `*` or the number by hand.",
+    "The body of the function is one line: `print(char * length)`."
+  ],
+  "solutionExplanation": "In the first call `char` is `\"*\"`, and in the second it is `\"-\"`. `length` is the length of the title, so the lines are exactly as long as it is.",
+  "whyItMatters": "Parameters make one function useful in many cases: the same code sends a letter to different people or works out the price of different products."
+}

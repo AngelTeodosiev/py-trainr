@@ -1,0 +1,15 @@
+{
+  "title": "Exercice : Compter les mots",
+  "theory": "Les fonctions sont surtout utiles avec les listes et les dictionnaires. La fonction reçoit un texte ou une liste, crée à l'intérieur une nouvelle liste ou un nouveau dictionnaire, le remplit dans une boucle et le renvoie. L'ordre est toujours le même : une collection vide au début, une boucle, `return` après la boucle. Si `return` est en retrait dans la boucle, la fonction s'arrête dès le premier élément. Cet exercice rassemble presque tout ce que tu as vu dans les deux derniers modules.",
+  "example": {
+    "code": "def long_words(text):\n    result = []\n    for word in text.split():\n        if len(word) > 4:\n            result.append(word)\n    return result\n\n\nprint(long_words(\"we love short and longer words\"))",
+    "explanation": "La fonction commence avec une liste vide, ajoute chaque mot de plus de 4 lettres et renvoie la liste après la boucle : `['short', 'longer', 'words']`."
+  },
+  "task": "Écris la fonction `count_words(text)`. Elle renvoie un dictionnaire : chaque mot du texte est une clé, et la valeur est le nombre de fois où il apparaît. Les minuscules et les majuscules comptent comme les mêmes lettres, donc les clés sont en minuscules. Les mots sont séparés par une ou plusieurs espaces.\n\n`count_words(\"Hi hi HI\")` renvoie `{'hi': 3}`. Pour un texte vide, la fonction renvoie un dictionnaire vide.",
+  "hints": [
+    "C'est le compteur avec un dictionnaire du module 5, mis dans une fonction. Réfléchis au moment où le texte doit passer en minuscules et à la place exacte de `return`.",
+    "Crée `counts = {}`, parcours `text.lower().split()` et, pour chaque mot, ajoute 1 ou mets 1. Renvoie `counts` après la boucle, sans retrait sous `for`."
+  ],
+  "solutionExplanation": "`text.lower().split()` met tous les mots en minuscules et les découpe, peu importe le nombre d'espaces. Le dictionnaire est créé une seule fois, avant la boucle, et `return` vient après elle, donc tous les mots sont comptés.",
+  "whyItMatters": "Compter les mots est au cœur des moteurs de recherche, des nuages de mots et de l'analyse d'avis. Sous forme de fonction, ça peut resservir pour n'importe quel texte."
+}

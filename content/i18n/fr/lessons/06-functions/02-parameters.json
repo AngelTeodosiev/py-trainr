@@ -1,0 +1,15 @@
+{
+  "title": "Les paramètres",
+  "theory": "Une fonction peut recevoir des valeurs. Entre les parenthèses de `def`, tu écris des noms appelés **paramètres** : `def greet(name):`. À chaque appel, tu passes une valeur appelée **argument** : `greet(\"Ana\")`. Dans la fonction, le paramètre fonctionne comme une variable avec cette valeur. Il peut y avoir plusieurs paramètres, séparés par des virgules, et les arguments leur sont attribués dans l'ordre. Si tu passes plus ou moins d'arguments, Python s'arrête avec `TypeError`.",
+  "example": {
+    "code": "def greet(name):\n    print(f\"Hello, {name}!\")\n\n\ngreet(\"Ana\")\ngreet(\"Ivo\")",
+    "explanation": "Au premier appel, `name` vaut `\"Ana\"`, au deuxième, il vaut `\"Ivo\"`. Une seule fonction donne deux lignes différentes, parce qu'elle reçoit un argument différent."
+  },
+  "task": "La partie du bas lit un titre et affiche une ligne de `*` au-dessus et une ligne de `-` en dessous, exactement aussi longues que le titre. Écris la fonction `line(char, length)`, qui affiche le caractère `char` répété `length` fois.\n\nPour `Report` :\n\n```\n******\nReport\n------\n```",
+  "hints": [
+    "Les deux paramètres viennent de l'extérieur à chaque appel. Utilise-les dans la fonction au lieu d'écrire `*` ou le nombre à la main.",
+    "Le corps de la fonction tient en une ligne : `print(char * length)`."
+  ],
+  "solutionExplanation": "Au premier appel, `char` vaut `\"*\"`, et au deuxième, il vaut `\"-\"`. `length` est la longueur du titre, donc les lignes ont exactement sa longueur.",
+  "whyItMatters": "Les paramètres rendent une fonction utile dans beaucoup de cas : le même code envoie une lettre à différentes personnes ou calcule le prix de différents produits."
+}

@@ -3,5 +3,6 @@
   "02-variables": "Variables et types",
   "03-operators": "Opérateurs, entrée et texte",
   "04-conditions-loops": "Conditions et boucles",
-  "05-lists-dicts": "Listes et dictionnaires"
+  "05-lists-dicts": "Listes et dictionnaires",
+  "06-functions": "Fonctions"
 }

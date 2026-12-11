@@ -1,0 +1,15 @@
+{
+  "title": "Two values at once",
+  "theory": "A function can return several values separated by commas: `return word[0], word[-1]`. Python puts them together in a **tuple**: an ordered group like a list, but in round brackets and unchangeable once created. In the call you can **unpack** them into separate variables: `first, last = first_last(\"Python\")`. There must be exactly as many names on the left as there are values. Two separate `return` lines do not do the same, because the first one ends the function.",
+  "example": {
+    "code": "def first_last(word):\n    return word[0], word[-1]\n\n\nfirst, last = first_last(\"Python\")\nprint(first)\nprint(last)\nprint(first_last(\"cat\"))",
+    "explanation": "The function returns the first and the last letter together. Unpacking puts them into `first` and `last`, and the last line shows the tuple itself: `('c', 't')`."
+  },
+  "task": "Write the function `pack(items, box_size)`. It returns two numbers: how many full boxes you get from `items` things if `box_size` fit in a box, and how many things are left outside the boxes.\n\n`pack(17, 5)` returns `(3, 2)`: three full boxes and two things left over.",
+  "hints": [
+    "The two numbers come from the divisions in the operators module: one gives the whole number of times, the other gives the remainder.",
+    "`items // box_size` is the boxes and `items % box_size` is the remainder. Return them in this order with one `return`, separated by a comma."
+  ],
+  "solutionExplanation": "`//` gives how many times `box_size` fits into `items`, and `%` gives what is left. The comma in `return` returns them together as a tuple, in the order the task asks for.",
+  "whyItMatters": "One calculation often gives two related answers: a minimum and a maximum, a quotient and a remainder, a name and a price. With a tuple you return them together without calculating twice."
+}
