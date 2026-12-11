@@ -1,0 +1,15 @@
+{
+  "title": "else et finally",
+  "theory": "Un bloc `try` peut avoir deux autres parties. `else:` s'exécute seulement si **aucune** erreur ne s'est produite dans le `try`. C'est la place du code qui utilise le résultat réussi. `finally:` s'exécute **toujours**, avec ou sans erreur, donc il sert à terminer proprement et à dire au revoir. Ainsi, le `try` reste court et ne contient que la ligne risquée. L'ordre est toujours `try`, `except`, `else`, `finally`. Si tu cherches dans un dictionnaire une clé qui n'y est pas, tu obtiens une `KeyError`, qu'on attrape aussi avec `except`.",
+  "example": {
+    "code": "ages = {\"Ana\": 31}\ntry:\n    age = ages[\"Ana\"]\nexcept KeyError:\n    print(\"No such name\")\nelse:\n    print(f\"Ana is {age}\")\nfinally:\n    print(\"Search finished\")",
+    "explanation": "La clé `\"Ana\"` existe, donc `except` est sauté, `else` affiche `Ana is 31` et `finally` affiche `Search finished`. Sans `Ana` dans le dictionnaire, on aurait `No such name` et quand même `Search finished`."
+  },
+  "task": "Le programme lit le nom d'un produit. Cherche son prix dans le dictionnaire `prices` avec `try` :\n\n- si le produit n'y est pas : `Unknown product: coffee`;\n- s'il y est : `bread: 2.50 €`;\n- dans les deux cas, à la fin : `Thank you!`.\n\nMets seulement la recherche dans le dictionnaire dans le `try`.",
+  "hints": [
+    "La recherche dans le dictionnaire peut provoquer une `KeyError`. Afficher le prix, c'est pour le cas sans erreur, et le remerciement, pour tous les cas.",
+    "`try:` avec `price = prices[item]`, puis `except KeyError:`, `else:` avec le prix et `finally:` avec `print(\"Thank you!\")`."
+  ],
+  "solutionExplanation": "Seul `prices[item]` est dans le `try`, la seule ligne qui peut provoquer une `KeyError`. `else` affiche le prix seulement quand la recherche a réussi, et `finally` remercie dans les deux cas.",
+  "whyItMatters": "Fermer un fichier, terminer une connexion à un serveur, un message « terminé » : `finally` garantit que ces choses arrivent même quand quelque chose tourne mal."
+}

@@ -5,5 +5,6 @@
   "04-conditions-loops": "Conditions et boucles",
   "05-lists-dicts": "Listes et dictionnaires",
   "06-functions": "Fonctions",
-  "07-oop": "Objets et classes"
+  "07-oop": "Objets et classes",
+  "08-errors": "Erreurs"
 }

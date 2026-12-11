@@ -1,0 +1,15 @@
+{
+  "title": "Différentes erreurs",
+  "theory": "Un même bloc `try` peut avoir plusieurs `except`, un pour chaque type d'erreur. Python les vérifie de haut en bas et exécute le premier dont le type correspond. Ainsi, chaque problème reçoit son propre message clair. `ZeroDivisionError` est l'erreur de la division par zéro, et `ValueError` est l'erreur de `int()` avec du texte. Tu peux aussi écrire `except:` sans type, mais tu attrapes alors tout, même tes propres erreurs dans le code, et elles restent cachées. Mieux vaut nommer exactement ce que tu attends.",
+  "example": {
+    "code": "numbers = [10, 20]\ntry:\n    print(numbers[5])\nexcept ValueError:\n    print(\"Not a number\")\nexcept IndexError:\n    print(\"No such position\")",
+    "explanation": "`numbers[5]` provoque une `IndexError`. Le premier `except` est pour `ValueError` et ne correspond pas; le deuxième correspond et affiche `No such position`."
+  },
+  "task": "Le programme lit une somme et un nombre de personnes, puis montre combien revient à chacune. Ajoute deux messages différents :\n\n- pour du texte au lieu d'un nombre : `Numbers only`;\n- pour 0 personne : `No people to share with`.\n\nUtilise un `except` distinct pour chaque cas.",
+  "hints": [
+    "Tout le programme peut être dans un seul `try`. Il te faut deux `except`, un pour chacune des deux erreurs.",
+    "`except ValueError:` affiche `Numbers only`, et `except ZeroDivisionError:` affiche `No people to share with`."
+  ],
+  "solutionExplanation": "Les deux erreurs viennent de lignes du `try`, mais elles sont de types différents, donc chacune va dans son propre `except`. Avec un seul `except:` sans type, on ne pourrait pas distinguer les deux messages.",
+  "whyItMatters": "« Mauvais format » et « personne avec qui partager » demandent des réponses différentes. Le type d'erreur dit exactement ce qui s'est passé."
+}

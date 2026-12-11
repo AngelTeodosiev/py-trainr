@@ -1,0 +1,16 @@
+{
+  "title": "Catching an error: try and except",
+  "theory": "Until now, every error while the program ran stopped it. Some errors are expected, though: the user may type `abc` where you wait for a number. You put the risky lines in a `try:` block. If an error happens there, Python does not stop: it skips the rest of the `try` and runs the `except ValueError:` block. Such an error is also called an **exception**, and what you do is **catch** it. After `except` you write the kind of error you expect. If another kind happens, the program stops as before.",
+  "analogy": "`try` is like a rope when you climb: if you slip, you do not fall to the ground, you hang where you planned to.",
+  "example": {
+    "code": "try:\n    number = int(\"seven\")\n    print(\"This line is skipped\")\nexcept ValueError:\n    print(\"That was not a number\")\nprint(\"The program goes on\")",
+    "explanation": "`int(\"seven\")` raises a `ValueError`, so the second line in `try` is skipped and `except` runs. After that the program goes on normally and prints the last line."
+  },
+  "task": "The program reads an age and tells you how old you will be next year. If you type text, it stops with a `ValueError`. Fix it: for text that is not a whole number, print `Please enter a whole number`.\n\nPress **Run** with `abc` in the input field to see the error before you start.",
+  "hints": [
+    "Put in `try` the line that can fail and the line that uses its result. What kind of error does the message show?",
+    "`try:`, then indented below it `age = int(text)` and `print(...)`. Then `except ValueError:` and `print(\"Please enter a whole number\")`."
+  ],
+  "solutionExplanation": "`int(text)` is inside `try`, so with `abc` or `12.5` the error is caught and the message is printed. With a number, the `print` line in `try` runs normally and `except` is skipped.",
+  "whyItMatters": "People type all sorts of things. Nobody wants to use a program that stops at the first wrong letter."
+}
