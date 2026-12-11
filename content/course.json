@@ -104,6 +104,15 @@
         "07-oop/07-inheritance",
         "07-oop/08-cart"
       ]
+    },
+    {
+      "id": "08-errors",
+      "lessons": [
+        "08-errors/01-try-except",
+        "08-errors/02-specific-errors",
+        "08-errors/03-else-finally",
+        "08-errors/04-retry"
+      ]
     }
   ]
 }

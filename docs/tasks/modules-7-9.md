@@ -24,11 +24,16 @@ English and French after "approved", the same lesson quality rules, the same per
 `super()`, class attributes and private names (`_name`) are left out on purpose. The capstone's theory
 names the class-attribute trap only as the reason to create the list in `__init__`.
 
-## Module 8 — Errors (`08-errors`, batch J, about 4 lessons, plan only)
+## Module 8 — Errors (`08-errors`, batch J, 4 lessons)
 
-`try` / `except` around `int(input())`; catching a specific error (`ValueError`, `ZeroDivisionError`,
-`KeyError`); `else` and `finally`; a capstone that keeps asking until the input is valid. `raise` only if
-it fits without crowding.
+| # | Lesson | New idea | Check |
+|---|---|---|---|
+| 1 | `01-try-except` | `try` / `except ValueError` around `int(input())` | `output`, hidden cases with `12.5` and `-1` |
+| 2 | `02-specific-errors` | one `except` per kind of error: `ValueError`, `ZeroDivisionError` | `output`; a bare `except:` fails |
+| 3 | `03-else-finally` | `else` and `finally`; `KeyError` from a dictionary | `output` |
+| 4 | `04-retry` | capstone: `while True` with `try`, `continue` and `break`, plus a range check | `output`, several inputs per case |
+
+`raise` and custom exceptions are left out: they did not fit without crowding the module.
 
 ## Module 9 — Files and folders (`09-files`, batch K, about 6 lessons, plan only)
 
