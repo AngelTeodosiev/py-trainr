@@ -1,0 +1,15 @@
+{
+  "title": "Sets",
+  "theory": "A set keeps each value only once. `set(...)` makes a set from a list or a string and removes the duplicates: `set(\"banana\")` contains only `b`, `a` and `n`. `len()` and `in` work with it too. A set has no order, so it has no indexes, and `print` may show its items mixed up. When the order matters, `sorted()` turns it into a sorted list.",
+  "example": {
+    "code": "letters = set(\"banana\")\nprint(len(letters))\nprint(\"n\" in letters)",
+    "explanation": "`banana` has six letters, but only three different ones, so `len` gives `3`. `\"n\" in letters` is `True`."
+  },
+  "task": "The program reads the names of the day's visitors on one line, separated by spaces. Some came more than once. Print the number of visits, the number of different people and their names in alphabetical order, once each.\n\nFor `Ana Ivo Ana Mila Ivo Ana`:\n\n```\nVisits: 6\nDifferent people: 3\nPeople: ['Ana', 'Ivo', 'Mila']\n```",
+  "hints": [
+    "The visits are all the names, and the people are the names without duplicates. Something that removes duplicates will give you the second.",
+    "`unique = set(names)`. The counts are `len(names)` and `len(unique)`, and the sorted list is `sorted(unique)`."
+  ],
+  "solutionExplanation": "`names` keeps every visit, and `set(names)` keeps every person once. `sorted()` returns a sorted list, so the names come out in alphabetical order, whatever order the set keeps them in.",
+  "whyItMatters": "Unique visitors, different products in orders, words without duplicates: a set answers the question \"how many different ones\" with one line of code."
+}

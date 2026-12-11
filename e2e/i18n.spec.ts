@@ -26,7 +26,7 @@ test("switching BG → EN → FR changes the UI, lesson text, module titles and 
       module: "Първи стъпки",
       summary: "✗ 1 от 1 теста не мина.",
       label: "Тест 1",
-      docTitle: /научи Python/,
+      docTitle: "Py-TrainR",
     },
     {
       lang: "en",
@@ -35,7 +35,7 @@ test("switching BG → EN → FR changes the UI, lesson text, module titles and 
       module: "First steps",
       summary: "✗ 1 of 1 tests failed.",
       label: "Test 1",
-      docTitle: /learn Python/,
+      docTitle: "Py-TrainR",
     },
     {
       lang: "fr",
@@ -44,7 +44,7 @@ test("switching BG → EN → FR changes the UI, lesson text, module titles and 
       module: "Premiers pas",
       summary: "✗ 1 test sur 1 a échoué.",
       label: "Test 1",
-      docTitle: /apprends Python/,
+      docTitle: "Py-TrainR",
     },
   ] as const;
 

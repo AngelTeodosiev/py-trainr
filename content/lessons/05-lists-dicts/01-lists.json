@@ -1,0 +1,23 @@
+{
+  "id": "05-lists-dicts/01-lists",
+  "concept": "a list, an index and len() on a list",
+  "starterCode": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nn = int(input())\n\n# Print the number of the day, how many days there are and its name\n",
+  "stdin": "3\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "3\n", "expected": "Day 3 of 7: Wed\n" },
+      { "stdin": "1\n", "expected": "Day 1 of 7: Mon\n" },
+      { "stdin": "7\n", "expected": "Day 7 of 7: Sun\n", "hidden": true },
+      { "stdin": "5\n", "expected": "Day 5 of 7: Fri\n", "hidden": true }
+    ]
+  },
+  "solution": "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nn = int(input())\nprint(f\"Day {n} of {len(days)}: {days[n - 1]}\")\n",
+  "mistakes": [
+    "colors = [\"red\", \"green\", \"blue\"]\nprint(colors)\nprint(colors[0])\nprint(colors[-1])\nprint(len(colors))\n",
+    "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nn = int(input())\nprint(f\"Day {n} of {len(days)}: {days[n]}\")\n",
+    "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nn = input()\nprint(f\"Day {n} of {len(days)}: {days[n - 1]}\")\n",
+    "days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\nn = int(input())\nprint(f\"Day {n} of {n}: {days[n - 1]}\")\n",
+    "print(\"Day 3 of 7: Wed\")\n"
+  ]
+}

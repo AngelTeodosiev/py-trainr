@@ -1,0 +1,15 @@
+{
+  "title": "Adding to a list",
+  "theory": "A list can start empty: `scores = []`. The `.append()` method adds one item at its end: `scores.append(12)`. Unlike string methods, `.append()` changes the list itself and does not return a new one. So you write only `scores.append(12)`, with no `scores =` in front. This way a loop can collect values until there are no more.",
+  "example": {
+    "code": "scores = []\nscores.append(12)\nscores.append(7)\nprint(scores)\nprint(len(scores))",
+    "explanation": "The list starts empty and becomes `[12, 7]` after the two additions. The items stay in the order they were added, and `len(scores)` is `2`."
+  },
+  "task": "The program reads guest names, one per line, until an empty line comes. Collect the names in the list `guests`. At the end, print the list and the number of guests.\n\nFor `Ana`, `Ivo`, `Mila` and an empty line:\n\n```\n['Ana', 'Ivo', 'Mila']\nGuests: 3\n```\n\nIf the first line is empty, the list stays `[]`.",
+  "hints": [
+    "The empty line should only stop the loop, not go into the list. Check for it before you add anything.",
+    "In `while True:` read `name = input()`. If `name == \"\"`, do `break`; otherwise `guests.append(name)`. After the loop, print `guests` and `len(guests)`."
+  ],
+  "solutionExplanation": "`guests = []` comes before the loop, so the list keeps every name. The check for an empty line comes before `.append()`, so the empty line stops the loop and does not go into the list.",
+  "whyItMatters": "You rarely know in advance how many things will come: orders, answers, measurements. An empty list plus `.append()` in a loop is the usual way to collect them."
+}

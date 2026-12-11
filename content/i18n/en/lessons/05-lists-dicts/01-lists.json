@@ -1,0 +1,15 @@
+{
+  "title": "Lists",
+  "theory": "A list keeps several values under one name. You write it in square brackets, with the values separated by commas: `colors = [\"red\", \"green\", \"blue\"]`. Each value in the list is an **item**. You get items by index, exactly like the characters of a string: the first one is `colors[0]`, the last one is `colors[-1]`. `len(colors)` gives how many items there are. If you ask for an index that does not exist, Python stops with `IndexError`, as with strings.",
+  "example": {
+    "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors)\nprint(colors[0])\nprint(colors[-1])\nprint(len(colors))",
+    "explanation": "`print(colors)` shows the whole list with its brackets and quotes. Then come the first and the last item, and finally how many there are: `3`."
+  },
+  "task": "The code has a list `days` with the days from Monday to Sunday. The program reads a day number from 1 to 7. Print the number, how many days the list has and the name of the day, in the form `Day 3 of 7: Wed`.\n\nTake the number of days from the list; do not type it by hand.",
+  "hints": [
+    "People count days from 1, but indexes start at 0. Which index does day number 3 have?",
+    "The name of the day is `days[n - 1]`, and the count is `len(days)`. Put them in one f-string."
+  ],
+  "solutionExplanation": "Day number `n` is at index `n - 1`, because indexes start at 0. `len(days)` counts the items, so the number changes by itself if the list changes.",
+  "whyItMatters": "Almost every program works with a series of things: products in a cart, messages in a mailbox, rows in a table. A list is where you keep them."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Compter avec un dictionnaire",
+  "theory": "Un dictionnaire peut être modifié. `stock[\"clips\"] = 50` ajoute une nouvelle clé si elle n'existe pas, ou change sa valeur si elle existe déjà. Le dictionnaire devient ainsi un compteur : la clé est ce que tu comptes, et la valeur est le nombre de fois où ça apparaît. La première fois, la clé n'existe pas encore, donc tu mets `1`, puis tu ajoutes 1. `for name in stock:` parcourt les clés dans l'ordre où elles ont été ajoutées.",
+  "example": {
+    "code": "stock = {\"pens\": 10}\nstock[\"pens\"] = stock[\"pens\"] - 3\nstock[\"clips\"] = 50\nfor name in stock:\n    print(name, stock[name])",
+    "explanation": "Les stylos passent de `10` à `7`, et `clips` est une nouvelle clé. La boucle affiche les deux clés avec leurs valeurs : `pens 7` et `clips 50`."
+  },
+  "task": "Le programme lit des votes pour des couleurs sur une ligne, séparés par une espace. Compte les votes pour chaque couleur et affiche chaque couleur avec son nombre, dans l'ordre où la couleur apparaît pour la première fois.\n\nPour `red blue red green red blue` :\n\n```\nred: 3\nblue: 2\ngreen: 1\n```",
+  "hints": [
+    "Tu ne peux pas ajouter 1 à une clé qui n'existe pas encore. Vérifie d'abord si la couleur est déjà dans le dictionnaire.",
+    "Dans `for vote in votes:`, utilise `if vote in counts:` pour `counts[vote] += 1` et `else:` pour `counts[vote] = 1`. Ensuite, parcours `counts` et affiche chaque ligne."
+  ],
+  "solutionExplanation": "Le premier vote pour une couleur crée la clé avec la valeur `1`, et chaque vote suivant l'augmente. Le dictionnaire garde l'ordre des ajouts, donc les couleurs sortent dans l'ordre où elles sont apparues.",
+  "whyItMatters": "Compter des mots, des votes, des ventes par produit ou des erreurs par type : un dictionnaire qui sert de compteur est une des astuces les plus utiles en programmation."
+}

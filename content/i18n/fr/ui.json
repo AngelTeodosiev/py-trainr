@@ -1,6 +1,6 @@
 {
   "appName": "Py-TrainR",
-  "documentTitle": "Py-TrainR : apprends Python pas à pas",
+  "documentTitle": "Py-TrainR",
   "language": {
     "name": "Français",
     "switcherLabel": "Langue"
@@ -41,7 +41,7 @@
       "audienceTitle": "Pour qui",
       "audienceText": "Pour les débutants sans expérience qui veulent comprendre comment fonctionne la programmation. Il te suffit d'un navigateur.",
       "expectTitle": "À quoi t'attendre",
-      "expectText": "Des leçons courtes, un petit exercice après chacune et une vérification immédiate. Sans installation ni compte, et après ta première visite, ça fonctionne aussi hors ligne.",
+      "expectText": "Des leçons courtes, un petit exercice après chacune et une vérification immédiate. Ça fonctionne directement dans ton navigateur, sans compte. Si tu veux, tu peux l'ajouter comme application (PWA) : le navigateur ajoute seulement une icône et l'ouvre dans sa propre fenêtre, sans vraie installation sur ton ordinateur ou ta tablette. Après ta première visite, ça fonctionne aussi hors ligne.",
       "achieveTitle": "Ce que tu vas accomplir",
       "achieveText": "Tu écriras tes propres petits programmes, et tu sauras lire et corriger leurs erreurs toi-même. Chaque leçon ajoute une nouvelle étape à ce que tu sais déjà faire."
     },

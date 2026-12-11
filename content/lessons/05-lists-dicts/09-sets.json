@@ -1,0 +1,34 @@
+{
+  "id": "05-lists-dicts/09-sets",
+  "concept": "a set keeps each value once; set() removes duplicates",
+  "starterCode": "names = input().split()\n\n# Print the number of visits, the number of different people\n# and their names in alphabetical order\n",
+  "stdin": "Ana Ivo Ana Mila Ivo Ana\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "Ana Ivo Ana Mila Ivo Ana\n",
+        "expected": "Visits: 6\nDifferent people: 3\nPeople: ['Ana', 'Ivo', 'Mila']\n"
+      },
+      { "stdin": "Petar\n", "expected": "Visits: 1\nDifferent people: 1\nPeople: ['Petar']\n" },
+      {
+        "stdin": "Zoya Ana Zoya Boris\n",
+        "expected": "Visits: 4\nDifferent people: 3\nPeople: ['Ana', 'Boris', 'Zoya']\n",
+        "hidden": true
+      },
+      {
+        "stdin": "Ivo Ivo Ivo\n",
+        "expected": "Visits: 3\nDifferent people: 1\nPeople: ['Ivo']\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "names = input().split()\nunique = set(names)\nprint(f\"Visits: {len(names)}\")\nprint(f\"Different people: {len(unique)}\")\nprint(f\"People: {sorted(unique)}\")\n",
+  "mistakes": [
+    "letters = set(\"banana\")\nprint(len(letters))\nprint(\"n\" in letters)\n",
+    "names = input().split()\nunique = set(names)\nprint(f\"Visits: {len(names)}\")\nprint(f\"Different people: {len(names)}\")\nprint(f\"People: {sorted(unique)}\")\n",
+    "names = input().split()\nunique = set(names)\nprint(f\"Visits: {len(names)}\")\nprint(f\"Different people: {len(unique)}\")\nprint(f\"People: {sorted(names)}\")\n",
+    "line = input()\nnames = line.split()\nunique = set(line)\nprint(f\"Visits: {len(names)}\")\nprint(f\"Different people: {len(unique)}\")\nprint(f\"People: {sorted(unique)}\")\n",
+    "print(\"Visits: 6\")\nprint(\"Different people: 3\")\nprint(\"People: ['Ana', 'Ivo', 'Mila']\")\n"
+  ]
+}

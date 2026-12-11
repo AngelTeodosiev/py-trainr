@@ -2,5 +2,6 @@
   "01-first-steps": "First steps",
   "02-variables": "Variables and types",
   "03-operators": "Operators, input and text",
-  "04-conditions-loops": "Conditions and loops"
+  "04-conditions-loops": "Conditions and loops",
+  "05-lists-dicts": "Lists and dictionaries"
 }

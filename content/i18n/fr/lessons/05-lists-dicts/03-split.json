@@ -1,0 +1,15 @@
+{
+  "title": "Découper du texte",
+  "theory": "La méthode `.split()` découpe un texte en morceaux et renvoie une liste. Sans rien entre les parenthèses, elle coupe aux espaces et saute ceux en trop, donc `\"  a   b \".split()` donne `['a', 'b']`. Si tu mets un caractère entre les parenthèses, elle coupe exactement à ce caractère : `\"a,b\".split(\",\")` donne `['a', 'b']`. Ainsi, une ligne lue avec `input()` devient une liste, et tu sais déjà travailler avec une liste.",
+  "example": {
+    "code": "line = \"red,green,blue\"\nparts = line.split(\",\")\nprint(parts)\nprint(parts[1])",
+    "explanation": "Le texte est coupé à chaque virgule et devient une liste de trois chaînes. `parts[1]` est la deuxième : `green`."
+  },
+  "task": "Le programme lit une ligne de texte avec au moins un mot. Les mots sont séparés par une ou plusieurs espaces. Affiche le nombre de mots, le premier mot et le dernier.\n\nPour `Python is fun to learn` :\n\n```\nWords: 5\nFirst: Python\nLast: learn\n```",
+  "hints": [
+    "Transforme la ligne en liste de mots. Ensuite, le nombre, le premier et le dernier mot sont des choses que tu sais déjà prendre dans une liste.",
+    "`words = line.split()`, puis `len(words)`, `words[0]` et `words[-1]`. Laisse les parenthèses de `.split()` vides pour gérer les espaces doubles."
+  ],
+  "solutionExplanation": "`.split()` sans rien entre les parenthèses saute les espaces en trop, donc `  good   morning  ` donne exactement deux mots. Le nombre et les mots viennent de la liste, pas du texte lui-même.",
+  "whyItMatters": "Les données arrivent souvent sur une seule ligne de texte : des valeurs d'un tableau, une commande, une phrase. `.split()` est la première étape pour en faire quelque chose que le programme peut traiter."
+}

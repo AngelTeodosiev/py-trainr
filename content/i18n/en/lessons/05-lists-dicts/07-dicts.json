@@ -1,0 +1,15 @@
+{
+  "title": "Dictionaries",
+  "theory": "A dictionary keeps **key: value** pairs, the way a dictionary of words keeps a word and its meaning. You write it with curly braces: `ages = {\"Ana\": 31, \"Ivo\": 27}`. You get a value by its key, not by its position: `ages[\"Ivo\"]` gives `27`. If the key does not exist, Python stops with `KeyError`. So check first with `in`: `\"Mila\" in ages` is `True` or `False` and looks only at the keys.",
+  "example": {
+    "code": "ages = {\"Ana\": 31, \"Ivo\": 27}\nprint(ages[\"Ivo\"])\nprint(\"Mila\" in ages)",
+    "explanation": "`ages[\"Ivo\"]` finds the value `27`. `\"Mila\" in ages` is `False`, because there is no such key, and the check causes no error."
+  },
+  "task": "The code has a dictionary `prices` with prices in euros. The program reads a product name. If it has a price, print it with two digits after the decimal point; otherwise print a message.\n\nFor `bread` the output is `bread: 2.50 €`.\n\nFor `tea` the output is `No price for tea`.",
+  "hints": [
+    "If you ask for a key that does not exist, the program stops with an error. First check whether the product is in the dictionary.",
+    "`if item in prices:`, then `print(f\"{item}: {prices[item]:.2f} €\")`. In the `else`, print the message."
+  ],
+  "solutionExplanation": "`item in prices` checks the keys, so for `tea` the program goes to the `else` instead of stopping with `KeyError`. `:.2f` shows `2.5` as `2.50`.",
+  "whyItMatters": "A price list, a phone book, settings by name: wherever you look something up by name and not by number, it belongs in a dictionary."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Sorting",
+  "theory": "`sorted(...)` returns a new list, sorted from the smallest to the largest. Text is sorted in alphabetical order. If you add `reverse=True`, the order is reversed: `sorted(points, reverse=True)` starts with the largest. The old list stays untouched. Lists also have a `.sort()` method, which sorts the list itself and returns nothing, so `print(points.sort())` prints `None`.",
+  "example": {
+    "code": "words = [\"pear\", \"apple\", \"fig\"]\nprint(sorted(words))\nprint(words)",
+    "explanation": "`sorted(words)` gives the words in alphabetical order: `['apple', 'fig', 'pear']`. The second line shows that `words` has kept its old order."
+  },
+  "task": "The program reads points as whole numbers on one line, separated by spaces. Collect them in the list `points` as numbers. Print them sorted from the smallest, from the largest and in the order they were entered.\n\nFor `40 15 100 15`:\n\n```\nAscending: [15, 15, 40, 100]\nDescending: [100, 40, 15, 15]\nEntered: [40, 15, 100, 15]\n```",
+  "hints": [
+    "The last line asks for the old order, so do not sort the list itself. Use a function that returns a new one.",
+    "`sorted(points)` for the first line, `sorted(points, reverse=True)` for the second and `points` itself for the third."
+  ],
+  "solutionExplanation": "`sorted()` returns a new list every time, so `points` stays in the order it was entered. The numbers are converted with `int`; otherwise `\"100\"` would come before `\"2\"`.",
+  "whyItMatters": "Rankings, the cheapest products first, an alphabetical list of names: sorting is everywhere people read lists."
+}

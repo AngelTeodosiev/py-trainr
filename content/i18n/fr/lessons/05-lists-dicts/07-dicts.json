@@ -1,0 +1,15 @@
+{
+  "title": "Les dictionnaires",
+  "theory": "Un dictionnaire garde des paires **clé : valeur**, comme un dictionnaire de la langue garde un mot et sa définition. Tu l'écris avec des accolades : `ages = {\"Ana\": 31, \"Ivo\": 27}`. Tu prends une valeur par sa clé, et non par sa position : `ages[\"Ivo\"]` donne `27`. Si la clé n'existe pas, Python s'arrête avec `KeyError`. Vérifie donc d'abord avec `in` : `\"Mila\" in ages` vaut `True` ou `False` et ne regarde que les clés.",
+  "example": {
+    "code": "ages = {\"Ana\": 31, \"Ivo\": 27}\nprint(ages[\"Ivo\"])\nprint(\"Mila\" in ages)",
+    "explanation": "`ages[\"Ivo\"]` trouve la valeur `27`. `\"Mila\" in ages` vaut `False`, parce que cette clé n'existe pas, et la vérification ne cause pas d'erreur."
+  },
+  "task": "Le code contient un dictionnaire `prices` avec des prix en euros. Le programme lit le nom d'un produit. S'il a un prix, affiche-le avec deux chiffres après le point décimal, sinon affiche un message.\n\nPour `bread`, la sortie est `bread: 2.50 €`.\n\nPour `tea`, la sortie est `No price for tea`.",
+  "hints": [
+    "Si tu demandes une clé qui n'existe pas, le programme s'arrête avec une erreur. Vérifie d'abord si le produit est dans le dictionnaire.",
+    "`if item in prices:`, puis `print(f\"{item}: {prices[item]:.2f} €\")`. Dans le `else`, affiche le message."
+  ],
+  "solutionExplanation": "`item in prices` vérifie les clés, donc pour `tea` le programme va dans le `else` au lieu de s'arrêter avec `KeyError`. `:.2f` affiche `2.5` sous la forme `2.50`.",
+  "whyItMatters": "Une liste de prix, un annuaire, des réglages par nom : chaque fois que tu cherches quelque chose par son nom et non par un numéro, sa place est dans un dictionnaire."
+}

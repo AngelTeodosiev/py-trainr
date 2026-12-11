@@ -1,0 +1,15 @@
+{
+  "title": "Splitting text",
+  "theory": "The `.split()` method cuts text into parts and returns a list. With nothing in the brackets it cuts at spaces and skips the extra ones, so `\"  a   b \".split()` gives `['a', 'b']`. If you put a character in the brackets, it cuts exactly at that character: `\"a,b\".split(\",\")` gives `['a', 'b']`. This way one line read with `input()` becomes a list, which you already know how to work with.",
+  "example": {
+    "code": "line = \"red,green,blue\"\nparts = line.split(\",\")\nprint(parts)\nprint(parts[1])",
+    "explanation": "The text is cut at every comma and becomes a list of three strings. `parts[1]` is the second of them: `green`."
+  },
+  "task": "The program reads a line of text with at least one word. The words are separated by one or more spaces. Print how many words there are, the first word and the last word.\n\nFor `Python is fun to learn`:\n\n```\nWords: 5\nFirst: Python\nLast: learn\n```",
+  "hints": [
+    "Turn the line into a list of words. Then the count, the first and the last word are things you can already take from a list.",
+    "`words = line.split()`, then `len(words)`, `words[0]` and `words[-1]`. Leave the brackets of `.split()` empty so that it handles double spaces."
+  ],
+  "solutionExplanation": "`.split()` with nothing in the brackets skips the extra spaces, so `  good   morning  ` gives exactly two words. The count and the words come from the list, not from the text itself.",
+  "whyItMatters": "Data often comes as one line of text: values from a table, a command, a sentence. `.split()` is the first step to turn it into something the program can work with."
+}

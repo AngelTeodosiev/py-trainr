@@ -1,0 +1,15 @@
+{
+  "title": "Parcourir une liste",
+  "theory": "`for` parcourt une liste comme il parcourt les lettres d'une chaîne : à chaque tour, la variable reçoit l'élément suivant. `for km in distances:` exécute le bloc une fois pour chaque nombre de `distances`. Dans le bloc, tu peux accumuler un total et compter, comme dans la leçon « Un total avec une boucle ». Attention : après `.split()`, les éléments sont du texte, donc transforme-les avec `int()` avant de calculer.",
+  "example": {
+    "code": "distances = [3, 8, 5]\nfor km in distances:\n    print(km * 1000)",
+    "explanation": "La boucle fait trois tours, un pour chaque distance, et affiche les mètres : `3000`, `8000` et `5000`."
+  },
+  "task": "Le programme lit des prix en euros entiers sur une ligne, séparés par une espace. Affiche leur total et combien d'entre eux valent 10 € ou plus.\n\nPour `4 12 7 18` :\n\n```\nTotal: 41 €\nExpensive: 2\n```",
+  "hints": [
+    "Il te faut deux variables qui commencent à 0 avant la boucle : une pour le total et une pour le nombre. Chaque prix est du texte tant que tu ne le transformes pas.",
+    "Dans `for price in prices:`, fais `value = int(price)`, ajoute-le à `total` et, si `value >= 10`, augmente `expensive` de 1."
+  ],
+  "solutionExplanation": "Le total et le compteur sont créés avant la boucle, donc ils gardent leur valeur d'un tour à l'autre. La condition est `>= 10`, parce qu'un prix d'exactement 10 € compte aussi.",
+  "whyItMatters": "Un ticket de caisse, le total des dépenses du mois, le nombre de commandes au-dessus d'un montant : chaque fois, c'est une boucle sur une liste avec un total."
+}

@@ -10,7 +10,7 @@ export const THEME_SETTINGS: readonly ThemeSetting[] = ["system", "light", "dark
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 /** The browser chrome color for each theme: the app bar's surface color (src/theme.css). */
-export const THEME_COLOR: Record<Theme, string> = { light: "#ffffff", dark: "#0a2a55" };
+export const THEME_COLOR: Record<Theme, string> = { light: "#ffffff", dark: "#262626" };
 
 export function isThemeSetting(value: unknown): value is ThemeSetting {
   return typeof value === "string" && (THEME_SETTINGS as readonly string[]).includes(value);

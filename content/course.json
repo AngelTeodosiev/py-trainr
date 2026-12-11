@@ -65,6 +65,20 @@
         "04-conditions-loops/14-guessing-game",
         "04-conditions-loops/15-digit-sum"
       ]
+    },
+    {
+      "id": "05-lists-dicts",
+      "lessons": [
+        "05-lists-dicts/01-lists",
+        "05-lists-dicts/02-append",
+        "05-lists-dicts/03-split",
+        "05-lists-dicts/04-for-list",
+        "05-lists-dicts/05-sum-min-max",
+        "05-lists-dicts/06-sorted",
+        "05-lists-dicts/07-dicts",
+        "05-lists-dicts/08-dict-counting",
+        "05-lists-dicts/09-sets"
+      ]
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "id": "05-lists-dicts/03-split",
+  "concept": ".split() turns a line of text into a list of words",
+  "starterCode": "line = input()\n\n# Print how many words there are, the first word and the last word\n",
+  "stdin": "Python is fun to learn\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "Python is fun to learn\n", "expected": "Words: 5\nFirst: Python\nLast: learn\n" },
+      { "stdin": "Hello\n", "expected": "Words: 1\nFirst: Hello\nLast: Hello\n" },
+      {
+        "stdin": "  good   morning  \n",
+        "expected": "Words: 2\nFirst: good\nLast: morning\n",
+        "hidden": true
+      },
+      {
+        "stdin": "one two three\n",
+        "expected": "Words: 3\nFirst: one\nLast: three\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "line = input()\nwords = line.split()\nprint(f\"Words: {len(words)}\")\nprint(f\"First: {words[0]}\")\nprint(f\"Last: {words[-1]}\")\n",
+  "mistakes": [
+    "line = \"red,green,blue\"\nparts = line.split(\",\")\nprint(parts)\nprint(parts[1])\n",
+    "line = input()\nwords = line.split(\" \")\nprint(f\"Words: {len(words)}\")\nprint(f\"First: {words[0]}\")\nprint(f\"Last: {words[-1]}\")\n",
+    "line = input()\nwords = line.split()\nprint(f\"Words: {len(line)}\")\nprint(f\"First: {words[0]}\")\nprint(f\"Last: {words[-1]}\")\n",
+    "line = input()\nwords = line.split()\nprint(f\"Words: {len(words)}\")\nprint(f\"First: {words[0]}\")\nprint(f\"Last: {words[len(words)]}\")\n",
+    "print(\"Words: 5\")\nprint(\"First: Python\")\nprint(\"Last: learn\")\n"
+  ]
+}

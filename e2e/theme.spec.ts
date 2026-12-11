@@ -12,8 +12,8 @@ test("the theme follows the system until the learner chooses one", async ({ page
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("./");
   await expect(html(page)).toHaveAttribute("data-theme", "dark");
-  expect(await bodyBackground(page)).toBe("rgb(0, 27, 61)"); // navy-900
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#0a2a55");
+  expect(await bodyBackground(page)).toBe("rgb(26, 26, 26)"); // near-black gray
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#262626");
 
   await page.emulateMedia({ colorScheme: "light" });
   await expect(html(page)).toHaveAttribute("data-theme", "light");
@@ -63,7 +63,7 @@ test("switching the theme keeps the code and restyles the editor", async ({ page
   await toggle.click(); // Light → Dark
   await expect(toggle).toHaveAttribute("data-theme-setting", "dark");
   await expect(html(page)).toHaveAttribute("data-theme", "dark");
-  await expect.poll(editorBg).toBe("rgb(10, 42, 85)");
+  await expect.poll(editorBg).toBe("rgb(38, 38, 38)"); // dark surface #262626
   await expect(page.locator(".cm-content")).toHaveText('print("kept")');
 });
 
