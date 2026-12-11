@@ -63,7 +63,7 @@ test("switching the theme keeps the code and restyles the editor", async ({ page
   await toggle.click(); // Light → Dark
   await expect(toggle).toHaveAttribute("data-theme-setting", "dark");
   await expect(html(page)).toHaveAttribute("data-theme", "dark");
-  await expect.poll(editorBg).toBe("rgb(10, 42, 85)");
+  await expect.poll(editorBg).toBe("rgb(38, 38, 38)"); // dark surface #262626
   await expect(page.locator(".cm-content")).toHaveText('print("kept")');
 });
 
