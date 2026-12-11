@@ -1,0 +1,15 @@
+{
+  "title": "Exercice : Somme des chiffres",
+  "theory": "Un nombre peut être lu comme du texte et parcouru chiffre par chiffre avec `for`. Chaque chiffre est alors un caractère, par exemple `\"7\"`, et ne peut pas être additionné comme un nombre. `int(digit)` le transforme en nombre, et le total s'accumule comme dans la leçon « Un total avec une boucle ». Trois choses que tu connais déjà se rencontrent ici : parcourir du texte, convertir des types et accumuler un total.",
+  "example": {
+    "code": "code = \"4071\"\nfor digit in code:\n    print(int(digit) * 2)",
+    "explanation": "La boucle parcourt les caractères de `\"4071\"`. `int(digit)` transforme chaque caractère en nombre, donc la multiplication donne `8`, `0`, `14` et `2`, et non du texte répété."
+  },
+  "task": "Le programme lit un nombre entier supérieur ou égal à 0. Additionne ses chiffres et affiche le résultat sous la forme `Sum: 11`.\n\nPour `2027`, la sortie est `Sum: 11`, parce que 2 + 0 + 2 + 7 = 11.",
+  "hints": [
+    "Ne transforme pas tout le nombre en `int` : garde-le comme texte et parcours-le caractère par caractère. Chaque caractère doit devenir un nombre avant que tu l'additionnes.",
+    "`total = 0`, puis `for digit in number:` et dans le bloc `total += int(digit)`. Affiche après la boucle."
+  ],
+  "solutionExplanation": "`number` reste du texte, donc `for` peut parcourir ses chiffres. `int(digit)` transforme chaque caractère en nombre, et `total` accumule la somme.",
+  "whyItMatters": "La somme des chiffres sert dans les chiffres de contrôle des numéros de carte et des codes-barres, qui repèrent les numéros mal saisis."
+}

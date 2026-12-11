@@ -9,6 +9,7 @@ a target phase. Move an item into a task file in `docs/tasks/` when its phase st
 | Theme without JavaScript flash on a slow start | The saved theme is read from IndexedDB before the first render; until then the page follows the system setting. A learner who chose the opposite of the system theme may see the system theme for a moment on a slow device. Mirroring the choice in `localStorage` would allow an inline script in `index.html` to set it earlier. | If it is noticed |
 | `npm audit` warnings from `workbox-build` | `glob` and `minimatch` (moderate) come in through `vite-plugin-pwa` → `workbox-build` and run only at build time; nothing reaches the shipped app. `npm audit fix --force` would downgrade `vite-plugin-pwa`. Check again at the next dependency update. | Next dependency update |
 | Update banner end-to-end | Playwright cannot intercept the browser's request for a new `sw.js`, so the "new version" flow has unit tests only and is checked by hand after a deploy (ADR 0004). | When Playwright supports it |
+| Faster, steadier CI browser install | `npx playwright install --with-deps` waits on the Ubuntu package mirror; twice in Phase 5 it took over 15 minutes and the job hit its 20-minute limit. Caching the Playwright browsers between runs, or a higher job timeout, would fix it. | When the architect decides |
 
 ## Done
 

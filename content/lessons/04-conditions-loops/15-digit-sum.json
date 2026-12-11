@@ -1,0 +1,27 @@
+{
+  "id": "04-conditions-loops/15-digit-sum",
+  "concept": "combining a loop over text, int() and a running total",
+  "starterCode": "number = input()\n\n# Add up the digits of the number\n",
+  "stdin": "2027\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "2027\n", "expected": "Sum: 11\n" },
+      { "stdin": "5\n", "expected": "Sum: 5\n" },
+      { "stdin": "0\n", "expected": "Sum: 0\n", "hidden": true },
+      { "stdin": "99999\n", "expected": "Sum: 45\n", "hidden": true },
+      { "stdin": "1000\n", "expected": "Sum: 1\n", "hidden": true },
+      { "stdin": "12345\n", "expected": "Sum: 15\n", "hidden": true }
+    ]
+  },
+  "solution": "number = input()\ntotal = 0\nfor digit in number:\n    total += int(digit)\nprint(f\"Sum: {total}\")\n",
+  "mistakes": [
+    "code = \"4071\"\nfor digit in code:\n    print(int(digit) * 2)\n",
+    "number = input()\ntotal = 0\nfor digit in number:\n    total += digit\nprint(f\"Sum: {total}\")\n",
+    "number = int(input())\ntotal = 0\nfor digit in number:\n    total += digit\nprint(f\"Sum: {total}\")\n",
+    "number = input()\ntotal = 0\nfor digit in number:\n    total += int(digit)\n    print(f\"Sum: {total}\")\n",
+    "number = input()\nfor digit in number:\n    total = 0\n    total += int(digit)\nprint(f\"Sum: {total}\")\n",
+    "number = input()\nprint(f\"Sum: {len(number)}\")\n",
+    "print(\"Sum: 11\")\n"
+  ]
+}

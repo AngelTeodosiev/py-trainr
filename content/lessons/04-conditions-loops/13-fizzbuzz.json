@@ -1,0 +1,32 @@
+{
+  "id": "04-conditions-loops/13-fizzbuzz",
+  "concept": "combining a loop, elif and the remainder operator",
+  "starterCode": "n = int(input())\n\n# For each number from 1 to n print FizzBuzz, Fizz, Buzz or the number\n",
+  "stdin": "5\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "5\n", "expected": "1\n2\nFizz\n4\nBuzz\n" },
+      {
+        "stdin": "15\n",
+        "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n"
+      },
+      { "stdin": "1\n", "expected": "1\n", "hidden": true },
+      { "stdin": "3\n", "expected": "1\n2\nFizz\n", "hidden": true },
+      {
+        "stdin": "30\n",
+        "expected": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+  "mistakes": [
+    "for i in range(1, 5):\n    if i % 2 == 0:\n        print(f\"{i} even\")\n    else:\n        print(f\"{i} odd\")\n",
+    "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    elif i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    else:\n        print(i)\n",
+    "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0:\n        print(\"Fizz\")\n    if i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+    "n = int(input())\nfor i in range(1, n + 1):\n    if i % 3 == 0 or i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+    "n = int(input())\nfor i in range(n):\n    if i % 3 == 0 and i % 5 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)\n",
+    "print(1)\nprint(2)\nprint(\"Fizz\")\nprint(4)\nprint(\"Buzz\")\n"
+  ]
+}

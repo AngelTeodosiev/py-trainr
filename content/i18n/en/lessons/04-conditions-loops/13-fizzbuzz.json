@@ -1,0 +1,15 @@
+{
+  "title": "Task: Fizz and Buzz",
+  "theory": "There is no new concept here: the task combines a loop, conditions and the remainder of a division. With tasks like this, first think about which cases there are and in what order to check them. When a number can fall into several cases, the narrowest one must come first, as in the lesson on `elif`. Write the solution in small steps and run the code with **Run** after each one.",
+  "example": {
+    "code": "for i in range(1, 5):\n    if i % 2 == 0:\n        print(f\"{i} even\")\n    else:\n        print(f\"{i} odd\")",
+    "explanation": "The loop goes through the numbers from 1 to 4, and `if` and `else` decide which word goes next to each one. This is how a loop and a condition work together: the condition is checked again on every iteration."
+  },
+  "task": "The program reads a whole number `n` (at least 1). For each number from 1 to `n`, print on its own line:\n\n- `FizzBuzz` if it is divisible by both 3 and 5;\n- `Fizz` if it is divisible only by 3;\n- `Buzz` if it is divisible only by 5;\n- the number itself in every other case.\n\nFor `5`:\n\n```\n1\n2\nFizz\n4\nBuzz\n```",
+  "hints": [
+    "15 is divisible by both 3 and 5. If you check only for 3 first, what will the program print for 15?",
+    "In `for i in range(1, n + 1):` start with `if i % 3 == 0 and i % 5 == 0:`, then an `elif` for 3, an `elif` for 5 and an `else` for the number itself."
+  ],
+  "solutionExplanation": "The double condition comes first, so 15 gets `FizzBuzz` and not only `Fizz`. The chain of `elif`s makes sure that exactly one line is printed for each number.",
+  "whyItMatters": "FizzBuzz is a well-known job interview task: it shows whether someone can combine a loop and conditions in the right order."
+}

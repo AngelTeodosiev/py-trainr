@@ -1,0 +1,15 @@
+{
+  "title": "Task: Sum of the digits",
+  "theory": "A number can be read as text and gone through digit by digit with `for`. Then each digit is a character, for example `\"7\"`, and cannot be added as a number. `int(digit)` turns it into a number, and the total builds up as in the lesson \"A total with a loop\". Three things you already know meet here: going through text, converting between types and building up a total.",
+  "example": {
+    "code": "code = \"4071\"\nfor digit in code:\n    print(int(digit) * 2)",
+    "explanation": "The loop goes through the characters of `\"4071\"`. `int(digit)` turns each character into a number, so the multiplication gives `8`, `0`, `14` and `2`, not repeated text."
+  },
+  "task": "The program reads a whole number greater than or equal to 0. Add up its digits and print the result in the form `Sum: 11`.\n\nFor `2027` the output is `Sum: 11`, because 2 + 0 + 2 + 7 = 11.",
+  "hints": [
+    "Don't turn the whole number into an `int`: keep it as text and go through it character by character. Each character has to become a number before you add it.",
+    "`total = 0`, then `for digit in number:` and in the block `total += int(digit)`. Print after the loop."
+  ],
+  "solutionExplanation": "`number` stays text, so `for` can go through its digits. `int(digit)` turns each character into a number, and `total` builds up the sum.",
+  "whyItMatters": "Digit sums are used in the check digits of card numbers and barcodes, which catch numbers typed in wrong."
+}
