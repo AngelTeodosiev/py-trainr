@@ -1,0 +1,15 @@
+{
+  "title": "Exercise: Counting words",
+  "theory": "Functions are most useful with lists and dictionaries. The function gets a text or a list, creates a new list or dictionary inside, fills it in a loop and returns it. The order is always the same: an empty collection at the start, a loop, `return` after the loop. If `return` is indented inside the loop, the function stops after the very first item. This exercise brings together almost everything from the last two modules.",
+  "example": {
+    "code": "def long_words(text):\n    result = []\n    for word in text.split():\n        if len(word) > 4:\n            result.append(word)\n    return result\n\n\nprint(long_words(\"we love short and longer words\"))",
+    "explanation": "The function starts with an empty list, adds every word with more than 4 letters and returns the list after the loop: `['short', 'longer', 'words']`."
+  },
+  "task": "Write the function `count_words(text)`. It returns a dictionary: each word of the text is a key, and the value is how many times it appears. Small and capital letters count as the same, so the keys are in lowercase. The words are separated by one or more spaces.\n\n`count_words(\"Hi hi HI\")` returns `{'hi': 3}`. For an empty text the function returns an empty dictionary.",
+  "hints": [
+    "This is the dictionary counter from module 5, put into a function. Think about when the text should become lowercase and where exactly `return` goes.",
+    "Create `counts = {}`, go through `text.lower().split()` and for each word add 1 or set 1. Return `counts` after the loop, not indented under `for`."
+  ],
+  "solutionExplanation": "`text.lower().split()` makes all words lowercase and splits them, however many spaces there are. The dictionary is created once, before the loop, and `return` comes after it, so every word is counted.",
+  "whyItMatters": "Counting words is at the heart of search engines, word clouds and review analysis. As a function, it can be reused for any text."
+}

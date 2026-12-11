@@ -1,0 +1,24 @@
+{
+  "id": "06-functions/04-defaults",
+  "concept": "default parameter values and keyword arguments",
+  "starterCode": "def with_tip(amount, percent):\n    pass\n",
+  "check": {
+    "type": "function",
+    "name": "with_tip",
+    "cases": [
+      { "args": [100], "expected": 115 },
+      { "args": [40], "expected": 46 },
+      { "args": [100, 20], "expected": 120 },
+      { "args": [50], "kwargs": { "percent": 10 }, "expected": 55, "hidden": true },
+      { "args": [80, 0], "expected": 80, "hidden": true }
+    ]
+  },
+  "solution": "def with_tip(amount, percent=15):\n    return amount + amount * percent / 100\n",
+  "mistakes": [
+    "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\n\nprint(greet(\"Ana\"))\nprint(greet(\"Ivo\", \"Hi\"))\nprint(greet(\"Mila\", greeting=\"Good morning\"))\n",
+    "def with_tip(amount, percent):\n    return amount + amount * percent / 100\n",
+    "def with_tip(amount, percent=10):\n    return amount + amount * percent / 100\n",
+    "def with_tip(amount, percent=15):\n    return amount * percent / 100\n",
+    "def with_tip(amount, percent=15):\n    return amount + amount * 15 / 100\n"
+  ]
+}

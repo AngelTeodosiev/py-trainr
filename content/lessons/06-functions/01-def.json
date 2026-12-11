@@ -1,0 +1,31 @@
+{
+  "id": "06-functions/01-def",
+  "concept": "defining a function with def and calling it",
+  "starterCode": "# Write the function line() here\n\n\ntitle = input()\nline()\nprint(title)\nline()\n",
+  "stdin": "Report\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "Report\n", "expected": "====================\nReport\n====================\n" },
+      { "stdin": "Results\n", "expected": "====================\nResults\n====================\n" },
+      {
+        "stdin": "Py-TrainR\n",
+        "expected": "====================\nPy-TrainR\n====================\n",
+        "hidden": true
+      },
+      {
+        "stdin": "Week 5\n",
+        "expected": "====================\nWeek 5\n====================\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "def line():\n    print(\"=\" * 20)\n\n\ntitle = input()\nline()\nprint(title)\nline()\n",
+  "mistakes": [
+    "def greet():\n    print(\"Hello!\")\n    print(\"Welcome to Py-TrainR.\")\n\n\ngreet()\ngreet()\n",
+    "title = input()\nline()\nprint(title)\nline()\n\n\ndef line():\n    print(\"=\" * 20)\n",
+    "def line():\n    print(\"=\" * 20)\n\n\ntitle = input()\nline\nprint(title)\nline\n",
+    "def line():\n    print(\"=\" * 19)\n\n\ntitle = input()\nline()\nprint(title)\nline()\n",
+    "def line():\nprint(\"=\" * 20)\n\n\ntitle = input()\nline()\nprint(title)\nline()\n"
+  ]
+}

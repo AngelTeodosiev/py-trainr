@@ -1,0 +1,23 @@
+{
+  "id": "06-functions/05-two-values",
+  "concept": "returning two values as a tuple and unpacking them",
+  "starterCode": "def pack(items, box_size):\n    pass\n",
+  "check": {
+    "type": "function",
+    "name": "pack",
+    "cases": [
+      { "args": [17, 5], "expected": [3, 2], "expectedType": "tuple" },
+      { "args": [20, 5], "expected": [4, 0], "expectedType": "tuple" },
+      { "args": [3, 10], "expected": [0, 3], "expectedType": "tuple", "hidden": true },
+      { "args": [100, 7], "expected": [14, 2], "expectedType": "tuple", "hidden": true }
+    ]
+  },
+  "solution": "def pack(items, box_size):\n    return items // box_size, items % box_size\n",
+  "mistakes": [
+    "def first_last(word):\n    return word[0], word[-1]\n\n\nfirst, last = first_last(\"Python\")\nprint(first)\nprint(last)\nprint(first_last(\"cat\"))\n",
+    "def pack(items, box_size):\n    return [items // box_size, items % box_size]\n",
+    "def pack(items, box_size):\n    return items % box_size, items // box_size\n",
+    "def pack(items, box_size):\n    return items / box_size, items % box_size\n",
+    "def pack(items, box_size):\n    return items // box_size\n    return items % box_size\n"
+  ]
+}

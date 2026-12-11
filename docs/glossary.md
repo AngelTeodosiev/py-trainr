@@ -115,6 +115,17 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | `KeyError` | key error | erreur de clé | error name stays in English in code format |
 | множество (`set`) | set | ensemble | |
 | повторение (на стойност), дубликат | duplicate | doublon | not the loop sense of *повторение* |
+| дефинирам (създавам) функция, `def` | define a function | définir une fonction | |
+| тяло (на функция) | body (of a function) | corps (d'une fonction) | the indented lines under `def` |
+| параметър | parameter | paramètre | the name in the brackets of `def` |
+| аргумент | argument | argument | the value given in a call |
+| `None` | `None` | `None` | "nothing"; a function without `return` returns it |
+| стойност по подразбиране | default value | valeur par défaut | `percent=15` in `def` |
+| аргумент по име | keyword argument | argument nommé | `greeting="Hi"` in a call |
+| кортеж (`tuple`) | tuple | tuple | |
+| разопаковам (кортеж) | unpack (a tuple) | décompresser (un tuple) | `first, last = ...` |
+| локална / глобална променлива | local / global variable | variable locale / globale | |
+| `UnboundLocalError` | unbound local error | erreur de variable locale non liée | error name stays in English in code format |
 
 ## Interface terms
 

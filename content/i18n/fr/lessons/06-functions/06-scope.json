@@ -1,0 +1,15 @@
+{
+  "title": "Les variables locales",
+  "theory": "Une variable créée dans une fonction est **locale** : elle n'existe que pendant que la fonction s'exécute et on ne la voit pas de l'extérieur. Une variable en dehors des fonctions est **globale**. Une fonction peut la lire, mais dès qu'elle lui affecte une valeur, Python décide que c'est une nouvelle variable locale avec le même nom. C'est pourquoi `count += 1` dans une fonction, quand `count` a été créée à l'extérieur, s'arrête avec `UnboundLocalError` : la variable locale `count` est utilisée avant d'avoir une valeur. La règle est simple : ce dont la fonction a besoin entre par les paramètres, ce qu'elle donne sort avec `return`, et les compteurs et les totaux se créent à l'intérieur.",
+  "example": {
+    "code": "message = \"outside\"\n\n\ndef show():\n    message = \"inside\"\n    print(message)\n\n\nshow()\nprint(message)",
+    "explanation": "`message` dans la fonction est une nouvelle variable locale, donc `show()` affiche `inside`. La variable globale `message` n'a pas changé, et la dernière ligne affiche `outside`."
+  },
+  "task": "La fonction `count_long(words)` doit renvoyer combien de mots de la liste ont plus de 5 lettres. Pour l'instant, elle s'arrête avec `UnboundLocalError`. Corrige-la pour qu'elle marche bien, peu importe combien de fois elle est appelée.",
+  "hints": [
+    "Le compteur est créé en dehors de la fonction. Où doit-il partir de 0 pour que chaque appel ait le sien?",
+    "Déplace `count = 0` à la première ligne du corps de la fonction, avant la boucle."
+  ],
+  "solutionExplanation": "Avec `count = 0` à l'intérieur, chaque appel part de zéro avec son propre compteur. Si le compteur était global et que la fonction le modifiait, le deuxième appel continuerait de compter là où le premier s'est arrêté.",
+  "whyItMatters": "Une fonction qui dépend seulement de ses paramètres donne la même réponse pour les mêmes données. Un code comme ça est beaucoup plus facile à tester et à corriger."
+}

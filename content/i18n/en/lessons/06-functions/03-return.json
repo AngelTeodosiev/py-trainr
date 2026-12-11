@@ -1,0 +1,15 @@
+{
+  "title": "Returning a value: return",
+  "theory": "`print` shows a value on the screen, but the program cannot use it afterwards. `return` **returns** the value to the place where the function was called. There you can store it in a variable, calculate with it or print it: `result = double(5)`. `return` also ends the function, so the lines after it do not run. A function without `return` returns `None`, which means \"nothing\".",
+  "example": {
+    "code": "def double(x):\n    return x * 2\n\n\nresult = double(5)\nprint(result + 1)\nprint(double(double(3)))",
+    "explanation": "`double(5)` returns `10`, which goes into `result`, and `11` is printed. In the last line `double(3)` returns `6`, and `double(6)` returns `12`."
+  },
+  "task": "Write the function `to_fahrenheit(celsius)`, which converts degrees Celsius to Fahrenheit and **returns** the result. The formula is `celsius * 9 / 5 + 32`.\n\nThe check calls the function with different numbers and compares what it returns. So you do not need to call it or print anything. `pass` in the starter code means \"nothing\" and is only there until you write the body.",
+  "hints": [
+    "The check looks at what the function returns, not at what it prints. Which word returns a value?",
+    "Replace `pass` with `return` and the formula: `return celsius * 9 / 5 + 32`."
+  ],
+  "solutionExplanation": "`return` gives the result back to whoever called the function. With `print` the function would show the number but return `None`, and the check would not get it.",
+  "whyItMatters": "Most functions in real programs do not print; they return a price, an answer or the result of a check. Then other code decides what to do with it."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Your first function",
+  "theory": "A function is a named block of code that you write once and run whenever you want. You create it with `def`, a name, brackets and a colon: `def greet():`. The lines inside are indented, as with `if` and `for`. The `def` itself only remembers the function and does not run anything yet. Its code runs when you **call** it with its name and the brackets: `greet()`. The function has to be created before the first call; otherwise Python stops with `NameError`.",
+  "analogy": "A function is like a recipe: you write it down once in your notebook, and you cook from it every time you open it.",
+  "example": {
+    "code": "def greet():\n    print(\"Hello!\")\n    print(\"Welcome to Py-TrainR.\")\n\n\ngreet()\ngreet()",
+    "explanation": "`def` creates the function `greet`, but nothing appears on the screen yet. The two calls run it twice, so the two lines are printed twice."
+  },
+  "task": "The lower part of the code is already done: it reads a title and frames it with lines by calling the function `line()`. Write the function `line()` above it. It prints a line of 20 `=` signs.\n\nFor `Report`:\n\n```\n====================\nReport\n====================\n```",
+  "hints": [
+    "The function has to exist before its first call, so write it at the top. Its body is indented.",
+    "Start with `def line():`, and on the next line, indented, print `\"=\" * 20`."
+  ],
+  "solutionExplanation": "`def line():` creates the function, and its indented body prints 20 `=` signs. Each `line()` in the lower part runs it again, so the line appears above and below the title.",
+  "whyItMatters": "When the same piece of code is needed in several places, a function keeps it in one place. Fix it there, and it is fixed everywhere."
+}

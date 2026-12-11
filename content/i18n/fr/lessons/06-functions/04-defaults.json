@@ -1,0 +1,15 @@
+{
+  "title": "Une valeur par défaut",
+  "theory": "Un paramètre peut avoir une **valeur par défaut** : `def greet(name, greeting=\"Hello\"):`. Si tu ne passes pas d'argument pour lui dans l'appel, il prend cette valeur. Si tu en passes un, c'est ta valeur qui compte. Les paramètres avec une valeur par défaut s'écrivent après ceux qui n'en ont pas. Tu peux aussi passer un argument par son nom : `greet(\"Mila\", greeting=\"Hi\")`, ce qui est plus clair à lire.",
+  "example": {
+    "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\n\nprint(greet(\"Ana\"))\nprint(greet(\"Ivo\", \"Hi\"))\nprint(greet(\"Mila\", greeting=\"Good morning\"))",
+    "explanation": "Le premier appel n'a pas de deuxième argument et prend `\"Hello\"`. Le deuxième passe `\"Hi\"` par position, le troisième passe `\"Good morning\"` par son nom."
+  },
+  "task": "La fonction `with_tip(amount, percent)` doit renvoyer l'addition avec le pourboire : `amount + amount * percent / 100`. Ajoute un pourboire par défaut de 15 %, pour que `with_tip(100)` renvoie `115` et que `with_tip(100, 20)` renvoie `120`.",
+  "hints": [
+    "La valeur par défaut s'écrit entre les parenthèses de `def`, après le nom du paramètre.",
+    "La première ligne devient `def with_tip(amount, percent=15):`, et le corps renvoie la formule de l'exercice."
+  ],
+  "solutionExplanation": "`percent=15` rend le deuxième argument facultatif. Quand il manque, la fonction calcule avec 15, et quand il est passé, par position ou par nom, elle calcule avec lui.",
+  "whyItMatters": "Les valeurs par défaut gardent le cas habituel court sans perdre de souplesse. Beaucoup de fonctions intégrées marchent ainsi, par exemple `sorted()` avec `reverse=False`."
+}

@@ -29,11 +29,21 @@ All checks are `output` checks with `stdin`; no lesson needs `def`. `.split()` i
 on (it was held back in modules 1–4). Tuples are not a lesson here: they come in module 6, where
 `return a, b` gives a natural reason for them.
 
-## Module 6 — Functions (`06-functions`, batch H, about 7 lessons, plan only)
+## Module 6 — Functions (`06-functions`, batch H, 7 lessons)
 
-`def` and calling a function; parameters; `return`; several parameters and default values; returning two
-values (a tuple, unpacking); local and global variables (scope); a capstone that combines a function with
-a list or a dictionary. From this module on, `function` checks (`docs/content-model.md`) are allowed.
+| # | Lesson | New idea | Check |
+|---|---|---|---|
+| 1 | `01-def` | `def`, the body, calling a function | `output`: the calls are given, the learner writes the function |
+| 2 | `02-parameters` | parameters and arguments | `output`, same shape |
+| 3 | `03-return` | `return` instead of `print`; `None` | `function` |
+| 4 | `04-defaults` | default values, keyword arguments | `function`, one case with `kwargs` |
+| 5 | `05-two-values` | `return a, b` gives a tuple; unpacking | `function` with `expectedType: tuple` |
+| 6 | `06-scope` | local and global variables, `UnboundLocalError` | `function`; a global counter fails the second case |
+| 7 | `07-count-words` | capstone: a function that builds and returns a dictionary | `function` |
+
+From this module on, `function` checks (`docs/content-model.md`) are allowed. Lessons 1 and 2 keep an
+`output` check because their functions print; from lesson 3 the check calls the function and compares
+what it returns, so the learner does not need to call it.
 
 ## Then
 

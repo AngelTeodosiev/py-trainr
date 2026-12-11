@@ -1,0 +1,15 @@
+{
+  "title": "Local variables",
+  "theory": "A variable created inside a function is **local**: it lives only while the function runs and cannot be seen from outside. A variable outside the functions is **global**. A function can read it, but as soon as it assigns a value to it, Python decides that this is a new local variable with the same name. That is why `count += 1` in a function, when `count` was created outside, stops with `UnboundLocalError`: the local `count` is used before it has a value. The rule is simple: what the function uses comes in through the parameters, what it gives goes out with `return`, and counters and totals are created inside.",
+  "example": {
+    "code": "message = \"outside\"\n\n\ndef show():\n    message = \"inside\"\n    print(message)\n\n\nshow()\nprint(message)",
+    "explanation": "`message` in the function is a new, local variable, so `show()` prints `inside`. The global `message` has not changed, and the last line prints `outside`."
+  },
+  "task": "The function `count_long(words)` should return how many words in the list are longer than 5 letters. Right now it stops with `UnboundLocalError`. Fix it so that it works correctly, however many times it is called.",
+  "hints": [
+    "The counter is created outside the function. Where should it start at 0 so that each call has its own?",
+    "Move `count = 0` to the first line of the function body, before the loop."
+  ],
+  "solutionExplanation": "With `count = 0` inside, each call starts from zero with its own counter. If the counter were global and the function changed it, the second call would go on counting from where the first one stopped.",
+  "whyItMatters": "A function that depends only on its parameters gives the same answer for the same data. Code like that is much easier to test and fix."
+}

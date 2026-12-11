@@ -1,0 +1,30 @@
+{
+  "id": "06-functions/02-parameters",
+  "concept": "parameters and arguments",
+  "starterCode": "# Write the function line(char, length) here\n\n\ntitle = input()\nline(\"*\", len(title))\nprint(title)\nline(\"-\", len(title))\n",
+  "stdin": "Report\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "Report\n", "expected": "******\nReport\n------\n" },
+      {
+        "stdin": "Results of the week\n",
+        "expected": "*******************\nResults of the week\n-------------------\n"
+      },
+      { "stdin": "Py\n", "expected": "**\nPy\n--\n", "hidden": true },
+      {
+        "stdin": "Shopping list\n",
+        "expected": "*************\nShopping list\n-------------\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "def line(char, length):\n    print(char * length)\n\n\ntitle = input()\nline(\"*\", len(title))\nprint(title)\nline(\"-\", len(title))\n",
+  "mistakes": [
+    "def greet(name):\n    print(f\"Hello, {name}!\")\n\n\ngreet(\"Ana\")\ngreet(\"Ivo\")\n",
+    "def line(char, length):\n    print(char * 20)\n\n\ntitle = input()\nline(\"*\", len(title))\nprint(title)\nline(\"-\", len(title))\n",
+    "def line(char, length):\n    print(\"*\" * length)\n\n\ntitle = input()\nline(\"*\", len(title))\nprint(title)\nline(\"-\", len(title))\n",
+    "def line(char, length):\n    print(char, length)\n\n\ntitle = input()\nline(\"*\", len(title))\nprint(title)\nline(\"-\", len(title))\n",
+    "def line(char):\n    print(char * 20)\n\n\ntitle = input()\nline(\"*\", len(title))\nprint(title)\nline(\"-\", len(title))\n"
+  ]
+}

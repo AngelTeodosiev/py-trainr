@@ -1,0 +1,15 @@
+{
+  "title": "Deux valeurs à la fois",
+  "theory": "Une fonction peut renvoyer plusieurs valeurs séparées par des virgules : `return word[0], word[-1]`. Python les rassemble dans un **tuple** : un groupe ordonné comme une liste, mais entre parenthèses et qu'on ne peut plus modifier après sa création. Dans l'appel, tu peux les **décompresser** dans des variables séparées : `first, last = first_last(\"Python\")`. Il faut exactement autant de noms à gauche que de valeurs. Deux `return` séparés ne font pas la même chose, parce que le premier termine la fonction.",
+  "example": {
+    "code": "def first_last(word):\n    return word[0], word[-1]\n\n\nfirst, last = first_last(\"Python\")\nprint(first)\nprint(last)\nprint(first_last(\"cat\"))",
+    "explanation": "La fonction renvoie la première et la dernière lettre ensemble. La décompression les met dans `first` et `last`, et la dernière ligne montre le tuple lui-même : `('c', 't')`."
+  },
+  "task": "Écris la fonction `pack(items, box_size)`. Elle renvoie deux nombres : combien de boîtes pleines on obtient avec `items` objets, si `box_size` objets tiennent dans une boîte, et combien d'objets restent en dehors des boîtes.\n\n`pack(17, 5)` renvoie `(3, 2)` : trois boîtes pleines et deux objets qui restent.",
+  "hints": [
+    "Les deux nombres viennent des divisions du module sur les opérateurs : l'une donne le nombre de fois entier, l'autre donne le reste.",
+    "`items // box_size`, ce sont les boîtes, et `items % box_size`, c'est le reste. Renvoie-les dans cet ordre avec un seul `return`, séparés par une virgule."
+  ],
+  "solutionExplanation": "`//` donne combien de fois `box_size` entre dans `items`, et `%` donne ce qui reste. La virgule dans `return` les renvoie ensemble sous forme de tuple, dans l'ordre demandé.",
+  "whyItMatters": "Un même calcul donne souvent deux réponses liées : un minimum et un maximum, un quotient et un reste, un nom et un prix. Avec un tuple, tu les renvoies ensemble sans calculer deux fois."
+}

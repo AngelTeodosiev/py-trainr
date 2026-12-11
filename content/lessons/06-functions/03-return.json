@@ -1,0 +1,23 @@
+{
+  "id": "06-functions/03-return",
+  "concept": "returning a value with return",
+  "starterCode": "def to_fahrenheit(celsius):\n    pass\n",
+  "check": {
+    "type": "function",
+    "name": "to_fahrenheit",
+    "cases": [
+      { "args": [0], "expected": 32 },
+      { "args": [100], "expected": 212 },
+      { "args": [-40], "expected": -40, "hidden": true },
+      { "args": [37], "expected": 98.6, "hidden": true }
+    ]
+  },
+  "solution": "def to_fahrenheit(celsius):\n    return celsius * 9 / 5 + 32\n",
+  "mistakes": [
+    "def double(x):\n    return x * 2\n\n\nresult = double(5)\nprint(result + 1)\nprint(double(double(3)))\n",
+    "def to_fahrenheit(celsius):\n    print(celsius * 9 / 5 + 32)\n",
+    "def to_fahrenheit(celsius):\n    return celsius * 9 / 5\n",
+    "def to_fahrenheit(celsius):\n    return (celsius + 32) * 9 / 5\n",
+    "def to_fahrenheit(celsius):\n    return celsius * 5 / 9 + 32\n"
+  ]
+}
