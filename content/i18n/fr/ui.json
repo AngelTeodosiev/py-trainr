@@ -32,11 +32,26 @@
     "solved": "Réussie"
   },
   "home": {
-    "title": "Apprends Python pas à pas",
-    "intro": "Des leçons courtes, de petits exercices, une vérification immédiate. Tout fonctionne dans ton navigateur et ta progression reste sur cet appareil.",
+    "title": "Bienvenue dans Py-TrainR",
+    "intro": "Un entraîneur Python gratuit qui fonctionne entièrement dans ton navigateur. Tu apprends pas à pas, et ta progression reste sur cet appareil.",
     "start": "Commencer par la leçon 1",
     "continue": "Continuer : {{title}}",
-    "openCourse": "Voir toutes les leçons"
+    "openCourse": "Voir toutes les leçons",
+    "about": {
+      "audienceTitle": "Pour qui",
+      "audienceText": "Pour les débutants sans expérience qui veulent comprendre comment fonctionne la programmation. Il te suffit d'un navigateur.",
+      "expectTitle": "À quoi t'attendre",
+      "expectText": "Des leçons courtes, un petit exercice après chacune et une vérification immédiate. Sans installation ni compte, et après ta première visite, ça fonctionne aussi hors ligne.",
+      "achieveTitle": "Ce que tu vas accomplir",
+      "achieveText": "Tu écriras tes propres petits programmes, et tu sauras lire et corriger leurs erreurs toi-même. Chaque leçon ajoute une nouvelle étape à ce que tu sais déjà faire."
+    },
+    "contentsTitle": "Le contenu du cours",
+    "contentsIntro_one": "Le cours compte {{count}} leçon dans {{modules}} modules. Tu peux commencer par n'importe quelle leçon, mais le mieux est de les suivre dans l'ordre.",
+    "contentsIntro_many": "Le cours compte {{count}} leçons dans {{modules}} modules. Tu peux commencer par n'importe quelle leçon, mais le mieux est de les suivre dans l'ordre.",
+    "contentsIntro_other": "Le cours compte {{count}} leçons dans {{modules}} modules. Tu peux commencer par n'importe quelle leçon, mais le mieux est de les suivre dans l'ordre.",
+    "moduleLessons_one": "{{count}} leçon",
+    "moduleLessons_many": "{{count}} leçons",
+    "moduleLessons_other": "{{count}} leçons"
   },
   "lesson": {
     "loading": "Chargement de la leçon…",

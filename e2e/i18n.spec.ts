@@ -106,7 +106,7 @@ test.describe("first visit with a French browser (fr-CA)", () => {
   test("opens in French", async ({ page }) => {
     await page.goto("./");
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Apprends Python pas à pas");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bienvenue dans Py-TrainR");
     await waitForPython(page);
     await expect(page.getByTestId("python-status")).toContainText("Python est prêt");
   });
@@ -118,7 +118,7 @@ test.describe("first visit with a German browser (de-DE)", () => {
   test("opens in English", async ({ page }) => {
     await page.goto("./");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Learn Python step by step");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome to Py-TrainR");
   });
 });
 
