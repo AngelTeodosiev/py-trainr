@@ -1,0 +1,25 @@
+{
+  "id": "04-conditions-loops/06-errors",
+  "concept": "reading and fixing a missing colon and an IndentationError",
+  "starterCode": "points = int(input())\n\nif points >= 50\n    print(\"Passed\")\nelse:\nprint(\"Failed\")\n\nprint(f\"Points: {points}\")\n",
+  "stdin": "75\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "75\n", "expected": "Passed\nPoints: 75\n" },
+      { "stdin": "30\n", "expected": "Failed\nPoints: 30\n" },
+      { "stdin": "50\n", "expected": "Passed\nPoints: 50\n", "hidden": true },
+      { "stdin": "49\n", "expected": "Failed\nPoints: 49\n", "hidden": true },
+      { "stdin": "0\n", "expected": "Failed\nPoints: 0\n", "hidden": true }
+    ]
+  },
+  "solution": "points = int(input())\n\nif points >= 50:\n    print(\"Passed\")\nelse:\n    print(\"Failed\")\n\nprint(f\"Points: {points}\")\n",
+  "mistakes": [
+    "# if total > 100       -> SyntaxError: expected ':'\n# if total > 100:\n# print(\"Big order\")   -> IndentationError: expected an indented block\ntotal = 120\nif total > 100:\n    print(\"Big order\")\n",
+    "points = int(input())\n\nif points >= 50:\n    print(\"Passed\")\nelse:\nprint(\"Failed\")\n\nprint(f\"Points: {points}\")\n",
+    "points = int(input())\n\nif points >= 50\n    print(\"Passed\")\nelse:\n    print(\"Failed\")\n\nprint(f\"Points: {points}\")\n",
+    "points = int(input())\n\nif points >= 50:\n    print(\"Passed\")\nelse:\n    print(\"Failed\")\n    print(f\"Points: {points}\")\n",
+    "points = int(input())\n\nif points > 50:\n    print(\"Passed\")\nelse:\n    print(\"Failed\")\n\nprint(f\"Points: {points}\")\n",
+    "print(\"Passed\")\nprint(\"Points: 75\")\n"
+  ]
+}

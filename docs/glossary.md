@@ -92,6 +92,11 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | метод | method | méthode | |
 | главни / малки букви | uppercase / lowercase | majuscules / minuscules | |
 | `IndexError` | index error | erreur d'index | error name stays in English in code format |
+| блок (код) | block | bloc | the indented lines under `if`, `else`, `elif` |
+| двоеточие | colon | deux-points | |
+| иначе (`else`), иначе ако (`elif`) | else, else if | sinon, sinon si | keywords stay in code |
+| вложено условие | nested condition | condition imbriquée | |
+| `IndentationError` | indentation error | erreur d'indentation | error name stays in English in code format |
 
 ## Interface terms
 
