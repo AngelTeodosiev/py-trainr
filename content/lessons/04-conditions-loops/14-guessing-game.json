@@ -1,0 +1,33 @@
+{
+  "id": "04-conditions-loops/14-guessing-game",
+  "concept": "combining while True, break, a counter and elif",
+  "starterCode": "secret = 7\n\n# Read guesses until one is right: print Too low or Too high,\n# then Correct! with the number of attempts\n",
+  "stdin": "3\n9\n7\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "3\n9\n7\n", "expected": "Too low\nToo high\nCorrect! Attempts: 3\n" },
+      { "stdin": "7\n", "expected": "Correct! Attempts: 1\n" },
+      {
+        "stdin": "1\n2\n10\n8\n7\n",
+        "expected": "Too low\nToo low\nToo high\nToo high\nCorrect! Attempts: 5\n",
+        "hidden": true
+      },
+      { "stdin": "7\n3\n", "expected": "Correct! Attempts: 1\n", "hidden": true },
+      {
+        "stdin": "8\n6\n7\n",
+        "expected": "Too high\nToo low\nCorrect! Attempts: 3\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "secret = 7\nattempts = 0\nwhile True:\n    guess = int(input())\n    attempts += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(f\"Correct! Attempts: {attempts}\")\n        break\n",
+  "mistakes": [
+    "level = 0\nsteps = 0\nwhile level < 10:\n    level += 3\n    steps += 1\nprint(f\"Level {level} after {steps} steps\")\n",
+    "secret = 7\nattempts = 0\nwhile True:\n    guess = int(input())\n    attempts += 1\n    if guess < secret:\n        print(\"Too high\")\n    elif guess > secret:\n        print(\"Too low\")\n    else:\n        print(f\"Correct! Attempts: {attempts}\")\n        break\n",
+    "secret = 7\nattempts = 1\nwhile True:\n    guess = int(input())\n    attempts += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(f\"Correct! Attempts: {attempts}\")\n        break\n",
+    "secret = 7\nattempts = 0\nwhile True:\n    guess = int(input())\n    attempts += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(f\"Correct! Attempts: {attempts}\")\n",
+    "secret = 7\nwhile True:\n    attempts = 0\n    guess = int(input())\n    attempts += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(f\"Correct! Attempts: {attempts}\")\n        break\n",
+    "print(\"Too low\")\nprint(\"Too high\")\nprint(\"Correct! Attempts: 3\")\n"
+  ]
+}

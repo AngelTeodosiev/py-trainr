@@ -60,7 +60,10 @@
         "04-conditions-loops/09-for-string",
         "04-conditions-loops/10-while",
         "04-conditions-loops/11-break",
-        "04-conditions-loops/12-continue"
+        "04-conditions-loops/12-continue",
+        "04-conditions-loops/13-fizzbuzz",
+        "04-conditions-loops/14-guessing-game",
+        "04-conditions-loops/15-digit-sum"
       ]
     }
   ]
