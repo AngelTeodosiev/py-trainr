@@ -79,6 +79,18 @@
         "05-lists-dicts/08-dict-counting",
         "05-lists-dicts/09-sets"
       ]
+    },
+    {
+      "id": "06-functions",
+      "lessons": [
+        "06-functions/01-def",
+        "06-functions/02-parameters",
+        "06-functions/03-return",
+        "06-functions/04-defaults",
+        "06-functions/05-two-values",
+        "06-functions/06-scope",
+        "06-functions/07-count-words"
+      ]
     }
   ]
 }

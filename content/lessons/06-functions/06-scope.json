@@ -1,0 +1,23 @@
+{
+  "id": "06-functions/06-scope",
+  "concept": "local variables and why a function keeps its own counter",
+  "starterCode": "count = 0\n\n\ndef count_long(words):\n    for word in words:\n        if len(word) > 5:\n            count += 1\n    return count\n",
+  "check": {
+    "type": "function",
+    "name": "count_long",
+    "cases": [
+      { "args": [["apple", "banana", "kiwi", "cherry"]], "expected": 2 },
+      { "args": [["Python", "is", "wonderful"]], "expected": 2 },
+      { "args": [[]], "expected": 0, "hidden": true },
+      { "args": [["tomato", "potato", "onion", "carrots"]], "expected": 3, "hidden": true }
+    ]
+  },
+  "solution": "def count_long(words):\n    count = 0\n    for word in words:\n        if len(word) > 5:\n            count += 1\n    return count\n",
+  "mistakes": [
+    "message = \"outside\"\n\n\ndef show():\n    message = \"inside\"\n    print(message)\n\n\nshow()\nprint(message)\n",
+    "count = 0\n\n\ndef count_long(words):\n    global count\n    for word in words:\n        if len(word) > 5:\n            count += 1\n    return count\n",
+    "def count_long(words):\n    for word in words:\n        count = 0\n        if len(word) > 5:\n            count += 1\n    return count\n",
+    "def count_long(words):\n    count = 0\n    for word in words:\n        if len(word) >= 5:\n            count += 1\n    return count\n",
+    "def count_long(words):\n    count = 0\n    for word in words:\n        if len(word) > 5:\n            count += 1\n        return count\n"
+  ]
+}

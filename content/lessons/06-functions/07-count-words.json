@@ -1,0 +1,32 @@
+{
+  "id": "06-functions/07-count-words",
+  "concept": "a function that builds and returns a dictionary",
+  "starterCode": "def count_words(text):\n    pass\n",
+  "check": {
+    "type": "function",
+    "name": "count_words",
+    "cases": [
+      { "args": ["the cat and the hat"], "expected": { "the": 2, "cat": 1, "and": 1, "hat": 1 } },
+      { "args": ["Hi hi HI"], "expected": { "hi": 3 } },
+      { "args": [""], "expected": {}, "hidden": true },
+      {
+        "args": ["One two  three TWO one one"],
+        "expected": {
+          "one": 3,
+          "two": 2,
+          "three": 1
+        },
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "def count_words(text):\n    counts = {}\n    for word in text.lower().split():\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n    return counts\n",
+  "mistakes": [
+    "def long_words(text):\n    result = []\n    for word in text.split():\n        if len(word) > 4:\n            result.append(word)\n    return result\n\n\nprint(long_words(\"we love short and longer words\"))\n",
+    "def count_words(text):\n    counts = {}\n    for word in text.split():\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n    return counts\n",
+    "def count_words(text):\n    counts = {}\n    for word in text.lower():\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n    return counts\n",
+    "def count_words(text):\n    counts = {}\n    for word in text.lower().split():\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n        return counts\n",
+    "def count_words(text):\n    for word in text.lower().split():\n        counts = {}\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n    return counts\n",
+    "def count_words(text):\n    counts = {}\n    for word in text.lower().split():\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n    print(counts)\n"
+  ]
+}
