@@ -7,7 +7,8 @@
 
   The light theme is the default. The dark theme applies with data-theme="dark" on <html>, or with a
   dark system setting until the app has chosen a theme (data-theme is set before the first render).
-  Keep the two dark blocks identical; the contrast test checks that too.
+  Keep the two dark blocks identical; the contrast test checks that too. The dark theme uses neutral
+  near-black grays for the background and surfaces; the brand colors stay as accents.
 */
 :root {
   /* Brand (from the logo) */
@@ -69,14 +70,14 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #001b3d;
-  --color-surface: #0a2a55;
-  --color-surface-muted: #05214a;
-  --color-text: #f2f5fa;
+  --color-bg: #1a1a1a;
+  --color-surface: #262626;
+  --color-surface-muted: #202020;
+  --color-text: #f2f2f2;
   --color-heading: #ffffff;
-  --color-text-muted: #b4c2d8;
-  --color-border: #8193b2;
-  --color-divider: #23426e;
+  --color-text-muted: #bdbdbd;
+  --color-border: #8c8c8c;
+  --color-divider: #3a3a3a;
   --color-link: #7cc0ff;
   --color-accent: #0070d6;
   --color-on-accent: #ffffff;
@@ -105,14 +106,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --color-bg: #001b3d;
-    --color-surface: #0a2a55;
-    --color-surface-muted: #05214a;
-    --color-text: #f2f5fa;
+    --color-bg: #1a1a1a;
+    --color-surface: #262626;
+    --color-surface-muted: #202020;
+    --color-text: #f2f2f2;
     --color-heading: #ffffff;
-    --color-text-muted: #b4c2d8;
-    --color-border: #8193b2;
-    --color-divider: #23426e;
+    --color-text-muted: #bdbdbd;
+    --color-border: #8c8c8c;
+    --color-divider: #3a3a3a;
     --color-link: #7cc0ff;
     --color-accent: #0070d6;
     --color-on-accent: #ffffff;

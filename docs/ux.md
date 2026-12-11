@@ -100,37 +100,39 @@ white.
   darker shade of it, `--color-accent` `#0070D6` (4.90:1). Brand blue itself marks the current editor line
   (a 3 px bar and a light tint, never behind text alone).
 - Primary (Check, Continue) is navy-700 with white text in light, gold with navy text in dark.
+- The dark theme uses neutral near-black grays for the page and surfaces (`#1a1a1a`, `#262626`); navy,
+  gold and blue stay as brand accents.
 - Status is never shown by color alone: ✓ / ✗ and a text, plus a robot face (§7a).
 
 Ratios: the lowest of the token on `--color-bg`, `--color-surface` and `--color-surface-muted`.
 
 | Token | Role | Light | min ratio | Dark | min ratio | Needs |
 |---|---|---|---|---|---|---|
-| `--color-bg` | Page background | `#f4f6fa` | — | `#001b3d` | — | — |
-| `--color-surface` | Cards, app bar, editor | `#ffffff` | — | `#0a2a55` | — | — |
-| `--color-surface-muted` | Example, gutters, inline code | `#e9eef5` | — | `#05214a` | — | — |
-| `--color-text` | Body text | `#0f1e36` | 14.30 | `#f2f5fa` | 13.03 | 4.5:1 |
-| `--color-heading` | Headings | `#002e7e` | 10.65 | `#ffffff` | 14.23 | 4.5:1 |
-| `--color-text-muted` | Secondary text | `#46536b` | 6.65 | `#b4c2d8` | 7.90 | 4.5:1 |
-| `--color-link` | Links, link buttons | `#005bb5` | 5.69 | `#7cc0ff` | 7.35 | 4.5:1 |
-| `--color-success` | Success text | `#146c2e` | 5.60 | `#7ee29a` | 8.97 | 4.5:1 |
-| `--color-error` | Error text | `#b3261e` | 5.61 | `#ff9b91` | 7.02 | 4.5:1 |
-| `--color-border` | Input and button borders | `#75839b` | 3.29 | `#8193b2` | 4.58 | 3:1 |
-| `--color-focus` | Focus ring | `#002e7e` | 10.65 | `#fdcc02` | 9.36 | 3:1 |
-| `--code-text` | Code text | `#0f1e36` | 14.30 | `#e8eef6` | 12.20 | 4.5:1 |
-| `--code-keyword` | Code: keywords, True/False/None | `#7a2aa8` | 6.61 | `#dcaaff` | 7.62 | 4.5:1 |
-| `--code-string` | Code: strings | `#0b6b3a` | 5.67 | `#8ee3a5` | 9.27 | 4.5:1 |
-| `--code-comment` | Code: comments | `#545f73` | 5.52 | `#a3b0c4` | 6.48 | 4.5:1 |
-| `--code-number` | Code: numbers | `#005bb5` | 5.69 | `#8ccaff` | 8.14 | 4.5:1 |
-| `--code-function` | Code: function and class names | `#8a4500` | 6.14 | `#ffcf70` | 9.77 | 4.5:1 |
-| `--code-punctuation` | Code: punctuation | `#3a475e` | 8.03 | `#c5d0df` | 9.13 | 4.5:1 |
+| `--color-bg` | Page background | `#f4f6fa` | — | `#1a1a1a` | — | — |
+| `--color-surface` | Cards, app bar, editor | `#ffffff` | — | `#262626` | — | — |
+| `--color-surface-muted` | Example, gutters, inline code | `#e9eef5` | — | `#202020` | — | — |
+| `--color-text` | Body text | `#0f1e36` | 14.30 | `#f2f2f2` | 13.52 | 4.5:1 |
+| `--color-heading` | Headings | `#002e7e` | 10.65 | `#ffffff` | 15.13 | 4.5:1 |
+| `--color-text-muted` | Secondary text | `#46536b` | 6.65 | `#bdbdbd` | 8.06 | 4.5:1 |
+| `--color-link` | Links, link buttons | `#005bb5` | 5.69 | `#7cc0ff` | 7.81 | 4.5:1 |
+| `--color-success` | Success text | `#146c2e` | 5.60 | `#7ee29a` | 9.54 | 4.5:1 |
+| `--color-error` | Error text | `#b3261e` | 5.61 | `#ff9b91` | 7.46 | 4.5:1 |
+| `--color-border` | Input and button borders | `#75839b` | 3.29 | `#8c8c8c` | 4.50 | 3:1 |
+| `--color-focus` | Focus ring | `#002e7e` | 10.65 | `#fdcc02` | 9.96 | 3:1 |
+| `--code-text` | Code text | `#0f1e36` | 14.30 | `#e8eef6` | 12.97 | 4.5:1 |
+| `--code-keyword` | Code: keywords, True/False/None | `#7a2aa8` | 6.61 | `#dcaaff` | 8.10 | 4.5:1 |
+| `--code-string` | Code: strings | `#0b6b3a` | 5.67 | `#8ee3a5` | 9.86 | 4.5:1 |
+| `--code-comment` | Code: comments | `#545f73` | 5.52 | `#a3b0c4` | 6.89 | 4.5:1 |
+| `--code-number` | Code: numbers | `#005bb5` | 5.69 | `#8ccaff` | 8.65 | 4.5:1 |
+| `--code-function` | Code: function and class names | `#8a4500` | 6.14 | `#ffcf70` | 10.39 | 4.5:1 |
+| `--code-punctuation` | Code: punctuation | `#3a475e` | 8.03 | `#c5d0df` | 9.70 | 4.5:1 |
 
 | Pair (text on fill) | Use | Light | Dark | Needs |
 |---|---|---|---|---|
 | `--color-on-accent` on `--color-accent` | Run button | `#ffffff` on `#0070d6`: 4.90 | `#ffffff` on `#0070d6`: 4.90 | 4.5:1 |
 | `--color-on-primary` on `--color-primary` | Check button, Continue | `#ffffff` on `#002e7e`: 12.41 | `#001b3d` on `#fdcc02`: 11.28 | 4.5:1 |
 | `--color-on-gold` on `--color-gold` | Selected tab, language, current lesson | `#002e7e` on `#fdcc02`: 8.16 | `#001b3d` on `#fdcc02`: 11.28 | 4.5:1 |
-| `--color-text` on `--color-info-bg` | Info message, update banner | `#0f1e36` on `#fff3c4`: 14.98 | `#f2f5fa` on `#3a3205`: 11.73 | 4.5:1 |
+| `--color-text` on `--color-info-bg` | Info message, update banner | `#0f1e36` on `#fff3c4`: 14.98 | `#f2f2f2` on `#3a3205`: 11.45 | 4.5:1 |
 | `--color-success` on `--color-success-bg` | Success message | `#146c2e` on `#e2f3e7`: 5.66 | `#7ee29a` on `#0d3a22`: 8.04 | 4.5:1 |
 | `--color-error` on `--color-error-bg` | Error message | `#b3261e` on `#fbe5e3`: 5.42 | `#ff9b91` on `#4a1518`: 7.33 | 4.5:1 |
 | `--color-on-badge` on `--color-badge` | Offline badge | `#ffffff` on `#46536b`: 7.75 | `#001b3d` on `#b4c2d8`: 9.52 | 4.5:1 |
