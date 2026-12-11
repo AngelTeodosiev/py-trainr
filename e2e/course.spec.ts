@@ -230,3 +230,21 @@ for (const fixture of fixtures) {
     await checkAndWait(page, "passed");
   });
 }
+
+test("home lists every module with its lesson count from course.json and links to its first lesson", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const modules = page.getByTestId("home-module");
+  await expect(modules).toHaveCount(course.modules.length);
+  for (const [index, module] of course.modules.entries()) {
+    await expect(modules.nth(index).getByTestId("home-module-count")).toContainText(
+      String(module.lessons.length),
+    );
+  }
+  await expect(page.getByTestId("home-lesson-total")).toContainText(String(LESSONS.length));
+
+  const last = course.modules.length - 1;
+  await modules.nth(last).getByRole("link").click();
+  await expect(page).toHaveURL(new RegExp(`#/lesson/${course.modules[last]?.lessons[0] ?? ""}$`));
+});

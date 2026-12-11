@@ -229,8 +229,26 @@ textarea,
 .home {
   display: flex;
   flex-direction: column;
+  gap: var(--space-6);
+}
+
+.home-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.home-welcome {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
+}
+
+.home-welcome p {
+  margin: 0;
 }
 
 .home-logo {
@@ -240,14 +258,45 @@ textarea,
 }
 
 .home h1 {
-  margin: var(--space-2) 0 0;
+  margin: 0;
   font-size: var(--text-xl);
+}
+
+.home h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
 }
 
 .home-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+/* One column on a phone, two or three side by side when there is room. */
+.home-about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4);
+}
+
+.home-card {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+}
+
+.home-card p,
+.home-contents p {
+  margin: 0;
+}
+
+.home-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-6);
 }
 
 /* Drawer */

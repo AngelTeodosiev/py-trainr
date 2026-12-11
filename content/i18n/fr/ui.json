@@ -9,7 +9,6 @@
     "loading": "Préparation de Python…",
     "restarting": "Redémarrage de Python…",
     "ready": "Python est prêt",
-    "readyIn": "Python est prêt (chargé en {{seconds, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s)",
     "failed": "Python n'a pas pu démarrer. Vérifie ta connexion et réessaie."
   },
   "nav": {

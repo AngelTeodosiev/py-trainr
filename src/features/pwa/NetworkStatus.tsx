@@ -2,7 +2,10 @@ import { useTranslation } from "react-i18next";
 import { RobotFace } from "../mascot/RobotFace";
 import { pwaStore, usePwa } from "./pwaState";
 
-/** "Offline" badge without network; "Ready offline" once the app and Python are cached. */
+/**
+ * "Offline" badge without network. Once the app and Python are cached, "Ready offline" is kept for
+ * screen readers only: the home page already says the app works offline after the first visit.
+ */
 export function NetworkStatus() {
   const { t } = useTranslation();
   const state = usePwa();
@@ -17,8 +20,8 @@ export function NetworkStatus() {
   }
   if (!readyOffline) return null;
   return (
-    <p className="network-status network-status--ready" data-testid="ready-offline">
-      <span aria-hidden="true">✓</span> {t("pwa.readyOffline")}
+    <p className="network-status network-status--ready sr-only" data-testid="ready-offline">
+      {t("pwa.readyOffline")}
     </p>
   );
 }

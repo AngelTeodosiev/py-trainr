@@ -30,7 +30,7 @@ test("after one visit, a lesson opens, runs and is checked offline", async ({
   test.skip(browserName === "webkit", "No service workers in Playwright WebKit");
 
   await openLesson(page, "01-first-steps/01-hello");
-  await expect(page.getByTestId("ready-offline")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("ready-offline")).toBeAttached({ timeout: 60_000 });
 
   await context.setOffline(true);
   await page.reload();

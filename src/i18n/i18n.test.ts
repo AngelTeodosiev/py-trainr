@@ -49,14 +49,14 @@ describe("interpolation and plurals", () => {
       failedTwo: "2 of 3 tests failed.",
       position: "Module 1: First steps · Lesson 2 of 6",
       progress: "3 / 12",
-      ready: "Python ready (loaded in 4.9 s)",
+      ready: "Python ready",
     },
     bg: {
       failedOne: "1 от 3 теста не мина.",
       failedTwo: "2 от 3 теста не минаха.",
       position: "Модул 1: First steps · Урок 2 от 6",
       progress: "3 / 12",
-      ready: "Python е готов (зареден за 4,9 s)",
+      ready: "Python е готов",
     },
     fr: {
       failedOne: "1 test sur 3 a échoué.",
@@ -64,7 +64,7 @@ describe("interpolation and plurals", () => {
       // OQLF: a non-breaking space before the colon.
       position: `Module 1${String.fromCharCode(0xa0)}: First steps · Leçon 2 sur 6`,
       progress: "3 / 12",
-      ready: "Python est prêt (chargé en 4,9 s)",
+      ready: "Python est prêt",
     },
   };
 
@@ -76,7 +76,7 @@ describe("interpolation and plurals", () => {
       t("nav.lessonPosition", { module: 1, moduleTitle: "First steps", lesson: 2, total: 6 }),
     ).toBe(expected.position);
     expect(t("nav.moduleProgress", { solved: 3, total: 12 })).toBe(expected.progress);
-    expect(t("status.readyIn", { seconds: 4.9 })).toBe(expected.ready);
+    expect(t("status.ready")).toBe(expected.ready);
   });
 
   it("falls back to English for a missing key", () => {
