@@ -1,0 +1,23 @@
+{
+  "id": "05-lists-dicts/04-for-list",
+  "concept": "for over a list, with a running total and a counter",
+  "starterCode": "prices = input().split()\n\n# Add up the prices and count the ones that are 10 € or more\n",
+  "stdin": "4 12 7 18\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "4 12 7 18\n", "expected": "Total: 41 €\nExpensive: 2\n" },
+      { "stdin": "10\n", "expected": "Total: 10 €\nExpensive: 1\n" },
+      { "stdin": "3 5 9\n", "expected": "Total: 17 €\nExpensive: 0\n", "hidden": true },
+      { "stdin": "25 10 9 11 1\n", "expected": "Total: 56 €\nExpensive: 3\n", "hidden": true }
+    ]
+  },
+  "solution": "prices = input().split()\ntotal = 0\nexpensive = 0\nfor price in prices:\n    value = int(price)\n    total += value\n    if value >= 10:\n        expensive += 1\nprint(f\"Total: {total} €\")\nprint(f\"Expensive: {expensive}\")\n",
+  "mistakes": [
+    "distances = [3, 8, 5]\nfor km in distances:\n    print(km * 1000)\n",
+    "prices = input().split()\ntotal = 0\nexpensive = 0\nfor price in prices:\n    value = price\n    total += value\n    if value >= 10:\n        expensive += 1\nprint(f\"Total: {total} €\")\nprint(f\"Expensive: {expensive}\")\n",
+    "prices = input().split()\ntotal = 0\nexpensive = 0\nfor price in prices:\n    value = int(price)\n    total += value\n    if value > 10:\n        expensive += 1\nprint(f\"Total: {total} €\")\nprint(f\"Expensive: {expensive}\")\n",
+    "prices = input().split()\nexpensive = 0\nfor price in prices:\n    total = 0\n    value = int(price)\n    total += value\n    if value >= 10:\n        expensive += 1\nprint(f\"Total: {total} €\")\nprint(f\"Expensive: {expensive}\")\n",
+    "print(\"Total: 41 €\")\nprint(\"Expensive: 2\")\n"
+  ]
+}

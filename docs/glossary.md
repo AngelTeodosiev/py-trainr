@@ -103,6 +103,18 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | безкраен цикъл | infinite loop | boucle infinie | |
 | горна граница (на `range`) | upper bound, stop value | borne supérieure | not included in `range` |
 | гласна (буква) | vowel | voyelle | |
+| списък (`list`) | list | liste | |
+| елемент (на списък) | item, element | élément | |
+| празен списък | empty list | liste vide | `[]` |
+| добавям (`.append()`) | append, add | ajouter | |
+| разделям (текст, `.split()`) | split | découper | |
+| вградена функция | built-in function | fonction intégrée | `min()`, `max()`, `sum()`, `sorted()` |
+| подреждам, подреден | sort, sorted | trier, trié | |
+| речник (`dict`) | dictionary | dictionnaire | |
+| ключ / стойност (в речник) | key / value | clé / valeur | |
+| `KeyError` | key error | erreur de clé | error name stays in English in code format |
+| множество (`set`) | set | ensemble | |
+| повторение (на стойност), дубликат | duplicate | doublon | not the loop sense of *повторение* |
 
 ## Interface terms
 

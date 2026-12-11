@@ -1,0 +1,28 @@
+{
+  "id": "05-lists-dicts/07-dict-counting",
+  "concept": "adding and updating keys, and a for loop over a dictionary",
+  "starterCode": "votes = input().split()\ncounts = {}\n\n# Count the votes for each color, then print every color with its count\n",
+  "stdin": "red blue red green red blue\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "red blue red green red blue\n", "expected": "red: 3\nblue: 2\ngreen: 1\n" },
+      { "stdin": "yellow\n", "expected": "yellow: 1\n" },
+      { "stdin": "green green green green\n", "expected": "green: 4\n", "hidden": true },
+      {
+        "stdin": "blue red blue white red blue\n",
+        "expected": "blue: 3\nred: 2\nwhite: 1\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "votes = input().split()\ncounts = {}\nfor vote in votes:\n    if vote in counts:\n        counts[vote] += 1\n    else:\n        counts[vote] = 1\nfor color in counts:\n    print(f\"{color}: {counts[color]}\")\n",
+  "mistakes": [
+    "stock = {\"pens\": 10}\nstock[\"pens\"] = stock[\"pens\"] - 3\nstock[\"clips\"] = 50\nfor name in stock:\n    print(name, stock[name])\n",
+    "votes = input().split()\ncounts = {}\nfor vote in votes:\n    counts[vote] += 1\nfor color in counts:\n    print(f\"{color}: {counts[color]}\")\n",
+    "votes = input().split()\ncounts = {}\nfor vote in votes:\n    counts[vote] = 1\nfor color in counts:\n    print(f\"{color}: {counts[color]}\")\n",
+    "votes = input().split()\nfor vote in votes:\n    counts = {}\n    if vote in counts:\n        counts[vote] += 1\n    else:\n        counts[vote] = 1\nfor color in counts:\n    print(f\"{color}: {counts[color]}\")\n",
+    "votes = input().split()\ncounts = {}\nfor vote in votes:\n    if vote in counts:\n        counts[vote] += 1\n    else:\n        counts[vote] = 1\nprint(counts)\n",
+    "print(\"red: 3\")\nprint(\"blue: 2\")\nprint(\"green: 1\")\n"
+  ]
+}

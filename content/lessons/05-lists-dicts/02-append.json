@@ -1,0 +1,27 @@
+{
+  "id": "05-lists-dicts/02-append",
+  "concept": "an empty list and .append() inside a loop",
+  "starterCode": "guests = []\n\n# Read names until an empty line, add each one to the list,\n# then print the list and the number of guests\n",
+  "stdin": "Ana\nIvo\nMila\n\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "Ana\nIvo\nMila\n\n", "expected": "['Ana', 'Ivo', 'Mila']\nGuests: 3\n" },
+      { "stdin": "Petar\n\n", "expected": "['Petar']\nGuests: 1\n" },
+      { "stdin": "\n", "expected": "[]\nGuests: 0\n", "hidden": true },
+      {
+        "stdin": "Zoya\nBoris\nNina\nDimo\n\n",
+        "expected": "['Zoya', 'Boris', 'Nina', 'Dimo']\nGuests: 4\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "guests = []\nwhile True:\n    name = input()\n    if name == \"\":\n        break\n    guests.append(name)\nprint(guests)\nprint(f\"Guests: {len(guests)}\")\n",
+  "mistakes": [
+    "scores = []\nscores.append(12)\nscores.append(7)\nprint(scores)\nprint(len(scores))\n",
+    "while True:\n    guests = []\n    name = input()\n    if name == \"\":\n        break\n    guests.append(name)\nprint(guests)\nprint(f\"Guests: {len(guests)}\")\n",
+    "guests = []\nwhile True:\n    name = input()\n    guests.append(name)\n    if name == \"\":\n        break\nprint(guests)\nprint(f\"Guests: {len(guests)}\")\n",
+    "guests = []\nwhile True:\n    name = input()\n    if name == \"\":\n        break\n    guests = guests.append(name)\nprint(guests)\nprint(f\"Guests: {len(guests)}\")\n",
+    "print(['Ana', 'Ivo', 'Mila'])\nprint(\"Guests: 3\")\n"
+  ]
+}
