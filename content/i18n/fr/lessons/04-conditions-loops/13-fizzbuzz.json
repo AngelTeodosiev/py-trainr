@@ -1,0 +1,15 @@
+{
+  "title": "Exercice : Fizz et Buzz",
+  "theory": "Il n'y a pas de nouvelle notion ici : l'exercice combine une boucle, des conditions et le reste d'une division. Pour ce genre d'exercice, réfléchis d'abord aux cas possibles et à l'ordre dans lequel les vérifier. Quand un nombre peut tomber dans plusieurs cas, le plus étroit doit venir en premier, comme dans la leçon sur `elif`. Écris la solution par petites étapes et lance le code avec **Exécuter** après chacune.",
+  "example": {
+    "code": "for i in range(1, 5):\n    if i % 2 == 0:\n        print(f\"{i} even\")\n    else:\n        print(f\"{i} odd\")",
+    "explanation": "La boucle parcourt les nombres de 1 à 4, et `if` et `else` décident quel mot accompagne chacun. C'est ainsi qu'une boucle et une condition travaillent ensemble : la condition est vérifiée de nouveau à chaque itération."
+  },
+  "task": "Le programme lit un nombre entier `n` (au moins 1). Pour chaque nombre de 1 à `n`, affiche sur sa propre ligne :\n\n- `FizzBuzz` s'il est divisible à la fois par 3 et par 5;\n- `Fizz` s'il est divisible seulement par 3;\n- `Buzz` s'il est divisible seulement par 5;\n- le nombre lui-même dans tous les autres cas.\n\nPour `5` :\n\n```\n1\n2\nFizz\n4\nBuzz\n```",
+  "hints": [
+    "15 est divisible à la fois par 3 et par 5. Si tu vérifies d'abord seulement 3, qu'affichera le programme pour 15?",
+    "Dans `for i in range(1, n + 1):`, commence par `if i % 3 == 0 and i % 5 == 0:`, puis un `elif` pour 3, un `elif` pour 5 et un `else` pour le nombre lui-même."
+  ],
+  "solutionExplanation": "La double condition vient en premier, donc 15 obtient `FizzBuzz` et pas seulement `Fizz`. La chaîne de `elif` garantit qu'une seule ligne s'affiche pour chaque nombre.",
+  "whyItMatters": "FizzBuzz est un exercice connu des entrevues d'embauche : il montre si quelqu'un sait combiner une boucle et des conditions dans le bon ordre."
+}

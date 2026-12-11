@@ -1,0 +1,15 @@
+{
+  "title": "Exercice : Devine le nombre",
+  "theory": "Cet exercice combine `while True`, `break`, un compteur et `elif`. Dans un vrai jeu, le nombre secret est aléatoire, mais ici il est fixé à `7`, pour que la vérification sache à quoi s'attendre. Le programme lit des essais jusqu'à ce que l'un d'eux soit le bon. Après chaque essai, le compteur augmente de 1, et `elif` choisit quel message afficher.",
+  "example": {
+    "code": "level = 0\nsteps = 0\nwhile level < 10:\n    level += 3\n    steps += 1\nprint(f\"Level {level} after {steps} steps\")",
+    "explanation": "La boucle augmente le niveau de 3 et compte les étapes jusqu'à ce que le niveau atteigne au moins 10. Elle s'arrête à `12` après `4` étapes, et `steps` garde le nombre de fois que le bloc s'est exécuté."
+  },
+  "task": "Le nombre secret est `7`. Le programme lit des essais, un par ligne. Après chaque essai, affiche `Too low` s'il est plus petit ou `Too high` s'il est plus grand. Quand l'essai est bon, affiche `Correct! Attempts: ...` avec le nombre d'essais et arrête-toi. Les essais après le bon ne sont pas lus.\n\nPour `3`, `9` et `7` :\n\n```\nToo low\nToo high\nCorrect! Attempts: 3\n```",
+  "hints": [
+    "Le compteur d'essais commence à 0 avant la boucle et augmente à chaque essai lu, y compris le bon.",
+    "Dans `while True:`, lis `guess = int(input())` et ajoute `attempts += 1`. Ensuite `if guess < secret:`, `elif guess > secret:` et `else:` avec l'affichage et `break`."
+  ],
+  "solutionExplanation": "`attempts` augmente juste après la lecture de l'essai, donc le bon essai est compté aussi. `break` est dans le bloc du `else`, donc la boucle s'arrête seulement quand l'essai est bon.",
+  "whyItMatters": "La logique « essaie, reçois une réponse, essaie encore » se trouve derrière les jeux, les connexions avec un nombre limité d'essais et les programmes qui redemandent tant que l'utilisateur n'a pas entré une valeur valide."
+}

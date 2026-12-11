@@ -1,0 +1,15 @@
+{
+  "title": "Task: Guess the number",
+  "theory": "This task combines `while True`, `break`, a counter and `elif`. In a real game the secret number is random, but here it is fixed at `7`, so that the check knows what to expect. The program reads guesses until one is right. After each guess the counter goes up by 1, and `elif` chooses which message to show.",
+  "example": {
+    "code": "level = 0\nsteps = 0\nwhile level < 10:\n    level += 3\n    steps += 1\nprint(f\"Level {level} after {steps} steps\")",
+    "explanation": "The loop raises the level by 3 and counts the steps until the level reaches at least 10. It stops at `12` after `4` steps, and `steps` keeps how many times the block has run."
+  },
+  "task": "The secret number is `7`. The program reads guesses, one per line. After each guess, print `Too low` if it is smaller or `Too high` if it is bigger. When the guess is right, print `Correct! Attempts: ...` with the number of attempts and stop. Guesses after the right one are not read.\n\nFor `3`, `9` and `7`:\n\n```\nToo low\nToo high\nCorrect! Attempts: 3\n```",
+  "hints": [
+    "The attempt counter starts at 0 before the loop and goes up with every guess that is read, the right one included.",
+    "In `while True:` read `guess = int(input())` and add `attempts += 1`. Then `if guess < secret:`, `elif guess > secret:` and `else:` with the print and `break`."
+  ],
+  "solutionExplanation": "`attempts` goes up right after the guess is read, so the right guess is counted too. `break` is in the `else` block, so the loop stops only when the guess is right.",
+  "whyItMatters": "The logic of \"try, get an answer, try again\" is behind games, logins with a limited number of attempts and programs that keep asking until the user enters something valid."
+}
