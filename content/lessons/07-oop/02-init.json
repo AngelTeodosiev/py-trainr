@@ -1,0 +1,47 @@
+{
+  "id": "07-oop/02-init",
+  "concept": "__init__ and attributes stored on self",
+  "starterCode": "class Book:\n    pass\n",
+  "check": {
+    "type": "class",
+    "name": "Book",
+    "cases": [
+      {
+        "init": {
+          "args": ["Dune", "Frank Herbert"]
+        },
+        "steps": [
+          { "attr": "title", "expected": "Dune" },
+          { "attr": "author", "expected": "Frank Herbert" }
+        ]
+      },
+      {
+        "init": {
+          "args": ["Under the Yoke", "Ivan Vazov"]
+        },
+        "steps": [
+          { "attr": "author", "expected": "Ivan Vazov" },
+          { "attr": "title", "expected": "Under the Yoke" }
+        ]
+      },
+      {
+        "init": {
+          "args": ["1984", "George Orwell"]
+        },
+        "steps": [
+          { "attr": "title", "expected": "1984" },
+          { "attr": "author", "expected": "George Orwell" }
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n",
+  "mistakes": [
+    "class Pet:\n    def __init__(self, name, kind):\n        self.name = name\n        self.kind = kind\n\n\nrex = Pet(\"Rex\", \"dog\")\nprint(rex.name)\nprint(rex.kind)\n",
+    "class Book:\n    def __init__(self, title, author):\n        title = title\n        author = author\n",
+    "class Book:\n    def __init__(self, title, author):\n        self.title = author\n        self.author = title\n",
+    "class Book:\n    def _init_(self, title, author):\n        self.title = title\n        self.author = author\n",
+    "class Book:\n    def __init__(title, author):\n        self.title = title\n        self.author = author\n"
+  ]
+}

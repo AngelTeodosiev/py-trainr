@@ -1,0 +1,53 @@
+{
+  "id": "07-oop/03-attributes",
+  "concept": "attributes with default values and attributes that do not come from a parameter",
+  "starterCode": "class Player:\n    def __init__(self, name):\n        self.name = name\n",
+  "check": {
+    "type": "class",
+    "name": "Player",
+    "cases": [
+      {
+        "init": {
+          "args": ["Ana"]
+        },
+        "steps": [
+          { "attr": "name", "expected": "Ana" },
+          { "attr": "lives", "expected": 3 },
+          { "attr": "score", "expected": 0 },
+          { "attr": "items", "expected": [] }
+        ]
+      },
+      {
+        "init": {
+          "args": ["Ivo", 5]
+        },
+        "steps": [
+          { "attr": "name", "expected": "Ivo" },
+          { "attr": "lives", "expected": 5 },
+          { "attr": "score", "expected": 0 }
+        ]
+      },
+      {
+        "init": {
+          "args": ["Mila"],
+          "kwargs": {
+            "lives": 1
+          }
+        },
+        "steps": [
+          { "attr": "lives", "expected": 1 },
+          { "attr": "items", "expected": [] }
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Player:\n    def __init__(self, name, lives=3):\n        self.name = name\n        self.lives = lives\n        self.score = 0\n        self.items = []\n",
+  "mistakes": [
+    "class Plant:\n    def __init__(self, name, water=2):\n        self.name = name\n        self.water = water\n        self.height = 0\n        self.notes = []\n\n\nfern = Plant(\"fern\")\nprint(fern.water, fern.height, fern.notes)\ncactus = Plant(\"cactus\", 1)\nprint(cactus.water)\n",
+    "class Player:\n    def __init__(self, name, lives):\n        self.name = name\n        self.lives = lives\n        self.score = 0\n        self.items = []\n",
+    "class Player:\n    def __init__(self, name, lives=3):\n        self.name = name\n        self.lives = 3\n        self.score = 0\n        self.items = []\n",
+    "class Player:\n    def __init__(self, name, lives=3):\n        self.name = name\n        self.lives = lives\n        self.score = 0\n        self.items = None\n",
+    "class Player:\n    def __init__(self, name, lives=3, score=0):\n        self.name = name\n        self.lives = lives\n        self.score = score\n"
+  ]
+}

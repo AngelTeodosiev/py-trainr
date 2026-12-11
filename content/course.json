@@ -91,6 +91,19 @@
         "06-functions/06-scope",
         "06-functions/07-count-words"
       ]
+    },
+    {
+      "id": "07-oop",
+      "lessons": [
+        "07-oop/01-class",
+        "07-oop/02-init",
+        "07-oop/03-attributes",
+        "07-oop/04-methods",
+        "07-oop/05-str",
+        "07-oop/06-list-of-objects",
+        "07-oop/07-inheritance",
+        "07-oop/08-cart"
+      ]
     }
   ]
 }

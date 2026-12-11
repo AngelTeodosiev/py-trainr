@@ -1,0 +1,48 @@
+{
+  "id": "07-oop/08-cart",
+  "concept": "capstone: a class with a list attribute, several methods and __str__",
+  "starterCode": "class Cart:\n    pass\n",
+  "check": {
+    "type": "class",
+    "name": "Cart",
+    "cases": [
+      {
+        "init": {},
+        "steps": [
+          { "call": "add", "args": ["bread", 2.5] },
+          { "call": "add", "args": ["milk", 1.2, 2] },
+          { "call": "count", "expected": 3 },
+          { "call": "total", "expected": 4.9 },
+          { "call": "__str__", "expected": "3 items, 4.90 €" }
+        ]
+      },
+      {
+        "init": {},
+        "steps": [
+          { "call": "count", "expected": 0 },
+          { "call": "total", "expected": 0 },
+          { "call": "__str__", "expected": "0 items, 0.00 €" }
+        ]
+      },
+      {
+        "init": {},
+        "steps": [
+          { "call": "add", "args": ["tea", 3, 4] },
+          { "call": "count", "expected": 4 },
+          { "call": "total", "expected": 12 },
+          { "call": "__str__", "expected": "4 items, 12.00 €" }
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price, quantity=1):\n        self.items.append((name, price, quantity))\n\n    def count(self):\n        total = 0\n        for name, price, quantity in self.items:\n            total += quantity\n        return total\n\n    def total(self):\n        result = 0\n        for name, price, quantity in self.items:\n            result += price * quantity\n        return result\n\n    def __str__(self):\n        return f\"{self.count()} items, {self.total():.2f} €\"\n",
+  "mistakes": [
+    "class Playlist:\n    def __init__(self, name):\n        self.name = name\n        self.songs = []\n\n    def add(self, song):\n        self.songs.append(song)\n\n    def __str__(self):\n        return f\"{self.name}: {len(self.songs)} songs\"\n\n\nmix = Playlist(\"Road trip\")\nmix.add(\"Song A\")\nmix.add(\"Song B\")\nprint(mix)\n",
+    "class Cart:\n    items = []\n\n    def add(self, name, price, quantity=1):\n        self.items.append((name, price, quantity))\n\n    def count(self):\n        total = 0\n        for name, price, quantity in self.items:\n            total += quantity\n        return total\n\n    def total(self):\n        result = 0\n        for name, price, quantity in self.items:\n            result += price * quantity\n        return result\n\n    def __str__(self):\n        return f\"{self.count()} items, {self.total():.2f} €\"\n",
+    "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price, quantity=1):\n        self.items.append((name, price, quantity))\n\n    def count(self):\n        total = 0\n        for name, price, quantity in self.items:\n            total += 1\n        return total\n\n    def total(self):\n        result = 0\n        for name, price, quantity in self.items:\n            result += price * quantity\n        return result\n\n    def __str__(self):\n        return f\"{self.count()} items, {self.total():.2f} €\"\n",
+    "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price, quantity=1):\n        self.items.append((name, price, quantity))\n\n    def count(self):\n        total = 0\n        for name, price, quantity in self.items:\n            total += quantity\n        return total\n\n    def total(self):\n        result = 0\n        for name, price, quantity in self.items:\n            result += price\n        return result\n\n    def __str__(self):\n        return f\"{self.count()} items, {self.total():.2f} €\"\n",
+    "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price, quantity=1):\n        self.items.append((name, price, quantity))\n\n    def count(self):\n        total = 0\n        for name, price, quantity in self.items:\n            total += quantity\n        return total\n\n    def total(self):\n        result = 0\n        for name, price, quantity in self.items:\n            result += price * quantity\n        return result\n\n    def __str__(self):\n        return f\"{self.count()} items, {self.total()} €\"\n",
+    "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price, quantity):\n        self.items.append((name, price, quantity))\n\n    def count(self):\n        total = 0\n        for name, price, quantity in self.items:\n            total += quantity\n        return total\n\n    def total(self):\n        result = 0\n        for name, price, quantity in self.items:\n            result += price * quantity\n        return result\n\n    def __str__(self):\n        return f\"{self.count()} items, {self.total():.2f} €\"\n"
+  ]
+}

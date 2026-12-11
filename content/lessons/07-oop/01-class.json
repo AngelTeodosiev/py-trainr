@@ -1,0 +1,34 @@
+{
+  "id": "07-oop/01-class",
+  "concept": "a class, an object and a method with self",
+  "starterCode": "# Write the class Robot here\n",
+  "check": {
+    "type": "class",
+    "name": "Robot",
+    "cases": [
+      {
+        "init": {},
+        "steps": [
+          { "call": "speak", "expected": "Beep!" },
+          { "call": "add", "args": [2, 3], "expected": 5 }
+        ]
+      },
+      {
+        "init": {},
+        "steps": [
+          { "call": "add", "args": [-1, 10], "expected": 9 },
+          { "call": "speak", "expected": "Beep!" }
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Robot:\n    def speak(self):\n        return \"Beep!\"\n\n    def add(self, a, b):\n        return a + b\n",
+  "mistakes": [
+    "class Cat:\n    def meow(self):\n        return \"Meow!\"\n\n    def times(self, n):\n        return \"Meow! \" * n\n\n\nkitty = Cat()\nprint(kitty.meow())\nprint(kitty.times(2))\n",
+    "class Robot:\n    def speak():\n        return \"Beep!\"\n\n    def add(self, a, b):\n        return a + b\n",
+    "class Robot:\n    def speak(self):\n        return \"Beep!\"\n\n    def add(a, b):\n        return a + b\n",
+    "class Robot:\n    def speak(self):\n        print(\"Beep!\")\n\n    def add(self, a, b):\n        return a + b\n",
+    "class robot:\n    def speak(self):\n        return \"Beep!\"\n\n    def add(self, a, b):\n        return a + b\n"
+  ]
+}

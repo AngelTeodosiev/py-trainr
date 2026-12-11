@@ -1,0 +1,45 @@
+{
+  "id": "07-oop/05-str",
+  "concept": "__str__ decides how print shows an object",
+  "starterCode": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n\nbread = Product(\"bread\", 2.5)\nprint(bread)\n",
+  "check": {
+    "type": "class",
+    "name": "Product",
+    "cases": [
+      {
+        "init": {
+          "args": ["bread", 2.5]
+        },
+        "steps": [{ "call": "__str__", "expected": "bread: 2.50 €" }]
+      },
+      {
+        "init": {
+          "args": ["cheese", 12]
+        },
+        "steps": [{ "call": "__str__", "expected": "cheese: 12.00 €" }]
+      },
+      {
+        "init": {
+          "args": ["tea", 3.99]
+        },
+        "steps": [{ "call": "__str__", "expected": "tea: 3.99 €" }],
+        "hidden": true
+      },
+      {
+        "init": {
+          "args": ["gum", 0.5]
+        },
+        "steps": [{ "call": "__str__", "expected": "gum: 0.50 €" }],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name}: {self.price:.2f} €\"\n",
+  "mistakes": [
+    "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\n\np = Point(3, -1)\nprint(p)\nprint(f\"Point: {p}\")\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        print(f\"{self.name}: {self.price:.2f} €\")\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.name}: {self.price} €\"\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def str(self):\n        return f\"{self.name}: {self.price:.2f} €\"\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        return f\"{name}: {price:.2f} €\"\n"
+  ]
+}

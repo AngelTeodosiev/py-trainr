@@ -1,0 +1,36 @@
+{
+  "id": "07-oop/07-inheritance",
+  "concept": "inheritance and overriding a method",
+  "starterCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def describe(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\n# Write the class Dog here\n",
+  "check": {
+    "type": "class",
+    "name": "Dog",
+    "cases": [
+      {
+        "init": {
+          "args": ["Rex"]
+        },
+        "steps": [
+          { "call": "describe", "expected": "Rex says Woof!" },
+          { "attr": "name", "expected": "Rex" }
+        ]
+      },
+      { "init": { "args": ["Sharo"] }, "steps": [{ "call": "sound", "expected": "Woof!" }] },
+      {
+        "init": {
+          "args": ["Bobby"]
+        },
+        "steps": [{ "call": "describe", "expected": "Bobby says Woof!" }],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def describe(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\nclass Dog(Animal):\n    def sound(self):\n        return \"Woof!\"\n",
+  "mistakes": [
+    "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\n    def info(self):\n        return f\"{self.wheels} wheels\"\n\n\nclass Bike(Vehicle):\n    def bell(self):\n        return \"Ring!\"\n\n\nbike = Bike(2)\nprint(bike.info())\nprint(bike.bell())\n",
+    "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def describe(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\nclass Dog:\n    def sound(self):\n        return \"Woof!\"\n",
+    "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def describe(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\nclass Dog(Animal):\n    pass\n",
+    "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def describe(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\nclass Dog(Animal):\n    def sound(self):\n        return \"woof\"\n",
+    "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n    def describe(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\nclass Dog(Animal):\n    def describe(self):\n        return \"Woof!\"\n"
+  ]
+}

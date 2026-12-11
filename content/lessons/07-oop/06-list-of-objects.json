@@ -1,0 +1,17 @@
+{
+  "id": "07-oop/06-list-of-objects",
+  "concept": "a list of objects and a loop over it",
+  "starterCode": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n\ndef names_over(products, limit):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "shop = [Product(\"bread\", 2.5), Product(\"milk\", 2), Product(\"tea\", 3.2), Product(\"salt\", 0.8)]\nassert names_over(shop, 2) == ['bread', 'tea'], 'msg.some'\nassert names_over(shop, 0.5) == ['bread', 'milk', 'tea', 'salt'], 'msg.all'\nassert names_over(shop, 10) == [], 'msg.none'\nassert names_over([], 1) == [], 'msg.empty'"
+  },
+  "solution": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n\ndef names_over(products, limit):\n    result = []\n    for product in products:\n        if product.price > limit:\n            result.append(product.name)\n    return result\n",
+  "mistakes": [
+    "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n\npets = [Pet(\"Rex\", 3), Pet(\"Tom\", 7), Pet(\"Bim\", 1)]\noldest = pets[0]\nfor pet in pets:\n    if pet.age > oldest.age:\n        oldest = pet\nprint(oldest.name)\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n\ndef names_over(products, limit):\n    result = []\n    for product in products:\n        if product.price > limit:\n            result.append(product)\n    return result\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n\ndef names_over(products, limit):\n    result = []\n    for product in products:\n        if product.price >= limit:\n            result.append(product.name)\n    return result\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n\ndef names_over(products, limit):\n    result = []\n    for product in products:\n        if product[\"price\"] > limit:\n            result.append(product.name)\n    return result\n",
+    "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n\ndef names_over(products, limit):\n    result = []\n    for product in products:\n        if product.price > limit:\n            result.append(product.name)\n        return result\n"
+  ]
+}
