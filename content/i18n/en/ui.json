@@ -9,7 +9,6 @@
     "loading": "Preparing Python…",
     "restarting": "Restarting Python…",
     "ready": "Python ready",
-    "readyIn": "Python ready (loaded in {{seconds, number(minimumFractionDigits: 1; maximumFractionDigits: 1)}} s)",
     "failed": "Python could not start. Check your connection and try again."
   },
   "nav": {
@@ -33,11 +32,24 @@
     "solved": "Solved"
   },
   "home": {
-    "title": "Learn Python step by step",
-    "intro": "Short lessons, small exercises, instant checks. Everything runs in your browser; your progress stays on this device.",
+    "title": "Welcome to Py-TrainR",
+    "intro": "A free Python trainer that runs entirely in your browser. You learn step by step, and your progress stays on this device.",
     "start": "Start with lesson 1",
     "continue": "Continue: {{title}}",
-    "openCourse": "See all lessons"
+    "openCourse": "See all lessons",
+    "about": {
+      "audienceTitle": "Who it's for",
+      "audienceText": "Complete beginners who want to understand how programming works. All you need is a browser.",
+      "expectTitle": "What to expect",
+      "expectText": "Short lessons, a small exercise after each one and an instant check. No install and no account, and after your first visit it also works offline.",
+      "achieveTitle": "What you'll achieve",
+      "achieveText": "You'll write your own small programs and read and fix their errors yourself. Each lesson adds one new step to what you can already do."
+    },
+    "contentsTitle": "What's in the course",
+    "contentsIntro_one": "The course has {{count}} lesson in {{modules}} modules. You can start with any lesson, but it's best to take them in order.",
+    "contentsIntro_other": "The course has {{count}} lessons in {{modules}} modules. You can start with any lesson, but it's best to take them in order.",
+    "moduleLessons_one": "{{count}} lesson",
+    "moduleLessons_other": "{{count}} lessons"
   },
   "lesson": {
     "loading": "Loading the lesson…",

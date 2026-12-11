@@ -3,16 +3,18 @@ import { pythonMood } from "../mascot/faces";
 import { RobotFace } from "../mascot/RobotFace";
 import { usePythonStatus } from "./pythonRunner";
 
+/**
+ * Python's state in the top bar. While Python loads, restarts or has failed, the text is shown, so
+ * a learner knows why Run waits. Once it is ready, only the robot face stays visible; the text is
+ * kept for screen readers.
+ */
 export function PythonStatus() {
   const { t } = useTranslation();
-  const { status, loadMs } = usePythonStatus();
+  const { status } = usePythonStatus();
   let text: string;
   switch (status) {
     case "ready":
-      text =
-        loadMs === undefined
-          ? t("status.ready")
-          : t("status.readyIn", { seconds: Math.round(loadMs / 100) / 10 });
+      text = t("status.ready");
       break;
     case "restarting":
       text = t("status.restarting");
@@ -31,7 +33,8 @@ export function PythonStatus() {
       data-status={status}
       data-testid="python-status"
     >
-      <RobotFace mood={pythonMood(status)} /> {text}
+      <RobotFace mood={pythonMood(status)} />{" "}
+      <span className={status === "ready" ? "sr-only" : undefined}>{text}</span>
     </p>
   );
 }

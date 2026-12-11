@@ -20,7 +20,7 @@ minimal visual noise. Color carries meaning (accent, success, error), never deco
 
 ```
 Py-TrainR
-├── Home / Continue
+├── Home: welcome, Continue, what Py-TrainR is, course contents
 ├── Course
 │   └── Module 1…7
 │       └── Lesson
@@ -40,7 +40,7 @@ Default split 42% lesson / 58% workspace, draggable divider. Narrow tablets swit
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ ☰ Module 4: Loops · Lesson 3/10  ■■■□□□□  ● Python ready  BG▾  ☾  ⇩ │
+│ ☰ Module 4: Loops · Lesson 3/10  ■■■□□□□  {-_-}           BG▾  ☾  ⇩ │
 ├───────────────────────────┬──────────────────────────────────────────┤
 │ LESSON                    │ 1  for i in range(3):                    │
 │ Theory (3–6 sentences)    │ 2      print(i)                          │
@@ -188,12 +188,12 @@ always sit next to a text that says the same thing, so screen readers read only 
 | State | Behavior |
 |---|---|
 | Python loading | Lesson and editor usable. Run shows "Preparing Python…" and runs automatically when ready |
-| Python ready | Status "Python ready" |
+| Python ready | Only the idle robot face stays in the top bar; "Python ready" is for screen readers. The text shows while Python loads, restarts or has failed |
 | Pass | All tests green with check icon and text; progress saved; Next lesson highlighted; `Ctrl/Cmd+Enter` goes next |
 | Fail | Failed tests expand with Expected / Actual and highlight whitespace or type differences |
 | 2 failed checks | Banner "Stuck? See a hint" |
 | Timeout | Message "Your code ran too long (maybe an endless loop?)"; Python restarts; code kept |
-| Offline | "Offline" badge in the top bar. "Ready offline" once the app and Python are cached |
+| Offline | "Offline" badge in the top bar. "Ready offline" (screen readers only) once the app and Python are cached |
 | New version | Banner "New version available" with **Reload**; never reloads on its own, saves first |
 
 Animations only to explain a change. With `prefers-reduced-motion: reduce` every animation and transition
