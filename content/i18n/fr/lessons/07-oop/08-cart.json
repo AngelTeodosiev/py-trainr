@@ -1,0 +1,15 @@
+{
+  "title": "Exercice : Un panier",
+  "theory": "Cet exercice rassemble presque tout sur les classes : un attribut-liste créé dans `__init__`, des méthodes qui le modifient, des méthodes qui calculent à partir de lui, et `__str__`. Les méthodes peuvent aussi appeler d'autres méthodes du même objet : `self.total()`. Il est important de créer la liste dans `__init__`. Si tu l'écris directement dans le corps de la classe, tous les paniers partageront une seule et même liste. Les éléments de la liste peuvent être des tuples, par exemple `(name, price, quantity)`, et être décompressés dans la boucle.",
+  "example": {
+    "code": "class Playlist:\n    def __init__(self, name):\n        self.name = name\n        self.songs = []\n\n    def add(self, song):\n        self.songs.append(song)\n\n    def __str__(self):\n        return f\"{self.name}: {len(self.songs)} songs\"\n\n\nmix = Playlist(\"Road trip\")\nmix.add(\"Song A\")\nmix.add(\"Song B\")\nprint(mix)",
+    "explanation": "Chaque liste de lecture a sa propre liste `songs` venant de `__init__`. `add` la remplit, et `__str__` compte combien de chansons il y a : `Road trip: 2 songs`."
+  },
+  "task": "Écris la classe `Cart` pour un panier d'achat :\n\n- un nouveau panier est vide;\n- `add(name, price, quantity)` ajoute un produit; si `quantity` manque, il vaut 1;\n- `count()` renvoie le nombre total d'articles;\n- `total()` renvoie le montant total;\n- `__str__` renvoie, par exemple, `3 items, 4.90 €`.\n\nLa vérification crée des paniers, ajoute des produits et appelle les méthodes.",
+  "hints": [
+    "Garde les produits dans une liste créée dans `__init__`. Chaque produit peut être un tuple avec le nom, le prix et la quantité.",
+    "`count` et `total` parcourent la liste avec `for name, price, quantity in self.items:` et additionnent les quantités ou `price * quantity`. `__str__` appelle les deux méthodes."
+  ],
+  "solutionExplanation": "La liste `items` est créée dans `__init__`, donc chaque panier est séparé. `count` et `total` calculent à partir d'elle à chaque appel, et `__str__` les utilise au lieu de tout recalculer.",
+  "whyItMatters": "Le panier d'une boutique en ligne est exactement ce genre de classe : il garde les produits, calcule le total et sait s'afficher. Le même modèle se trouve derrière les commandes, les factures et les entrepôts."
+}

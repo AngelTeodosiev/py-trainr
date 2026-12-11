@@ -1,0 +1,15 @@
+{
+  "title": "Inheritance",
+  "theory": "A new class can **inherit** from one that is already done: `class Bike(Vehicle):`. Then the **child** class `Bike` gets everything from the **parent** `Vehicle`: `__init__`, the attributes and the methods. You add only what is new. If you write a method in the child class with the same name as in the parent, it **overrides** it for objects of the new class. The parent's methods that call it now use the new version.",
+  "example": {
+    "code": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\n    def info(self):\n        return f\"{self.wheels} wheels\"\n\n\nclass Bike(Vehicle):\n    def bell(self):\n        return \"Ring!\"\n\n\nbike = Bike(2)\nprint(bike.info())\nprint(bike.bell())",
+    "explanation": "`Bike` has no `__init__` or `info` of its own; it takes them from `Vehicle`, so `Bike(2)` works and `info()` gives `2 wheels`. `bell()` is the new part that only `Bike` has."
+  },
+  "task": "The class `Animal` is ready. Write a class `Dog` that inherits from `Animal` and overrides the method `sound` so that it returns `Woof!`.\n\nThen `Dog(\"Rex\").describe()` returns `Rex says Woof!`, without writing `describe` and `__init__` again.",
+  "hints": [
+    "The name of the parent class goes in brackets after the name of the new one. Change only the method that has to be different.",
+    "`class Dog(Animal):`, and inside only `def sound(self):`, which returns `\"Woof!\"`."
+  ],
+  "solutionExplanation": "`Dog` takes `__init__` and `describe` from `Animal`. When `describe` calls `self.sound()`, `self` is a dog, so the new version runs and the text ends with `Woof!`.",
+  "whyItMatters": "Inheritance keeps what is shared in one place: different kinds of users, documents or buttons share common code and change only their differences."
+}

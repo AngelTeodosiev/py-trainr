@@ -1,0 +1,15 @@
+{
+  "title": "Comment un objet s'affiche : __str__",
+  "theory": "Si tu affiches un objet sans rien de plus, Python montre quelque chose comme `<__main__.Product object at 0x7f…>`. La méthode `__str__` dit de quoi l'objet doit avoir l'air sous forme de texte. Elle doit **renvoyer** une chaîne, et non l'afficher. Python l'appelle tout seul dans `print(obj)`, dans `str(obj)` et dans une f-string.",
+  "example": {
+    "code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\n\np = Point(3, -1)\nprint(p)\nprint(f\"Point: {p}\")",
+    "explanation": "`print(p)` appelle `__str__` et affiche `(3, -1)`. Le même texte entre aussi dans la f-string : `Point: (3, -1)`."
+  },
+  "task": "Ajoute une méthode `__str__` à la classe `Product`, pour qu'un produit s'affiche avec son nom, un deux-points, puis le prix avec deux chiffres après le point décimal et le signe €. Par exemple `bread: 2.50 €`.\n\nAppuie sur **Exécuter** avant et après le changement pour voir la différence. La vérification appelle `__str__` sur plusieurs produits.",
+  "hints": [
+    "`__str__` reçoit seulement `self` et renvoie une chaîne. Prends les données dans les attributs de l'objet.",
+    "`return f\"{self.name}: {self.price:.2f} €\"`."
+  ],
+  "solutionExplanation": "`__str__` renvoie le texte final, et `:.2f` affiche `2.5` sous la forme `2.50` et `12` sous la forme `12.00`. Comme la méthode renvoie au lieu d'afficher, `print(bread)` le montre exactement une fois.",
+  "whyItMatters": "Une forme texte claire rend les objets faciles à vérifier, à écrire dans un journal et à montrer à l'utilisateur."
+}

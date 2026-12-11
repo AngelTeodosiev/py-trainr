@@ -126,6 +126,16 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | разопаковам (кортеж) | unpack (a tuple) | décompresser (un tuple) | `first, last = ...` |
 | локална / глобална променлива | local / global variable | variable locale / globale | |
 | `UnboundLocalError` | unbound local error | erreur de variable locale non liée | error name stays in English in code format |
+| клас (`class`) | class | classe | |
+| обект | object | objet | one thing made from a class |
+| метод | method | méthode | a function inside a class |
+| `self` | `self` | `self` | the object itself, first parameter of a method |
+| атрибут | attribute | attribut | data stored on the object, `self.name` |
+| `__init__` | `__init__` | `__init__` | runs when an object is created; not translated |
+| `__str__` | `__str__` | `__str__` | how `print` shows an object; not translated |
+| наследявам, наследяване | inherit, inheritance | hériter, héritage | |
+| родителски / дъщерен клас | parent / child class | classe parente / classe enfant | |
+| заменям (метод) | override (a method) | redéfinir (une méthode) | |
 
 ## Interface terms
 

@@ -1,0 +1,70 @@
+{
+  "id": "07-oop/04-methods",
+  "concept": "methods that read and change the object's attributes",
+  "starterCode": "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n",
+  "check": {
+    "type": "class",
+    "name": "Account",
+    "cases": [
+      {
+        "init": {
+          "args": ["Ana"]
+        },
+        "steps": [
+          { "call": "deposit", "args": [50] },
+          { "call": "deposit", "args": [20] },
+          { "attr": "balance", "expected": 70 }
+        ]
+      },
+      {
+        "init": {
+          "args": ["Ivo"]
+        },
+        "steps": [
+          { "call": "deposit", "args": [100] },
+          { "call": "withdraw", "args": [30], "expected": true },
+          { "attr": "balance", "expected": 70 }
+        ]
+      },
+      {
+        "init": {
+          "args": ["Mila"]
+        },
+        "steps": [
+          { "call": "deposit", "args": [10] },
+          { "call": "withdraw", "args": [25], "expected": false },
+          { "attr": "balance", "expected": 10 }
+        ]
+      },
+      {
+        "init": {
+          "args": ["Dan"]
+        },
+        "steps": [
+          { "call": "deposit", "args": [40] },
+          { "call": "withdraw", "args": [40], "expected": true },
+          { "attr": "balance", "expected": 0 }
+        ],
+        "hidden": true
+      },
+      {
+        "init": {
+          "args": ["Eva"]
+        },
+        "steps": [
+          { "call": "withdraw", "args": [1], "expected": false },
+          { "attr": "balance", "expected": 0 }
+        ],
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            return False\n        self.balance -= amount\n        return True\n",
+  "mistakes": [
+    "class Lamp:\n    def __init__(self):\n        self.on = False\n\n    def switch(self):\n        self.on = not self.on\n        return self.on\n\n\nlamp = Lamp()\nprint(lamp.switch())\nprint(lamp.switch())\n",
+    "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n\n    def deposit(self, amount):\n        balance = self.balance + amount\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            return False\n        self.balance -= amount\n        return True\n",
+    "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount >= self.balance:\n            return False\n        self.balance -= amount\n        return True\n",
+    "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        self.balance -= amount\n        return True\n",
+    "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        self.balance -= amount\n        if self.balance < 0:\n            return False\n        return True\n"
+  ]
+}

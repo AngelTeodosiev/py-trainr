@@ -1,0 +1,15 @@
+{
+  "title": "Des méthodes qui modifient l'objet",
+  "theory": "Les méthodes accèdent aux attributs par `self`. Une méthode peut donc lire l'état de l'objet et le modifier : `self.on = not self.on`. Le changement reste dans l'objet, et la méthode suivante le voit. Une méthode peut aussi renvoyer une valeur, comme n'importe quelle fonction, par exemple pour dire si l'action a réussi. Ainsi, l'objet garde ses données, et les méthodes sont la bonne façon de travailler avec elles.",
+  "example": {
+    "code": "class Lamp:\n    def __init__(self):\n        self.on = False\n\n    def switch(self):\n        self.on = not self.on\n        return self.on\n\n\nlamp = Lamp()\nprint(lamp.switch())\nprint(lamp.switch())",
+    "explanation": "La lampe commence éteinte. Le premier `switch()` change `on` en `True` et le renvoie, le deuxième le remet à `False`. Chaque appel voit le changement du précédent."
+  },
+  "task": "Ajoute deux méthodes à la classe `Account` :\n\n- `deposit(amount)` ajoute le montant à `balance`;\n- `withdraw(amount)` retire le montant et renvoie `True` s'il y a assez d'argent. Sinon, elle ne change rien et renvoie `False`.\n\nRetirer tout le solde est permis.",
+  "hints": [
+    "Les deux méthodes travaillent avec `self.balance`. Dans `withdraw`, vérifie d'abord si le montant est plus grand que le solde.",
+    "Dans `withdraw` : `if amount > self.balance:` renvoie `False`. Sinon, soustrais le montant de `self.balance` et renvoie `True`."
+  ],
+  "solutionExplanation": "`self.balance += amount` modifie l'attribut de l'objet lui-même, donc l'appel suivant voit la nouvelle somme. `withdraw` vérifie d'abord et ne modifie qu'ensuite, donc après un refus le solde reste le même.",
+  "whyItMatters": "Un compte bancaire, un panier, un entrepôt : leurs données changent seulement par des méthodes qui vérifient d'abord si le changement est permis."
+}

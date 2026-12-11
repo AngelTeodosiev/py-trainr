@@ -1,0 +1,15 @@
+{
+  "title": "How an object is shown: __str__",
+  "theory": "If you print an object with nothing extra, Python shows something like `<__main__.Product object at 0x7f…>`. The method `__str__` says what the object should look like as text. It has to **return** a string, not print it. Python calls it by itself in `print(obj)`, in `str(obj)` and in an f-string.",
+  "example": {
+    "code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\n\np = Point(3, -1)\nprint(p)\nprint(f\"Point: {p}\")",
+    "explanation": "`print(p)` calls `__str__` and shows `(3, -1)`. The same text also goes into the f-string: `Point: (3, -1)`."
+  },
+  "task": "Add a `__str__` method to the class `Product`, so that a product is shown as its name, a colon, and the price with two digits after the decimal point and the € sign. For example `bread: 2.50 €`.\n\nPress **Run** before and after the change to see the difference. The check calls `__str__` on several products.",
+  "hints": [
+    "`__str__` gets only `self` and returns a string. Take the data from the object's attributes.",
+    "`return f\"{self.name}: {self.price:.2f} €\"`."
+  ],
+  "solutionExplanation": "`__str__` returns the finished text, and `:.2f` shows `2.5` as `2.50` and `12` as `12.00`. Because the method returns instead of printing, `print(bread)` shows it exactly once.",
+  "whyItMatters": "A clear text form makes objects easy to check, to write into a log and to show to the user."
+}

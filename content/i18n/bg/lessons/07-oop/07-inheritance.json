@@ -1,0 +1,15 @@
+{
+  "title": "Наследяване",
+  "theory": "Нов клас може да **наследи** вече готов: `class Bike(Vehicle):`. Тогава **дъщерният** клас `Bike` получава всичко от **родителския** `Vehicle`: `__init__`, атрибутите и методите. Добавяш само новото. Ако в дъщерния клас напишеш метод със същото име като в родителя, той го **заменя** за обектите от новия клас. Методите на родителя, които го викат, вече ползват новата версия.",
+  "example": {
+    "code": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\n    def info(self):\n        return f\"{self.wheels} wheels\"\n\n\nclass Bike(Vehicle):\n    def bell(self):\n        return \"Ring!\"\n\n\nbike = Bike(2)\nprint(bike.info())\nprint(bike.bell())",
+    "explanation": "`Bike` няма свое `__init__` и `info`, а ги взима от `Vehicle`, затова `Bike(2)` работи и `info()` дава `2 wheels`. `bell()` е новото, което има само `Bike`."
+  },
+  "task": "Класът `Animal` е готов. Напиши клас `Dog`, който наследява `Animal` и заменя метода `sound`, така че да връща `Woof!`.\n\nТогава `Dog(\"Rex\").describe()` връща `Rex says Woof!`, без да пишеш `describe` и `__init__` отново.",
+  "hints": [
+    "Името на родителския клас се пише в скоби след името на новия. Смени само метода, който трябва да е различен.",
+    "`class Dog(Animal):`, а вътре само `def sound(self):`, който връща `\"Woof!\"`."
+  ],
+  "solutionExplanation": "`Dog` взима `__init__` и `describe` от `Animal`. Когато `describe` вика `self.sound()`, `self` е куче, затова се изпълнява новата версия и текстът завършва с `Woof!`.",
+  "whyItMatters": "Наследяването пази общото на едно място: различните видове потребители, документи или бутони споделят общ код и сменят само своите разлики."
+}
