@@ -45,6 +45,17 @@
         "03-operators/13-string-methods",
         "03-operators/14-in"
       ]
+    },
+    {
+      "id": "04-conditions-loops",
+      "lessons": [
+        "04-conditions-loops/01-if",
+        "04-conditions-loops/02-else",
+        "04-conditions-loops/03-elif",
+        "04-conditions-loops/04-nested",
+        "04-conditions-loops/05-text-conditions",
+        "04-conditions-loops/06-errors"
+      ]
     }
   ]
 }

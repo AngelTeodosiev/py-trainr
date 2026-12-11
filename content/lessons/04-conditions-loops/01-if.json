@@ -1,0 +1,25 @@
+{
+  "id": "04-conditions-loops/01-if",
+  "concept": "if with a condition and an indented block",
+  "starterCode": "speed = int(input())\n\n# If the speed is over 50, print the warning\n\n# Always print the speed\n",
+  "stdin": "65\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "65\n", "expected": "Slow down!\nSpeed: 65 km/h\n" },
+      { "stdin": "40\n", "expected": "Speed: 40 km/h\n" },
+      { "stdin": "50\n", "expected": "Speed: 50 km/h\n", "hidden": true },
+      { "stdin": "120\n", "expected": "Slow down!\nSpeed: 120 km/h\n", "hidden": true },
+      { "stdin": "0\n", "expected": "Speed: 0 km/h\n", "hidden": true }
+    ]
+  },
+  "solution": "speed = int(input())\nif speed > 50:\n    print(\"Slow down!\")\nprint(f\"Speed: {speed} km/h\")\n",
+  "mistakes": [
+    "stock = 3\nif stock < 5:\n    print(\"Order more\")\n    print(\"Stock is low\")\nprint(\"Check done\")\n",
+    "speed = int(input())\nif speed >= 50:\n    print(\"Slow down!\")\nprint(f\"Speed: {speed} km/h\")\n",
+    "speed = int(input())\nprint(\"Slow down!\")\nprint(f\"Speed: {speed} km/h\")\n",
+    "speed = int(input())\nif speed > 50:\n    print(\"Slow down!\")\n    print(f\"Speed: {speed} km/h\")\n",
+    "speed = input()\nif speed > 50:\n    print(\"Slow down!\")\nprint(f\"Speed: {speed} km/h\")\n",
+    "print(\"Slow down!\")\nprint(\"Speed: 65 km/h\")\n"
+  ]
+}

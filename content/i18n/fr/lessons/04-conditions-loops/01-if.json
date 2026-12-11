@@ -1,0 +1,16 @@
+{
+  "title": "Une condition avec if",
+  "theory": "Jusqu'ici, tes programmes exécutaient toutes les lignes, l'une après l'autre. Avec `if` (si), un programme peut décider d'exécuter ou non certaines d'entre elles. Après `if`, tu écris une condition, par exemple une comparaison, et tu termines la ligne par un deux-points `:`. Les lignes en dessous, décalées de quatre espaces, forment le **bloc** du `if` : elles ne s'exécutent que si la condition vaut `True`. La première ligne sans indentation est de nouveau hors du bloc et s'exécute toujours.",
+  "analogy": "Comme une note sur le frigo : « S'il n'y a plus de lait, achète du lait. » Tu n'agis que si la condition est vraie, et le reste de ta journée ne change pas.",
+  "example": {
+    "code": "stock = 3\nif stock < 5:\n    print(\"Order more\")\n    print(\"Stock is low\")\nprint(\"Check done\")",
+    "explanation": "`3 < 5` est vrai, donc les deux lignes décalées s'exécutent. La dernière ligne n'a pas d'indentation et s'affiche toujours. Essaie `stock = 8` : il ne reste alors que `Check done`."
+  },
+  "task": "Le programme lit la vitesse d'une voiture en km/h. Si la vitesse est **supérieure à 50**, affiche `Slow down!`. Ensuite, quelle que soit la vitesse, affiche la ligne `Speed: ... km/h` avec le nombre lu.\n\nPour `65`, la sortie est :\n\n```\nSlow down!\nSpeed: 65 km/h\n```\n\nPour `40`, c'est seulement `Speed: 40 km/h`.",
+  "hints": [
+    "« Supérieure à 50 » n'inclut pas 50. L'avertissement va dans le bloc du `if`, et la vitesse vient après.",
+    "Écris `if speed > 50:` et en dessous, avec une indentation, `print(\"Slow down!\")`. Puis, sans indentation, affiche une f-string avec `speed`."
+  ],
+  "solutionExplanation": "`speed > 50` vaut `True` seulement au-dessus de 50, donc il n'y a pas d'avertissement pour 50. Le dernier `print` n'a pas d'indentation : il est hors du bloc et s'exécute toujours.",
+  "whyItMatters": "Chaque avis « Batterie sous 20 % » ou « Mot de passe trop court » est un `if` qui vérifie une condition et ne réagit que lorsqu'il le faut."
+}

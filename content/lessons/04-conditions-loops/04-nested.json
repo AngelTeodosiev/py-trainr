@@ -1,0 +1,26 @@
+{
+  "id": "04-conditions-loops/04-nested",
+  "concept": "a nested if inside another if",
+  "starterCode": "username = input()\npassword = input()\n\n# Check the username first, then the password\n",
+  "stdin": "admin\npy2027\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "admin\npy2027\n", "expected": "Welcome\n" },
+      { "stdin": "admin\n1234\n", "expected": "Wrong password\n" },
+      { "stdin": "guest\npy2027\n", "expected": "Unknown user\n" },
+      { "stdin": "Admin\npy2027\n", "expected": "Unknown user\n", "hidden": true },
+      { "stdin": "admin\nPY2027\n", "expected": "Wrong password\n", "hidden": true },
+      { "stdin": "guest\n1234\n", "expected": "Unknown user\n", "hidden": true }
+    ]
+  },
+  "solution": "username = input()\npassword = input()\nif username == \"admin\":\n    if password == \"py2027\":\n        print(\"Welcome\")\n    else:\n        print(\"Wrong password\")\nelse:\n    print(\"Unknown user\")\n",
+  "mistakes": [
+    "weather = \"sunny\"\ntemperature = 12\nif weather == \"sunny\":\n    if temperature > 20:\n        print(\"Beach\")\n    else:\n        print(\"Park walk\")\nelse:\n    print(\"Museum\")\n",
+    "username = input()\npassword = input()\nif password == \"py2027\":\n    if username == \"admin\":\n        print(\"Welcome\")\n    else:\n        print(\"Unknown user\")\nelse:\n    print(\"Wrong password\")\n",
+    "username = input()\npassword = input()\nif username == \"admin\" and password == \"py2027\":\n    print(\"Welcome\")\nelse:\n    print(\"Wrong password\")\n",
+    "username = input()\npassword = input()\nif username == \"admin\":\n    if password == \"py2027\":\n        print(\"Welcome\")\nelse:\n    print(\"Wrong password\")\n",
+    "username = input().lower()\npassword = input()\nif username == \"admin\":\n    if password == \"py2027\":\n        print(\"Welcome\")\n    else:\n        print(\"Wrong password\")\nelse:\n    print(\"Unknown user\")\n",
+    "print(\"Welcome\")\n"
+  ]
+}

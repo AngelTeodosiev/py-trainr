@@ -1,0 +1,16 @@
+{
+  "title": "A condition inside a condition",
+  "theory": "The block of an `if` or an `else` can contain another `if`. This is called a **nested condition**. The inner condition is checked only if the program has entered the outer block. The indentation shows what belongs to what: the inner `if` and its `else` are indented by four more spaces. Use a nested condition when the second check makes sense only after the first one has passed.",
+  "analogy": "Like security in a building: at the entrance they check whether you are on the guest list, and only on your floor do they check your badge. If you are not on the list, you never get to the second check.",
+  "example": {
+    "code": "weather = \"sunny\"\ntemperature = 12\nif weather == \"sunny\":\n    if temperature > 20:\n        print(\"Beach\")\n    else:\n        print(\"Park walk\")\nelse:\n    print(\"Museum\")",
+    "explanation": "The weather is sunny, so the program enters the outer block. There `12 > 20` is `False`, and the inner `else` prints `Park walk`. If the weather were not sunny, the temperature would not be checked at all."
+  },
+  "task": "The program reads a username and a password, each on its own line. Print:\n\n- `Welcome` if the name is `admin` and the password is `py2027`;\n- `Wrong password` if the name is `admin` but the password is something else;\n- `Unknown user` if the name is something else.\n\nUppercase and lowercase letters matter.",
+  "hints": [
+    "Check the name first. It only makes sense to check the password in the block where the name is `admin`.",
+    "Inside the outer `if username == \"admin\":` put `if password == \"py2027\":` with one more level of indentation and its own `else`. The outer `else` prints `Unknown user`."
+  ],
+  "solutionExplanation": "The outer `if` separates the user `admin` from everyone else. The password is checked only inside it, so `Wrong password` is printed only for `admin`.",
+  "whyItMatters": "Signing in to websites and access rights are checked in stages: the next check comes only after the previous one has passed. Real systems never keep the password in the code, but the order of the checks is the same."
+}

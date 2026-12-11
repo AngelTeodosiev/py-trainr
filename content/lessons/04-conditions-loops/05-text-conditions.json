@@ -1,0 +1,28 @@
+{
+  "id": "04-conditions-loops/05-text-conditions",
+  "concept": "comparing cleaned-up text in a condition",
+  "starterCode": "answer = input()\n\n# Clean up the answer, then print Saved or Cancelled\n",
+  "stdin": "yes\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "yes\n", "expected": "Saved\n" },
+      { "stdin": "no\n", "expected": "Cancelled\n" },
+      { "stdin": "  YES \n", "expected": "Saved\n" },
+      { "stdin": "Y\n", "expected": "Saved\n", "hidden": true },
+      { "stdin": "yesterday\n", "expected": "Cancelled\n", "hidden": true },
+      { "stdin": "\n", "expected": "Cancelled\n", "hidden": true },
+      { "stdin": " n\n", "expected": "Cancelled\n", "hidden": true }
+    ]
+  },
+  "solution": "answer = input()\nanswer = answer.strip().lower()\nif answer == \"yes\" or answer == \"y\":\n    print(\"Saved\")\nelse:\n    print(\"Cancelled\")\n",
+  "mistakes": [
+    "command = \"  STOP \"\ncommand = command.strip().lower()\nif command == \"stop\":\n    print(\"Stopping\")\nelse:\n    print(\"Unknown command\")\n",
+    "answer = input()\nanswer = answer.lower()\nif answer == \"yes\" or answer == \"y\":\n    print(\"Saved\")\nelse:\n    print(\"Cancelled\")\n",
+    "answer = input()\nanswer = answer.strip()\nif answer == \"yes\" or answer == \"y\":\n    print(\"Saved\")\nelse:\n    print(\"Cancelled\")\n",
+    "answer = input()\nanswer = answer.strip().lower()\nif answer == \"yes\" or \"y\":\n    print(\"Saved\")\nelse:\n    print(\"Cancelled\")\n",
+    "answer = input()\nanswer = answer.strip().lower()\nif \"y\" in answer:\n    print(\"Saved\")\nelse:\n    print(\"Cancelled\")\n",
+    "answer = input()\nanswer = answer.strip().lower()\nif answer == \"yes\":\n    print(\"Saved\")\nelse:\n    print(\"Cancelled\")\n",
+    "print(\"Saved\")\n"
+  ]
+}

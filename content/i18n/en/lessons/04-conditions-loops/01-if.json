@@ -1,0 +1,16 @@
+{
+  "title": "A condition with if",
+  "theory": "So far your programs ran every line, one after another. With `if` a program can decide whether to run some of them. After `if` you write a condition, for example a comparison, and end the line with a colon `:`. The lines under it, indented by four spaces, are the **block** of the `if`: they run only when the condition is `True`. The first line without indentation is outside the block again and always runs.",
+  "analogy": "Like a note on the fridge: \"If the milk is gone, buy milk.\" You act only when the condition is true, and the rest of your day stays the same.",
+  "example": {
+    "code": "stock = 3\nif stock < 5:\n    print(\"Order more\")\n    print(\"Stock is low\")\nprint(\"Check done\")",
+    "explanation": "`3 < 5` is true, so both indented lines run. The last line has no indentation and is always printed. Try `stock = 8`: then only `Check done` is left."
+  },
+  "task": "The program reads a car's speed in km/h. If the speed is **over 50**, print `Slow down!`. After that, whatever the speed, print the line `Speed: ... km/h` with the number that was read.\n\nFor `65` the output is:\n\n```\nSlow down!\nSpeed: 65 km/h\n```\n\nFor `40` it is only `Speed: 40 km/h`.",
+  "hints": [
+    "\"Over 50\" does not include 50 itself. The warning goes in the block of the `if`, and the speed comes after it.",
+    "Write `if speed > 50:` and under it, indented, `print(\"Slow down!\")`. Then, without indentation, print an f-string with `speed`."
+  ],
+  "solutionExplanation": "`speed > 50` is `True` only above 50, so there is no warning for 50. The last `print` has no indentation, so it is outside the block and always runs.",
+  "whyItMatters": "Every \"Battery below 20%\" or \"Password too short\" notice is an `if` that checks a condition and reacts only when it has to."
+}

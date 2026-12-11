@@ -1,0 +1,16 @@
+{
+  "title": "Une condition dans une condition",
+  "theory": "Le bloc d'un `if` ou d'un `else` peut contenir un autre `if`. C'est ce qu'on appelle une **condition imbriquée**. La condition intérieure n'est vérifiée que si le programme est entré dans le bloc extérieur. L'indentation montre ce qui appartient à quoi : le `if` intérieur et son `else` sont décalés de quatre espaces de plus. Utilise une condition imbriquée quand la deuxième vérification n'a de sens qu'une fois la première réussie.",
+  "analogy": "Comme la sécurité d'un immeuble : à l'entrée, on vérifie si tu es sur la liste des invités, et c'est seulement à l'étage qu'on vérifie ton badge. Si tu n'es pas sur la liste, tu n'arrives jamais à la deuxième vérification.",
+  "example": {
+    "code": "weather = \"sunny\"\ntemperature = 12\nif weather == \"sunny\":\n    if temperature > 20:\n        print(\"Beach\")\n    else:\n        print(\"Park walk\")\nelse:\n    print(\"Museum\")",
+    "explanation": "Il fait beau, donc le programme entre dans le bloc extérieur. Là, `12 > 20` vaut `False`, et le `else` intérieur affiche `Park walk`. S'il ne faisait pas beau, la température ne serait même pas vérifiée."
+  },
+  "task": "Le programme lit un nom d'utilisateur et un mot de passe, chacun sur sa ligne. Affiche :\n\n- `Welcome` si le nom est `admin` et le mot de passe est `py2027`;\n- `Wrong password` si le nom est `admin`, mais que le mot de passe est différent;\n- `Unknown user` si le nom est différent.\n\nLes majuscules et les minuscules comptent.",
+  "hints": [
+    "Vérifie d'abord le nom. Vérifier le mot de passe n'a de sens que dans le bloc où le nom est `admin`.",
+    "Dans le `if username == \"admin\":` extérieur, place `if password == \"py2027\":` avec un niveau d'indentation de plus et son propre `else`. Le `else` extérieur affiche `Unknown user`."
+  ],
+  "solutionExplanation": "Le `if` extérieur sépare l'utilisateur `admin` de tous les autres. Le mot de passe n'est vérifié qu'à l'intérieur, donc `Wrong password` ne s'affiche que pour `admin`.",
+  "whyItMatters": "La connexion aux sites Web et les droits d'accès se vérifient par étapes : la vérification suivante ne vient qu'après la réussite de la précédente. Les vrais systèmes ne gardent jamais le mot de passe dans le code, mais l'ordre des vérifications est le même."
+}
