@@ -1,0 +1,25 @@
+{
+  "id": "04-conditions-loops/10-while",
+  "concept": "repeating while a condition is true",
+  "starterCode": "n = int(input())\n\n# While n is greater than 0, print n and halve it with //\n",
+  "stdin": "20\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "20\n", "expected": "20\n10\n5\n2\n1\n" },
+      { "stdin": "7\n", "expected": "7\n3\n1\n" },
+      { "stdin": "1\n", "expected": "1\n", "hidden": true },
+      { "stdin": "100\n", "expected": "100\n50\n25\n12\n6\n3\n1\n", "hidden": true },
+      { "stdin": "64\n", "expected": "64\n32\n16\n8\n4\n2\n1\n", "hidden": true }
+    ]
+  },
+  "solution": "n = int(input())\nwhile n > 0:\n    print(n)\n    n = n // 2\n",
+  "mistakes": [
+    "seconds = 3\nwhile seconds > 0:\n    print(seconds)\n    seconds = seconds - 1\nprint(\"Go!\")\n",
+    "n = int(input())\nwhile n > 1:\n    print(n)\n    n = n // 2\n",
+    "n = int(input())\nwhile n > 0:\n    n = n // 2\n    print(n)\n",
+    "n = int(input())\nwhile n > 0:\n    print(n)\n    n = n / 2\n",
+    "n = int(input())\nif n > 0:\n    print(n)\n    n = n // 2\n",
+    "print(20)\nprint(10)\nprint(5)\nprint(2)\nprint(1)\n"
+  ]
+}

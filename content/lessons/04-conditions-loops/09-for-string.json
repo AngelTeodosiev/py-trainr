@@ -1,0 +1,25 @@
+{
+  "id": "04-conditions-loops/09-for-string",
+  "concept": "looping over the characters of a string with a counter",
+  "starterCode": "text = input()\n\n# Count the vowels a, e, i, o, u in any letter case\n",
+  "stdin": "Banana\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "Banana\n", "expected": "Vowels: 3\n" },
+      { "stdin": "Python\n", "expected": "Vowels: 1\n" },
+      { "stdin": "AEIOU xyz\n", "expected": "Vowels: 5\n", "hidden": true },
+      { "stdin": "rhythm\n", "expected": "Vowels: 0\n", "hidden": true },
+      { "stdin": "Hello World\n", "expected": "Vowels: 3\n", "hidden": true }
+    ]
+  },
+  "solution": "text = input()\ncount = 0\nfor letter in text.lower():\n    if letter in \"aeiou\":\n        count += 1\nprint(f\"Vowels: {count}\")\n",
+  "mistakes": [
+    "word = \"letter\"\ncount = 0\nfor letter in word:\n    if letter == \"t\":\n        count += 1\nprint(count)\n",
+    "text = input()\ncount = 0\nfor letter in text:\n    if letter in \"aeiou\":\n        count += 1\nprint(f\"Vowels: {count}\")\n",
+    "text = input()\ncount = 0\nfor letter in text.lower():\n    if letter in \"aeiou\":\n        count += 1\n    print(f\"Vowels: {count}\")\n",
+    "text = input()\ncount = 0\nfor letter in text.lower():\n    if letter == \"aeiou\":\n        count += 1\nprint(f\"Vowels: {count}\")\n",
+    "text = input()\nfor letter in text.lower():\n    count = 0\n    if letter in \"aeiou\":\n        count += 1\nprint(f\"Vowels: {count}\")\n",
+    "print(\"Vowels: 3\")\n"
+  ]
+}
