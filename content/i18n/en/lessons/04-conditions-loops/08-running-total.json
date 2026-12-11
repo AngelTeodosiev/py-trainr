@@ -1,0 +1,16 @@
+{
+  "title": "A total with a loop",
+  "theory": "Often a loop has to build up a result, for example a total. Before the loop you create a variable with a starting value: `total = 0`. On each iteration you add to it: `total = total + price`, or in short `total += price`. After the loop, without indentation, you print the result. You can also call `input()` inside the block: each iteration reads the next line.",
+  "analogy": "Like the till in a shop: it starts at zero and adds the price of each scanned item to the bill. You only see the total at the end.",
+  "example": {
+    "code": "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)",
+    "explanation": "`total` starts at `0`, and over the five iterations `1`, `2`, `3`, `4` and `5` are added to it. `print` is after the loop and shows only the final total `15`."
+  },
+  "task": "The program first reads how many purchases there are, then the price of each one, one per line. Print the total with two decimal places in the form `Total: 7.75 €`.\n\nFor `3`, `2.5`, `4` and `1.25` the output is `Total: 7.75 €`.",
+  "hints": [
+    "The total starts at zero before the loop. Inside the loop, read one price and add it. Print only once, after the loop.",
+    "`total = 0`, then `for i in range(n):`, and in the block `price = float(input())` and `total += price`. At the end, without indentation, `print(f\"Total: {total:.2f} €\")`."
+  ],
+  "solutionExplanation": "`total = 0` is before the loop, so it is set to zero only once. Each iteration reads a new price and adds it, and `print` is after the loop and shows the final total.",
+  "whyItMatters": "A shopping bill, monthly expenses and a website's traffic for the day are all totals built up in a loop."
+}

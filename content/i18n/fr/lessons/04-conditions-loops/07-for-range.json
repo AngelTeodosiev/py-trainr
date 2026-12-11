@@ -1,0 +1,16 @@
+{
+  "title": "Répéter avec for et range",
+  "theory": "Quand une chose doit se répéter plusieurs fois, tu ne copies pas la ligne : tu écris une **boucle**. `for i in range(1, 4):` exécute trois fois le bloc décalé en dessous, et `i` vaut successivement `1`, `2` et `3`. `range(start, stop)` compte de `start` jusqu'à `stop`, mais **sans** `stop` lui-même. Si tu écris seulement `range(3)`, le compte commence à `0` : `0`, `1`, `2`. Chaque exécution du bloc s'appelle une itération.",
+  "analogy": "Comme des tours de piste : tu cours le même tronçon encore et encore, et le compteur à ton poignet indique à quel tour tu en es.",
+  "example": {
+    "code": "for i in range(3):\n    print(\"Hello\")\nfor i in range(2, 5):\n    print(i)",
+    "explanation": "La première boucle affiche `Hello` trois fois, car `range(3)` donne `0`, `1` et `2`. La deuxième affiche `2`, `3` et `4` : le nombre `5` n'est pas inclus."
+  },
+  "task": "Le programme lit un nombre entier `n` (au moins 1). Affiche `Lap 1`, `Lap 2` et ainsi de suite jusqu'à `Lap n`, chacun sur sa ligne.\n\nPour `3` :\n\n```\nLap 1\nLap 2\nLap 3\n```",
+  "hints": [
+    "Le compte doit commencer à 1 et inclure `n`. Rappelle-toi que `range` s'arrête avant sa deuxième borne.",
+    "Écris `for i in range(1, n + 1):` et, dans le bloc, `print(f\"Lap {i}\")`."
+  ],
+  "solutionExplanation": "`range(1, n + 1)` donne les nombres de 1 à `n` inclus, car la borne supérieure n'est pas incluse. À chaque itération, `i` est le nombre suivant, et la f-string l'insère.",
+  "whyItMatters": "Les boucles traitent chaque ligne d'un fichier, chaque client d'une base de données et chaque serveur dans le nuage, sans que personne écrive cent fois le même code."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Un total avec une boucle",
+  "theory": "Souvent, une boucle doit accumuler un résultat, par exemple un total. Avant la boucle, tu crées une variable avec une valeur de départ : `total = 0`. À chaque itération, tu y ajoutes quelque chose : `total = total + price`, ou en écriture raccourcie `total += price`. Après la boucle, sans indentation, tu affiches le résultat. Tu peux aussi appeler `input()` dans le bloc : chaque itération lit la ligne suivante.",
+  "analogy": "Comme la caisse d'un magasin : elle part de zéro et ajoute à la facture le prix de chaque article scanné. Tu ne vois le total qu'à la fin.",
+  "example": {
+    "code": "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)",
+    "explanation": "`total` part de `0`, et pendant les cinq itérations on y ajoute `1`, `2`, `3`, `4` et `5`. `print` est après la boucle et n'affiche que le total final, `15`."
+  },
+  "task": "Le programme lit d'abord le nombre d'achats, puis le prix de chacun, un par ligne. Affiche le total avec deux chiffres après le point, sous la forme `Total: 7.75 €`.\n\nPour `3`, `2.5`, `4` et `1.25`, la sortie est `Total: 7.75 €`.",
+  "hints": [
+    "Le total part de zéro avant la boucle. Dans la boucle, lis un prix et ajoute-le. N'affiche qu'une seule fois, après la boucle.",
+    "`total = 0`, puis `for i in range(n):`, et dans le bloc `price = float(input())` et `total += price`. À la fin, sans indentation, `print(f\"Total: {total:.2f} €\")`."
+  ],
+  "solutionExplanation": "`total = 0` est avant la boucle, donc il n'est remis à zéro qu'une seule fois. Chaque itération lit un nouveau prix et l'ajoute, et `print`, après la boucle, affiche le total final.",
+  "whyItMatters": "La facture au magasin, les dépenses du mois et le trafic quotidien d'un site Web sont tous des totaux accumulés dans une boucle."
+}

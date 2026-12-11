@@ -54,7 +54,13 @@
         "04-conditions-loops/03-elif",
         "04-conditions-loops/04-nested",
         "04-conditions-loops/05-text-conditions",
-        "04-conditions-loops/06-errors"
+        "04-conditions-loops/06-errors",
+        "04-conditions-loops/07-for-range",
+        "04-conditions-loops/08-running-total",
+        "04-conditions-loops/09-for-string",
+        "04-conditions-loops/10-while",
+        "04-conditions-loops/11-break",
+        "04-conditions-loops/12-continue"
       ]
     }
   ]

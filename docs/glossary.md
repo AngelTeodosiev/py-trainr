@@ -97,6 +97,12 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | иначе (`else`), иначе ако (`elif`) | else, else if | sinon, sinon si | keywords stay in code |
 | вложено условие | nested condition | condition imbriquée | |
 | `IndentationError` | indentation error | erreur d'indentation | error name stays in English in code format |
+| цикъл | loop | boucle | `for`, `while` stay in code |
+| повторение (на цикъл) | iteration, repetition | itération, tour (de boucle) | |
+| обхождам (текст, буква по буква) | loop over | parcourir | |
+| безкраен цикъл | infinite loop | boucle infinie | |
+| горна граница (на `range`) | upper bound, stop value | borne supérieure | not included in `range` |
+| гласна (буква) | vowel | voyelle | |
 
 ## Interface terms
 

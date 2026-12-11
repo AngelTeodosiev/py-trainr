@@ -1,0 +1,16 @@
+{
+  "title": "Letter by letter",
+  "theory": "`for` can also go through text: `for letter in word:` visits the characters one by one, from left to right. In the block you can check each letter with `if`. If you want to count something, you use a counter: `count = 0` before the loop and `count += 1` when the condition is true. `letter in \"aeiou\"` is a short way to check whether the letter is one of several.",
+  "analogy": "Like going through beads on a string one by one and counting only the ones of a certain colour.",
+  "example": {
+    "code": "word = \"letter\"\ncount = 0\nfor letter in word:\n    if letter == \"t\":\n        count += 1\nprint(count)",
+    "explanation": "The loop goes through the six letters of `letter`. Only two of them are `t`, so the counter reaches `2`."
+  },
+  "task": "The program reads a text. Count the vowels `a`, `e`, `i`, `o` and `u`, whether they are uppercase or lowercase, and print the result in the form `Vowels: 3`. The letter `y` is not a vowel.\n\nFor `Banana` the output is `Vowels: 3`.",
+  "hints": [
+    "You need a counter before the loop and a check for each letter. Uppercase letters will be a problem unless you turn them into lowercase.",
+    "`count = 0`, then `for letter in text.lower():`, and in the block `if letter in \"aeiou\":` with `count += 1`. Print after the loop."
+  ],
+  "solutionExplanation": "`text.lower()` turns `A` into `a`, so one check covers both kinds of letters. `count` grows only for vowels, and `print` is after the loop.",
+  "whyItMatters": "Counting words, checking that a password has a digit and looking for forbidden characters in a form all go through the text character by character."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "04-conditions-loops/11-break",
+  "concept": "leaving a loop early with break",
+  "starterCode": "# Read words until \"end\", print each one in uppercase, then print Done\n",
+  "stdin": "apple\npear\nend\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "apple\npear\nend\n", "expected": "APPLE\nPEAR\nDone\n" },
+      { "stdin": "end\n", "expected": "Done\n" },
+      { "stdin": "Kiwi\nend\nplum\n", "expected": "KIWI\nDone\n", "hidden": true },
+      { "stdin": "x\ny\nz\nend\n", "expected": "X\nY\nZ\nDone\n", "hidden": true }
+    ]
+  },
+  "solution": "while True:\n    word = input()\n    if word == \"end\":\n        break\n    print(word.upper())\nprint(\"Done\")\n",
+  "mistakes": [
+    "number = 1\nwhile True:\n    number = number * 2\n    if number > 50:\n        break\nprint(number)\n",
+    "while True:\n    word = input()\n    print(word.upper())\n    if word == \"end\":\n        break\nprint(\"Done\")\n",
+    "while True:\n    word = input()\n    print(word.upper())\n    break\nprint(\"Done\")\n",
+    "while True:\n    word = input()\n    if word == \"end\":\n        break\n    print(word.upper())\n    print(\"Done\")\n",
+    "while True:\n    word = input()\n    if word == \"end\":\n        continue\n    print(word.upper())\nprint(\"Done\")\n",
+    "print(\"APPLE\")\nprint(\"PEAR\")\nprint(\"Done\")\n"
+  ]
+}

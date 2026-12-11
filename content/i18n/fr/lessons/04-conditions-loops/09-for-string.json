@@ -1,0 +1,16 @@
+{
+  "title": "Lettre par lettre",
+  "theory": "`for` peut aussi parcourir un texte : `for letter in word:` passe par les caractères un par un, de gauche à droite. Dans le bloc, tu peux vérifier chaque lettre avec `if`. Pour compter quelque chose, tu utilises un compteur : `count = 0` avant la boucle et `count += 1` quand la condition est vraie. `letter in \"aeiou\"` est une façon courte de vérifier si la lettre fait partie de plusieurs.",
+  "analogy": "Comme passer en revue les perles d'un collier une par une et ne compter que celles d'une certaine couleur.",
+  "example": {
+    "code": "word = \"letter\"\ncount = 0\nfor letter in word:\n    if letter == \"t\":\n        count += 1\nprint(count)",
+    "explanation": "La boucle parcourt les six lettres de `letter`. Seules deux d'entre elles sont des `t`, donc le compteur arrive à `2`."
+  },
+  "task": "Le programme lit un texte. Compte les voyelles `a`, `e`, `i`, `o` et `u`, qu'elles soient en majuscules ou en minuscules, et affiche le résultat sous la forme `Vowels: 3`. La lettre `y` n'est pas une voyelle.\n\nPour `Banana`, la sortie est `Vowels: 3`.",
+  "hints": [
+    "Il te faut un compteur avant la boucle et une vérification pour chaque lettre. Les majuscules poseront problème si tu ne les mets pas en minuscules.",
+    "`count = 0`, puis `for letter in text.lower():`, et dans le bloc `if letter in \"aeiou\":` avec `count += 1`. Affiche après la boucle."
+  ],
+  "solutionExplanation": "`text.lower()` transforme `A` en `a`, donc une seule vérification couvre les deux sortes de lettres. `count` n'augmente que pour les voyelles, et `print` est après la boucle.",
+  "whyItMatters": "Compter les mots, vérifier qu'un mot de passe contient un chiffre et chercher des caractères interdits dans un formulaire : tout cela se fait caractère par caractère."
+}
