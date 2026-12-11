@@ -1,0 +1,15 @@
+{
+  "title": "Starting data: __init__",
+  "theory": "Each object keeps its own data, called **attributes**. You set them in the special method `__init__`, which Python calls by itself when the object is created. The arguments from `Pet(\"Rex\", \"dog\")` go into the parameters of `__init__` after `self`. With `self.name = name` you store the value in the object itself, not in an ordinary variable that disappears when the method ends. Then you read it from outside with a dot: `rex.name`. The name has two underscores before and after.",
+  "example": {
+    "code": "class Pet:\n    def __init__(self, name, kind):\n        self.name = name\n        self.kind = kind\n\n\nrex = Pet(\"Rex\", \"dog\")\nprint(rex.name)\nprint(rex.kind)",
+    "explanation": "`Pet(\"Rex\", \"dog\")` calls `__init__` with `name = \"Rex\"` and `kind = \"dog\"`. The two attributes stay in the object, so `rex.name` and `rex.kind` show them."
+  },
+  "task": "Finish the class `Book`. When it is created it gets a title and an author, for example `Book(\"Dune\", \"Frank Herbert\")`, and keeps them in the attributes `title` and `author`.",
+  "hints": [
+    "You need the method that Python calls when the object is created. The data has to stay in `self`.",
+    "`def __init__(self, title, author):`, and in the body `self.title = title` and `self.author = author`."
+  ],
+  "solutionExplanation": "`__init__` gets the two values at creation. `self.title = title` writes them into the object, so `book.title` finds them even after `__init__` has finished.",
+  "whyItMatters": "A user with a name and an email, an order with a number and a total, a product with a price: every object in a real program carries its data in attributes."
+}

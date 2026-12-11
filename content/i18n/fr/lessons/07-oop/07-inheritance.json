@@ -1,0 +1,15 @@
+{
+  "title": "L'héritage",
+  "theory": "Une nouvelle classe peut **hériter** d'une classe déjà prête : `class Bike(Vehicle):`. Alors la classe **enfant** `Bike` reçoit tout de la classe **parente** `Vehicle` : `__init__`, les attributs et les méthodes. Tu ajoutes seulement ce qui est nouveau. Si tu écris dans la classe enfant une méthode du même nom que dans la classe parente, elle la **redéfinit** pour les objets de la nouvelle classe. Les méthodes de la classe parente qui l'appellent utilisent alors la nouvelle version.",
+  "example": {
+    "code": "class Vehicle:\n    def __init__(self, wheels):\n        self.wheels = wheels\n\n    def info(self):\n        return f\"{self.wheels} wheels\"\n\n\nclass Bike(Vehicle):\n    def bell(self):\n        return \"Ring!\"\n\n\nbike = Bike(2)\nprint(bike.info())\nprint(bike.bell())",
+    "explanation": "`Bike` n'a pas son propre `__init__` ni son propre `info` : elle les prend de `Vehicle`, donc `Bike(2)` marche et `info()` donne `2 wheels`. `bell()` est la nouveauté que seule `Bike` possède."
+  },
+  "task": "La classe `Animal` est prête. Écris une classe `Dog` qui hérite de `Animal` et redéfinit la méthode `sound` pour qu'elle renvoie `Woof!`.\n\nAlors `Dog(\"Rex\").describe()` renvoie `Rex says Woof!`, sans réécrire `describe` ni `__init__`.",
+  "hints": [
+    "Le nom de la classe parente s'écrit entre parenthèses après le nom de la nouvelle. Change seulement la méthode qui doit être différente.",
+    "`class Dog(Animal):`, et dedans seulement `def sound(self):`, qui renvoie `\"Woof!\"`."
+  ],
+  "solutionExplanation": "`Dog` prend `__init__` et `describe` de `Animal`. Quand `describe` appelle `self.sound()`, `self` est un chien, donc la nouvelle version s'exécute et le texte finit par `Woof!`.",
+  "whyItMatters": "L'héritage garde ce qui est commun à un seul endroit : différents types d'utilisateurs, de documents ou de boutons partagent un code commun et ne changent que leurs différences."
+}

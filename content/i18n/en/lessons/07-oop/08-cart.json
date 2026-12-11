@@ -1,0 +1,15 @@
+{
+  "title": "Exercise: A shopping cart",
+  "theory": "This exercise brings together almost everything about classes: a list attribute created in `__init__`, methods that change it, methods that calculate from it, and `__str__`. Methods can also call other methods of the same object: `self.total()`. It is important to create the list in `__init__`. If you write it directly in the body of the class, all carts will share one and the same list. The items of the list can be tuples, for example `(name, price, quantity)`, and be unpacked in the loop.",
+  "example": {
+    "code": "class Playlist:\n    def __init__(self, name):\n        self.name = name\n        self.songs = []\n\n    def add(self, song):\n        self.songs.append(song)\n\n    def __str__(self):\n        return f\"{self.name}: {len(self.songs)} songs\"\n\n\nmix = Playlist(\"Road trip\")\nmix.add(\"Song A\")\nmix.add(\"Song B\")\nprint(mix)",
+    "explanation": "Each playlist has its own list `songs` from `__init__`. `add` fills it, and `__str__` counts how many songs there are: `Road trip: 2 songs`."
+  },
+  "task": "Write the class `Cart` for a shopping cart:\n\n- a new cart is empty;\n- `add(name, price, quantity)` adds a product; if `quantity` is missing, it is 1;\n- `count()` returns the total number of pieces;\n- `total()` returns the total price;\n- `__str__` returns, for example, `3 items, 4.90 €`.\n\nThe check creates carts, adds products and calls the methods.",
+  "hints": [
+    "Keep the products in a list created in `__init__`. Each product can be a tuple of name, price and quantity.",
+    "`count` and `total` go through the list with `for name, price, quantity in self.items:` and add up the quantities or `price * quantity`. `__str__` calls both methods."
+  ],
+  "solutionExplanation": "The list `items` is created in `__init__`, so every cart is separate. `count` and `total` calculate from it at every call, and `__str__` uses them instead of calculating again.",
+  "whyItMatters": "The cart in an online shop is exactly this kind of class: it keeps the products, calculates the total and knows how to show itself. The same model is behind orders, invoices and warehouses."
+}

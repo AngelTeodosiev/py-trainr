@@ -1,0 +1,21 @@
+{
+  "title": "Une liste d'objets",
+  "theory": "Les objets se mettent dans une liste comme n'importe quelle autre valeur : `pets = [Pet(\"Rex\", 3), Pet(\"Tom\", 7)]`. Avec `for pet in pets:`, tu reçois un objet entier à chaque tour et tu atteins ses données avec un point : `pet.age`. Les attributs se lisent avec un point, et non avec des crochets, parce qu'un objet n'est pas un dictionnaire. Tu combines ainsi les classes, les listes et les boucles, que tu connais déjà séparément.",
+  "example": {
+    "code": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n\npets = [Pet(\"Rex\", 3), Pet(\"Tom\", 7), Pet(\"Bim\", 1)]\noldest = pets[0]\nfor pet in pets:\n    if pet.age > oldest.age:\n        oldest = pet\nprint(oldest.name)",
+    "explanation": "`oldest` commence avec le premier animal. La boucle compare les âges et change `oldest` quand elle en trouve un plus vieux, et à la fin `Tom` est affiché."
+  },
+  "task": "La classe `Product` est prête. Écris la fonction `names_over(products, limit)`. Elle reçoit une liste de produits et renvoie une liste avec les **noms** de ceux dont le prix est strictement plus grand que `limit`, dans l'ordre de la liste.\n\nLa vérification crée sa propre liste de produits et appelle la fonction.",
+  "hints": [
+    "Commence avec une liste vide et parcours les produits. Pour chacun, compare son prix avec `limit`.",
+    "Dans la boucle : `if product.price > limit:` ajoute `product.name` au résultat. Renvoie le résultat après la boucle."
+  ],
+  "solutionExplanation": "La boucle donne des objets entiers, et `product.price` et `product.name` lisent leurs données. Seuls les noms entrent dans le résultat, parce que l'exercice demande du texte, et non les objets eux-mêmes.",
+  "whyItMatters": "Un catalogue de produits, une liste d'élèves, une file de commandes : les vrais programmes travaillent presque toujours avec des listes d'objets.",
+  "assertMessages": {
+    "msg.some": "Renvoie seulement les noms des produits dont le prix dépasse la limite, dans l'ordre de la liste",
+    "msg.all": "Quand tous les prix dépassent la limite, renvoie tous les noms",
+    "msg.none": "Quand aucun prix ne dépasse la limite, renvoie une liste vide",
+    "msg.empty": "Pour une liste de produits vide, renvoie une liste vide"
+  }
+}

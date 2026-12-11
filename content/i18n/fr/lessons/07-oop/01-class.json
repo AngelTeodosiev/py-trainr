@@ -1,0 +1,16 @@
+{
+  "title": "Une classe et un objet",
+  "theory": "Une **classe** décrit une sorte de choses, et un **objet** est une chose précise de cette sorte. Tu écris une classe avec `class`, un nom qui commence par une majuscule et un deux-points : `class Cat:`. Tu crées un objet en appelant la classe comme une fonction : `kitty = Cat()`. Les fonctions dans une classe s'appellent des **méthodes**, et tu les appelles à travers l'objet avec un point : `kitty.meow()`. Le premier paramètre de chaque méthode est `self`, l'objet lui-même. Python le passe tout seul, alors tu ne l'écris pas dans l'appel.",
+  "analogy": "Une classe, c'est comme un emporte-pièce, et les objets sont les biscuits. Il n'y a qu'un emporte-pièce, mais tu peux faire autant de biscuits que tu veux.",
+  "example": {
+    "code": "class Cat:\n    def meow(self):\n        return \"Meow!\"\n\n    def times(self, n):\n        return \"Meow! \" * n\n\n\nkitty = Cat()\nprint(kitty.meow())\nprint(kitty.times(2))",
+    "explanation": "`kitty = Cat()` crée un objet de la classe `Cat`. `kitty.meow()` renvoie `Meow!`, et `kitty.times(2)` reçoit `n = 2`, pendant que `self` arrive tout seul."
+  },
+  "task": "Écris la classe `Robot` avec deux méthodes :\n\n- `speak()` renvoie le texte `Beep!`;\n- `add(a, b)` renvoie la somme des deux nombres.\n\nLa vérification crée un robot avec `Robot()` et appelle ses méthodes.",
+  "hints": [
+    "Chaque méthode est un `def` en retrait dans la classe, et son premier paramètre est toujours `self`.",
+    "`def speak(self):` renvoie `\"Beep!\"`, et `def add(self, a, b):` renvoie `a + b`."
+  ],
+  "solutionExplanation": "Les deux méthodes sont dans la classe et commencent par `self`. Quand la vérification appelle `robot.add(2, 3)`, Python passe tout seul l'objet comme `self`, et `2` et `3` vont dans `a` et `b`.",
+  "whyItMatters": "Presque tout en Python est un objet : les chaînes, les listes, les dictionnaires. C'est pour ça que tu écris `.split()` ou `.append()` avec un point : ce sont des méthodes de ces objets."
+}

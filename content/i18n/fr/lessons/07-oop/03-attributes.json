@@ -1,0 +1,15 @@
+{
+  "title": "Les attributs",
+  "theory": "Les attributs ne viennent pas tous d'un paramètre. Dans `__init__`, tu peux aussi donner des valeurs de départ, les mêmes pour tous les nouveaux objets : `self.height = 0` ou une liste vide `self.notes = []`. Les paramètres de `__init__` peuvent avoir des valeurs par défaut, comme pour les fonctions : `def __init__(self, name, water=2):`. Ainsi, l'objet se crée simplement dans le cas habituel, et avec une autre valeur au besoin. Chaque objet reçoit ses propres attributs, donc en changer un ne touche pas les autres.",
+  "example": {
+    "code": "class Plant:\n    def __init__(self, name, water=2):\n        self.name = name\n        self.water = water\n        self.height = 0\n        self.notes = []\n\n\nfern = Plant(\"fern\")\nprint(fern.water, fern.height, fern.notes)\ncactus = Plant(\"cactus\", 1)\nprint(cactus.water)",
+    "explanation": "`fern` prend la valeur par défaut de `water`, `2`, et `height` et `notes` commencent à `0` et `[]`. `cactus` passe sa propre valeur et a `water` égal à `1`."
+  },
+  "task": "Complète la classe `Player`. En plus de `name`, chaque joueur a :\n\n- `lives` : passé à la création, et `3` s'il manque;\n- `score` : commence toujours à `0`;\n- `items` : commence toujours comme une liste vide.\n\n`Player(\"Ana\")` a 3 vies, et `Player(\"Ivo\", 5)` en a 5.",
+  "hints": [
+    "Seul `lives` est un nouveau paramètre, avec une valeur par défaut en plus. `score` et `items` ne viennent pas de l'extérieur.",
+    "La première ligne devient `def __init__(self, name, lives=3):`, et dans le corps ajoute `self.lives = lives`, `self.score = 0` et `self.items = []`."
+  ],
+  "solutionExplanation": "`lives=3` rend le nombre de vies facultatif. `score` et `items` sont définis dans `__init__`, donc chaque nouveau joueur les reçoit avec des valeurs de départ et avec sa propre liste vide.",
+  "whyItMatters": "Un nouvel utilisateur commence avec un panier vide, une nouvelle partie commence avec zéro point : l'état de départ d'un objet se définit à un seul endroit, dans `__init__`."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Les données de départ : __init__",
+  "theory": "Chaque objet garde ses propres données, appelées **attributs**. Tu les définis dans la méthode spéciale `__init__`, que Python appelle tout seul à la création de l'objet. Les arguments de `Pet(\"Rex\", \"dog\")` vont dans les paramètres de `__init__`, après `self`. Avec `self.name = name`, tu gardes la valeur dans l'objet lui-même, et non dans une variable ordinaire qui disparaît à la fin de la méthode. Ensuite, tu la lis de l'extérieur avec un point : `rex.name`. Le nom a deux tirets bas avant et après.",
+  "example": {
+    "code": "class Pet:\n    def __init__(self, name, kind):\n        self.name = name\n        self.kind = kind\n\n\nrex = Pet(\"Rex\", \"dog\")\nprint(rex.name)\nprint(rex.kind)",
+    "explanation": "`Pet(\"Rex\", \"dog\")` appelle `__init__` avec `name = \"Rex\"` et `kind = \"dog\"`. Les deux attributs restent dans l'objet, donc `rex.name` et `rex.kind` les affichent."
+  },
+  "task": "Termine la classe `Book`. À sa création, elle reçoit un titre et un auteur, par exemple `Book(\"Dune\", \"Frank Herbert\")`, et les garde dans les attributs `title` et `author`.",
+  "hints": [
+    "Il te faut la méthode que Python appelle à la création de l'objet. Les données doivent rester dans `self`.",
+    "`def __init__(self, title, author):`, et dans le corps `self.title = title` et `self.author = author`."
+  ],
+  "solutionExplanation": "`__init__` reçoit les deux valeurs à la création. `self.title = title` les écrit dans l'objet, donc `book.title` les trouve même après la fin de `__init__`.",
+  "whyItMatters": "Un utilisateur avec un nom et un courriel, une commande avec un numéro et un montant, un produit avec un prix : dans un vrai programme, chaque objet porte ses données dans des attributs."
+}

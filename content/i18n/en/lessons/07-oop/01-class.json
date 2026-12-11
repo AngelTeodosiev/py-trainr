@@ -1,0 +1,16 @@
+{
+  "title": "A class and an object",
+  "theory": "A **class** describes one kind of thing, and an **object** is one particular thing of that kind. You write a class with `class`, a name starting with a capital letter and a colon: `class Cat:`. You create an object by calling the class like a function: `kitty = Cat()`. The functions inside a class are called **methods**, and you call them through the object with a dot: `kitty.meow()`. The first parameter of every method is `self`, the object itself. Python passes it by itself, so you do not write it in the call.",
+  "analogy": "A class is like a cookie cutter, and the objects are the cookies. There is one cutter, but you can make as many cookies with it as you like.",
+  "example": {
+    "code": "class Cat:\n    def meow(self):\n        return \"Meow!\"\n\n    def times(self, n):\n        return \"Meow! \" * n\n\n\nkitty = Cat()\nprint(kitty.meow())\nprint(kitty.times(2))",
+    "explanation": "`kitty = Cat()` creates an object of the class `Cat`. `kitty.meow()` returns `Meow!`, and `kitty.times(2)` gets `n = 2`, while `self` comes by itself."
+  },
+  "task": "Write the class `Robot` with two methods:\n\n- `speak()` returns the text `Beep!`;\n- `add(a, b)` returns the sum of the two numbers.\n\nThe check creates a robot with `Robot()` and calls its methods.",
+  "hints": [
+    "Each method is an indented `def` inside the class, and its first parameter is always `self`.",
+    "`def speak(self):` returns `\"Beep!\"`, and `def add(self, a, b):` returns `a + b`."
+  ],
+  "solutionExplanation": "Both methods are inside the class and start with `self`. When the check calls `robot.add(2, 3)`, Python passes the object as `self` by itself, and `2` and `3` go into `a` and `b`.",
+  "whyItMatters": "Almost everything in Python is an object: strings, lists, dictionaries. That is why you write `.split()` or `.append()` with a dot: they are methods of those objects."
+}

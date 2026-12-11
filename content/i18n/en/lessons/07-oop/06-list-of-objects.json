@@ -1,0 +1,21 @@
+{
+  "title": "A list of objects",
+  "theory": "Objects go into a list like any other value: `pets = [Pet(\"Rex\", 3), Pet(\"Tom\", 7)]`. With `for pet in pets:` you get a whole object on each iteration and reach its data with a dot: `pet.age`. Attributes are read with a dot, not with square brackets, because an object is not a dictionary. This way you combine classes, lists and loops, which you already know one by one.",
+  "example": {
+    "code": "class Pet:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n\npets = [Pet(\"Rex\", 3), Pet(\"Tom\", 7), Pet(\"Bim\", 1)]\noldest = pets[0]\nfor pet in pets:\n    if pet.age > oldest.age:\n        oldest = pet\nprint(oldest.name)",
+    "explanation": "`oldest` starts with the first pet. The loop compares the ages and changes `oldest` when it finds an older one, and at the end `Tom` is printed."
+  },
+  "task": "The class `Product` is ready. Write the function `names_over(products, limit)`. It gets a list of products and returns a list with the **names** of those whose price is strictly greater than `limit`, in the order they are in the list.\n\nThe check builds its own list of products and calls the function.",
+  "hints": [
+    "Start with an empty list and go through the products. For each one, compare its price with `limit`.",
+    "In the loop: `if product.price > limit:` add `product.name` to the result. Return the result after the loop."
+  ],
+  "solutionExplanation": "The loop gives whole objects, and `product.price` and `product.name` read their data. Only the names go into the result, because the task asks for text, not for the objects themselves.",
+  "whyItMatters": "A product catalog, a list of students, a queue of orders: real programs almost always work with lists of objects.",
+  "assertMessages": {
+    "msg.some": "Returns the names of only the products priced above the limit, in list order",
+    "msg.all": "When every price is above the limit, returns all the names",
+    "msg.none": "When no price is above the limit, returns an empty list",
+    "msg.empty": "For an empty list of products, returns an empty list"
+  }
+}

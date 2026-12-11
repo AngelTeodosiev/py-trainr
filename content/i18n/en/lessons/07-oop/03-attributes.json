@@ -1,0 +1,15 @@
+{
+  "title": "Attributes",
+  "theory": "Not every attribute comes from a parameter. In `__init__` you can also set starting values that are the same for every new object: `self.height = 0` or an empty list `self.notes = []`. The parameters of `__init__` can have default values, as with functions: `def __init__(self, name, water=2):`. That way the object is created briefly in the usual case, and with another value when needed. Each object gets its own attributes, so changing one does not affect the others.",
+  "example": {
+    "code": "class Plant:\n    def __init__(self, name, water=2):\n        self.name = name\n        self.water = water\n        self.height = 0\n        self.notes = []\n\n\nfern = Plant(\"fern\")\nprint(fern.water, fern.height, fern.notes)\ncactus = Plant(\"cactus\", 1)\nprint(cactus.water)",
+    "explanation": "`fern` takes the default `water`, `2`, and `height` and `notes` start at `0` and `[]`. `cactus` passes its own value and has `water` equal to `1`."
+  },
+  "task": "Extend the class `Player`. Besides `name`, each player has:\n\n- `lives`: passed at creation, and `3` if it is missing;\n- `score`: always starts at `0`;\n- `items`: always starts as an empty list.\n\n`Player(\"Ana\")` has 3 lives, and `Player(\"Ivo\", 5)` has 5.",
+  "hints": [
+    "Only `lives` is a new parameter, and it has a default value. `score` and `items` do not come from outside.",
+    "The first line becomes `def __init__(self, name, lives=3):`, and in the body add `self.lives = lives`, `self.score = 0` and `self.items = []`."
+  ],
+  "solutionExplanation": "`lives=3` makes the number of lives optional. `score` and `items` are set inside `__init__`, so every new player gets them with starting values and with its own empty list.",
+  "whyItMatters": "A new user starts with an empty cart, a new game starts with zero points: the starting state of an object is set in one place, in `__init__`."
+}

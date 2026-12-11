@@ -4,5 +4,6 @@
   "03-operators": "Operators, input and text",
   "04-conditions-loops": "Conditions and loops",
   "05-lists-dicts": "Lists and dictionaries",
-  "06-functions": "Functions"
+  "06-functions": "Functions",
+  "07-oop": "Objects and classes"
 }

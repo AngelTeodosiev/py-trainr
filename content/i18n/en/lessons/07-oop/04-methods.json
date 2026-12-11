@@ -1,0 +1,15 @@
+{
+  "title": "Methods that change the object",
+  "theory": "Methods reach the attributes through `self`. So a method can read the state of the object and change it: `self.on = not self.on`. The change stays in the object, and the next method sees it. A method can also return a value, like any function, for example whether the action worked. This way the object keeps its data, and the methods are the proper way to work with it.",
+  "example": {
+    "code": "class Lamp:\n    def __init__(self):\n        self.on = False\n\n    def switch(self):\n        self.on = not self.on\n        return self.on\n\n\nlamp = Lamp()\nprint(lamp.switch())\nprint(lamp.switch())",
+    "explanation": "The lamp starts off. The first `switch()` changes `on` to `True` and returns it, the second changes it back to `False`. Each call sees the change from the one before."
+  },
+  "task": "Add two methods to the class `Account`:\n\n- `deposit(amount)` adds the amount to `balance`;\n- `withdraw(amount)` takes out the amount and returns `True` if there is enough money. If there is not, it changes nothing and returns `False`.\n\nWithdrawing the whole balance is allowed.",
+  "hints": [
+    "Both methods work with `self.balance`. In `withdraw`, first check whether the amount is larger than the balance.",
+    "In `withdraw`: `if amount > self.balance:` return `False`. Otherwise subtract the amount from `self.balance` and return `True`."
+  ],
+  "solutionExplanation": "`self.balance += amount` changes the attribute of the object itself, so the next call sees the new sum. `withdraw` checks first and only then changes, so after a refusal the balance stays the same.",
+  "whyItMatters": "A bank account, a cart, a warehouse: their data changes only through methods that first check whether the change is allowed."
+}
