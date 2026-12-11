@@ -1,0 +1,16 @@
+{
+  "title": "Stopping with break",
+  "theory": "`break` ends the loop at once, even if its condition is still true, and the program continues after the loop. It is often used with `while True:`, a loop that never stops on its own: the way out of it is a `break` inside an `if`. This is how you read lines until a word that means the end arrives. Put `break` inside an `if`, otherwise the loop stops on the very first iteration.",
+  "analogy": "Like the emergency brake on a train: the train would keep going along its route, but as soon as you pull it, it stops on the spot.",
+  "example": {
+    "code": "number = 1\nwhile True:\n    number = number * 2\n    if number > 50:\n        break\nprint(number)",
+    "explanation": "`while True` would run forever. The number doubles until it reaches `64`, then `number > 50` is true, `break` ends the loop, and `64` is printed."
+  },
+  "task": "The program reads words, one per line. Print each one in uppercase until you read `end`. The word `end` itself is not printed, and after the loop print `Done`. The lines after `end` are not read.\n\nFor `apple`, `pear` and `end`:\n\n```\nAPPLE\nPEAR\nDone\n```",
+  "hints": [
+    "You don't know how many words will come, so the loop is `while True:`. Check the word before you print it.",
+    "In the loop: `word = input()`, then `if word == \"end\":` with `break`, and after it `print(word.upper())`. `Done` comes after the loop, without indentation."
+  ],
+  "solutionExplanation": "The check comes before `print`, so `end` stops the loop without being printed. `break` skips everything to the end of the loop, and the program continues with `print(\"Done\")`.",
+  "whyItMatters": "Terminal menus, chatbots and servers that wait for commands run in a loop until they receive a command to quit."
+}

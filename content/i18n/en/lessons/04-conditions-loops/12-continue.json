@@ -1,0 +1,16 @@
+{
+  "title": "Skipping with continue",
+  "theory": "`continue` ends only the current iteration: the rest of the lines in the block are skipped, and the loop goes straight on to the next iteration. Unlike `break`, the loop does not end. It is used when some values should be skipped and the others handled normally. Like `break`, `continue` goes inside an `if`.",
+  "analogy": "Like flipping through a magazine: you skip the advertising pages but keep reading to the end.",
+  "example": {
+    "code": "for letter in \"a b c\":\n    if letter == \" \":\n        continue\n    print(letter)",
+    "explanation": "When the character is a space, `continue` skips `print`, and the loop goes on with the next character. That is why only `a`, `b` and `c` are printed."
+  },
+  "task": "The program reads a whole number `n` (at least 1). Print the numbers from 1 to `n`, each on its own line, but skip the ones that are divisible by 3.\n\nFor `7`:\n\n```\n1\n2\n4\n5\n7\n```",
+  "hints": [
+    "Numbers divisible by 3 leave a remainder of 0. For them, skip `print`, but don't stop the loop.",
+    "Inside `for i in range(1, n + 1):` put `if i % 3 == 0:` with `continue`, and after it `print(i)`."
+  ],
+  "solutionExplanation": "For `3`, `6` and every other multiple of 3, `continue` skips `print`, and the loop goes on with the remaining numbers. With `break` it would have stopped completely at `3`.",
+  "whyItMatters": "When processing data, you often skip empty lines, comments or broken records and handle the rest normally."
+}

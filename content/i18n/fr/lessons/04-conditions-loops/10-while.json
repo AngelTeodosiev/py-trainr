@@ -1,0 +1,16 @@
+{
+  "title": "Une boucle avec while",
+  "theory": "`while` répète le bloc **tant que** la condition est vraie. Avant chaque itération, la condition est vérifiée de nouveau, et quand elle devient `False`, la boucle s'arrête et le programme continue après elle. Utilise `while` quand tu ne sais pas d'avance combien d'itérations il y aura. Quelque chose dans le bloc doit changer la condition : si elle reste vraie pour toujours, tu obtiens une boucle infinie. Py-TrainR arrête un tel programme après quelques secondes.",
+  "analogy": "Comme verser de l'eau dans un verre : tu verses jusqu'à ce qu'il soit plein. Tu ne comptes pas les gorgées d'avance, tu regardes à chaque fois.",
+  "example": {
+    "code": "seconds = 3\nwhile seconds > 0:\n    print(seconds)\n    seconds = seconds - 1\nprint(\"Go!\")",
+    "explanation": "Tant que `seconds` est supérieur à zéro, le programme l'affiche et le diminue de 1. Après `1`, la valeur devient `0`, la condition vaut `False`, et `Go!` s'affiche."
+  },
+  "task": "Le programme lit un nombre entier `n` (au moins 1). Tant que `n` est supérieur à 0, affiche-le, puis divise-le par 2 avec `//`.\n\nPour `20` :\n\n```\n20\n10\n5\n2\n1\n```",
+  "hints": [
+    "La condition de la boucle est la même que dans l'énoncé. Dans le bloc, affiche d'abord, puis change `n`, sinon la boucle ne finira jamais.",
+    "`while n > 0:` et, dans le bloc, `print(n)`, puis `n = n // 2`."
+  ],
+  "solutionExplanation": "`n // 2` diminue le nombre à chaque itération, et il finit par valoir `0`. Alors `n > 0` vaut `False`, et la boucle s'arrête. `print` vient avant la division, donc c'est `n` lui-même qui s'affiche d'abord.",
+  "whyItMatters": "Les programmes qui attendent la réponse d'un serveur, qui réessaient après une erreur ou qui lisent des données jusqu'à la fin fonctionnent avec `while`."
+}

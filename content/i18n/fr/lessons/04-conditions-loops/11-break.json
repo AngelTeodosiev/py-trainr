@@ -1,0 +1,16 @@
+{
+  "title": "Arrêter avec break",
+  "theory": "`break` termine la boucle immédiatement, même si sa condition est encore vraie, et le programme continue après la boucle. On l'utilise souvent avec `while True:`, une boucle qui ne s'arrête jamais d'elle-même : la sortie est un `break` dans un `if`. C'est ainsi que tu lis des lignes jusqu'à ce qu'arrive un mot qui marque la fin. Place `break` dans un `if`, sinon la boucle s'arrête dès la première itération.",
+  "analogy": "Comme le frein d'urgence d'un train : le train poursuivrait son trajet, mais dès que tu le tires, il s'arrête sur place.",
+  "example": {
+    "code": "number = 1\nwhile True:\n    number = number * 2\n    if number > 50:\n        break\nprint(number)",
+    "explanation": "`while True` tournerait pour toujours. Le nombre double jusqu'à `64`, puis `number > 50` est vrai, `break` termine la boucle, et `64` s'affiche."
+  },
+  "task": "Le programme lit des mots, un par ligne. Affiche chacun en majuscules jusqu'à ce que tu lises `end`. Le mot `end` lui-même ne s'affiche pas, et après la boucle, affiche `Done`. Les lignes après `end` ne sont pas lues.\n\nPour `apple`, `pear` et `end` :\n\n```\nAPPLE\nPEAR\nDone\n```",
+  "hints": [
+    "Tu ne sais pas combien de mots vont arriver, donc la boucle est `while True:`. Vérifie le mot avant de l'afficher.",
+    "Dans la boucle : `word = input()`, puis `if word == \"end\":` avec `break`, et après, `print(word.upper())`. `Done` vient après la boucle, sans indentation."
+  ],
+  "solutionExplanation": "La vérification vient avant `print`, donc `end` arrête la boucle sans être affiché. `break` saute tout jusqu'à la fin de la boucle, et le programme continue avec `print(\"Done\")`.",
+  "whyItMatters": "Les menus dans un terminal, les robots conversationnels et les serveurs qui attendent des commandes tournent en boucle jusqu'à recevoir une commande pour quitter."
+}

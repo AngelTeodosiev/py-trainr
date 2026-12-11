@@ -1,0 +1,16 @@
+{
+  "title": "A loop with while",
+  "theory": "`while` repeats the block **as long as** the condition is true. Before each iteration the condition is checked again, and when it becomes `False`, the loop stops and the program continues after it. Use `while` when you don't know in advance how many iterations there will be. Something in the block has to change the condition: if it stays true forever, you get an infinite loop. Py-TrainR stops such a program after a few seconds.",
+  "analogy": "Like pouring water into a glass: you pour until it is full. You don't count the sips in advance, you look each time.",
+  "example": {
+    "code": "seconds = 3\nwhile seconds > 0:\n    print(seconds)\n    seconds = seconds - 1\nprint(\"Go!\")",
+    "explanation": "While `seconds` is above zero, the program prints it and lowers it by 1. After `1` the value becomes `0`, the condition is `False`, and `Go!` is printed."
+  },
+  "task": "The program reads a whole number `n` (at least 1). While `n` is greater than 0, print it and then divide it by 2 with `//`.\n\nFor `20`:\n\n```\n20\n10\n5\n2\n1\n```",
+  "hints": [
+    "The loop's condition is the same as in the task. In the block, print first and then change `n`, otherwise the loop never ends.",
+    "`while n > 0:` and in the block `print(n)`, then `n = n // 2`."
+  ],
+  "solutionExplanation": "`n // 2` makes the number smaller on each iteration, and in the end it becomes `0`. Then `n > 0` is `False` and the loop stops. `print` comes before the division, so `n` itself is shown first.",
+  "whyItMatters": "Programs that wait for an answer from a server, try again after an error or read data until it runs out work with `while`."
+}

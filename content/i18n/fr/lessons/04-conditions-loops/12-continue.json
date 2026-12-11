@@ -1,0 +1,16 @@
+{
+  "title": "Sauter avec continue",
+  "theory": "`continue` termine seulement l'itération en cours : le reste des lignes du bloc est sauté, et la boucle passe directement à l'itération suivante. Contrairement à `break`, la boucle ne se termine pas. On l'utilise quand certaines valeurs doivent être sautées et les autres traitées normalement. Comme `break`, `continue` se place dans un `if`.",
+  "analogy": "Comme feuilleter un magazine : tu sautes les pages de publicité, mais tu continues à lire jusqu'à la fin.",
+  "example": {
+    "code": "for letter in \"a b c\":\n    if letter == \" \":\n        continue\n    print(letter)",
+    "explanation": "Quand le caractère est une espace, `continue` saute `print`, et la boucle continue avec le caractère suivant. C'est pourquoi seuls `a`, `b` et `c` s'affichent."
+  },
+  "task": "Le programme lit un nombre entier `n` (au moins 1). Affiche les nombres de 1 à `n`, chacun sur sa ligne, mais saute ceux qui sont divisibles par 3.\n\nPour `7` :\n\n```\n1\n2\n4\n5\n7\n```",
+  "hints": [
+    "Les nombres divisibles par 3 ont un reste de 0. Pour eux, saute `print`, mais n'arrête pas la boucle.",
+    "Dans `for i in range(1, n + 1):`, place `if i % 3 == 0:` avec `continue`, et après, `print(i)`."
+  ],
+  "solutionExplanation": "Pour `3`, `6` et tout autre multiple de 3, `continue` saute `print`, et la boucle continue avec les autres nombres. Avec `break`, elle se serait arrêtée complètement à `3`.",
+  "whyItMatters": "Quand on traite des données, on saute souvent les lignes vides, les commentaires ou les enregistrements erronés, et on traite le reste normalement."
+}
