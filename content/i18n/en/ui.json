@@ -41,7 +41,7 @@
       "audienceTitle": "Who it's for",
       "audienceText": "Complete beginners who want to understand how programming works. All you need is a browser.",
       "expectTitle": "What to expect",
-      "expectText": "Short lessons, a small exercise after each one and an instant check. No install and no account, and after your first visit it also works offline.",
+      "expectText": "Short lessons, a small exercise after each one and an instant check. It runs right in your browser, with no account. If you like, you can add it as an app (PWA): the browser only adds an icon and opens it in its own window, with no real installation on your computer or tablet. After your first visit it also works offline.",
       "achieveTitle": "What you'll achieve",
       "achieveText": "You'll write your own small programs and read and fix their errors yourself. Each lesson adds one new step to what you can already do."
     },
