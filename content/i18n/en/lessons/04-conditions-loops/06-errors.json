@@ -1,0 +1,15 @@
+{
+  "title": "Errors in conditions",
+  "theory": "With `if` there are two common errors that Python finds before it runs even the first line. If you forget the colon at the end of the line with the condition, you get `SyntaxError: expected ':'`. If the line after `if` or `else` has no indentation, you get `IndentationError: expected an indented block`, that is, an indentation error. The message gives the line number, but sometimes the cause is on the line above it. If you write `=` instead of `==` in a condition, the message gives you a hint: `Maybe you meant '=='`.",
+  "example": {
+    "code": "# if total > 100       -> SyntaxError: expected ':'\n# if total > 100:\n# print(\"Big order\")   -> IndentationError: expected an indented block\ntotal = 120\nif total > 100:\n    print(\"Big order\")",
+    "explanation": "The comments show the wrong versions and their messages. Below them is the fixed code: a colon at the end of the condition and four spaces before the line in the block."
+  },
+  "task": "The program reads the points from a test. If they are **50 or more**, it prints `Passed`, otherwise `Failed`, and at the end it always prints `Points: ...` with the number that was read. It contains two errors. Press **Run**, read the message, fix the line and run it again, until for `75` you get:\n\n```\nPassed\nPoints: 75\n```",
+  "hints": [
+    "The first message is a `SyntaxError`: look at the end of the line with `if`. The second is an `IndentationError`: look at the line under `else`.",
+    "Add `:` after `points >= 50`, and put four spaces before `print(\"Failed\")`. The last line stays without indentation."
+  ],
+  "solutionExplanation": "The colon tells Python that a block begins, and the indentation shows which lines are in it. `Points` has no indentation, so it is printed both with `Passed` and with `Failed`.",
+  "whyItMatters": "In Python, indentation is not decoration but part of what the code means. If you read these messages calmly, you fix such errors in seconds in any file."
+}

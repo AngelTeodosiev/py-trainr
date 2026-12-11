@@ -1,0 +1,16 @@
+{
+  "title": "Otherwise: else",
+  "theory": "Often you want to do one thing if a condition is true and another if it is not. For that, after the block of the `if` you write `else:` (otherwise) at the same level as `if`, with an indented block under it. Exactly one of the two blocks runs, never both. `else` has no condition of its own: it takes everything that the `if` turned down.",
+  "analogy": "Like a fork in the road: you go either left or right, never both ways at once.",
+  "example": {
+    "code": "balance = 30\nprice = 45\nif balance >= price:\n    print(\"Paid\")\nelse:\n    print(\"Not enough money\")",
+    "explanation": "`30 >= 45` is `False`, so the block of the `if` is skipped and the block of the `else` runs."
+  },
+  "task": "The program reads a whole number. Print `even` if it is even and `odd` if it is odd.\n\nFor `4` it prints `even`, and for `7` it prints `odd`.",
+  "hints": [
+    "An even number divides by 2 with no remainder. Which operator gives you the remainder?",
+    "The condition is `n % 2 == 0`. Under the `if` print `even`, and under `else:` print `odd`."
+  ],
+  "solutionExplanation": "`n % 2` is the remainder after dividing by 2, and for even numbers it is `0`. When the check fails, `else` prints `odd`, so exactly one word is always printed.",
+  "whyItMatters": "Almost everywhere there are two possible reactions: the payment goes through or not, the file exists or not, the input is valid or not."
+}

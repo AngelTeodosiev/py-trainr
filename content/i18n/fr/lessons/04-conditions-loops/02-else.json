@@ -1,0 +1,16 @@
+{
+  "title": "Sinon : else",
+  "theory": "Souvent, tu veux faire une chose si une condition est vraie, et une autre si elle ne l'est pas. Pour cela, après le bloc du `if`, tu écris `else:` (sinon) au même niveau que `if`, avec un bloc décalé en dessous. Un seul des deux blocs s'exécute, jamais les deux. `else` n'a pas de condition à lui : il prend tout ce que le `if` a refusé.",
+  "analogy": "Comme une bifurcation sur la route : tu vas soit à gauche, soit à droite, jamais des deux côtés à la fois.",
+  "example": {
+    "code": "balance = 30\nprice = 45\nif balance >= price:\n    print(\"Paid\")\nelse:\n    print(\"Not enough money\")",
+    "explanation": "`30 >= 45` vaut `False`, donc le bloc du `if` est sauté et c'est le bloc du `else` qui s'exécute."
+  },
+  "task": "Le programme lit un nombre entier. Affiche `even` s'il est pair et `odd` s'il est impair.\n\nPour `4`, le programme affiche `even`, et pour `7`, il affiche `odd`.",
+  "hints": [
+    "Un nombre pair se divise par 2 sans reste. Quel opérateur donne le reste?",
+    "La condition est `n % 2 == 0`. Sous le `if`, affiche `even`, et sous `else:`, affiche `odd`."
+  ],
+  "solutionExplanation": "`n % 2` est le reste de la division par 2, et il vaut `0` pour les nombres pairs. Quand la vérification échoue, `else` affiche `odd` : un seul mot s'affiche donc toujours.",
+  "whyItMatters": "Presque partout, il y a deux réactions possibles : le paiement passe ou non, le fichier existe ou non, la saisie est valide ou non."
+}

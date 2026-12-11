@@ -1,0 +1,15 @@
+{
+  "title": "Des conditions avec du texte",
+  "theory": "Quand tu compares un texte saisi par l'utilisateur, `==` exige une correspondance exacte : `\"Yes\" == \"yes\"` vaut `False`, et `\" yes\"` avec une espace devant n'est pas égal à `\"yes\"` non plus. Avant la comparaison, tu prépares donc le texte : `.strip()` enlève les espaces aux deux bouts, et `.lower()` met toutes les lettres en minuscules. Si tu acceptes plusieurs réponses, relie des comparaisons complètes avec `or` : `answer == \"yes\" or answer == \"y\"`. La forme courte `answer == \"yes\" or \"y\"` semble identique, mais Python la lit autrement, et le `if` passe pour n'importe quelle réponse.",
+  "example": {
+    "code": "command = \"  STOP \"\ncommand = command.strip().lower()\nif command == \"stop\":\n    print(\"Stopping\")\nelse:\n    print(\"Unknown command\")",
+    "explanation": "Après `.strip().lower()`, `command` contient exactement `stop`, donc la comparaison est vraie. Sans cette préparation, les espaces et les majuscules auraient fait échouer la vérification."
+  },
+  "task": "Le programme demande s'il faut enregistrer les modifications et lit la réponse. Affiche `Saved` si la réponse est `yes` ou `y`, et `Cancelled` pour tout le reste. Les majuscules et les espaces aux deux bouts ne comptent pas : `  YES ` est aussi un oui. Un mot comme `yesterday` n'est pas un oui.",
+  "hints": [
+    "Prépare la réponse avant de la comparer. Pour deux mots acceptés, il te faut deux comparaisons complètes.",
+    "D'abord `answer = answer.strip().lower()`. Ensuite, `if answer == \"yes\" or answer == \"y\":` affiche `Saved`, et `else:` affiche `Cancelled`."
+  ],
+  "solutionExplanation": "`.strip().lower()` transforme `  YES ` en `yes`, donc une seule comparaison couvre toutes les façons de l'écrire. `==` exige une correspondance exacte, donc `yesterday` ne passe pas.",
+  "whyItMatters": "Les gens saisissent du texte de toutes sortes de façons. Les commandes des robots conversationnels et les réponses des formulaires sont nettoyées exactement ainsi avant que le programme décide quoi faire."
+}

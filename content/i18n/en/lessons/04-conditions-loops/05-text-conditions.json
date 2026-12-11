@@ -1,0 +1,15 @@
+{
+  "title": "Conditions with text",
+  "theory": "When you compare text that a user typed, `==` wants an exact match: `\"Yes\" == \"yes\"` is `False`, and `\" yes\"` with a space in front is not equal to `\"yes\"` either. So before comparing, you prepare the text: `.strip()` removes the spaces at both ends, and `.lower()` makes all the letters lowercase. If you accept several answers, join complete comparisons with `or`: `answer == \"yes\" or answer == \"y\"`. The short form `answer == \"yes\" or \"y\"` looks the same, but Python reads it differently and the `if` passes for every answer.",
+  "example": {
+    "code": "command = \"  STOP \"\ncommand = command.strip().lower()\nif command == \"stop\":\n    print(\"Stopping\")\nelse:\n    print(\"Unknown command\")",
+    "explanation": "After `.strip().lower()`, `command` holds exactly `stop`, so the comparison is true. Without this preparation, the spaces and the uppercase letters would make the check fail."
+  },
+  "task": "The program asks whether to save the changes and reads the answer. Print `Saved` if the answer is `yes` or `y`, and `Cancelled` for anything else. Uppercase letters and spaces at the ends do not matter: `  YES ` is also a yes. A word like `yesterday` is not a yes.",
+  "hints": [
+    "Prepare the answer before you compare it. For two accepted words you need two complete comparisons.",
+    "First `answer = answer.strip().lower()`. Then `if answer == \"yes\" or answer == \"y\":` prints `Saved`, and `else:` prints `Cancelled`."
+  ],
+  "solutionExplanation": "`.strip().lower()` turns `  YES ` into `yes`, so one comparison covers every way of typing it. `==` wants an exact match, so `yesterday` does not pass.",
+  "whyItMatters": "People type text in all sorts of ways. Chatbot commands and answers in forms are cleaned up exactly like this before the program decides what to do."
+}

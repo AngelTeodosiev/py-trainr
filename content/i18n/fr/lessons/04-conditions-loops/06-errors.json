@@ -1,0 +1,15 @@
+{
+  "title": "Les erreurs dans les conditions",
+  "theory": "Avec `if`, il y a deux erreurs fréquentes que Python détecte avant même d'exécuter la première ligne. Si tu oublies le deux-points à la fin de la ligne de la condition, tu obtiens `SyntaxError: expected ':'`. Si la ligne après `if` ou `else` n'a pas d'indentation, tu obtiens `IndentationError: expected an indented block`, c'est-à-dire une erreur d'indentation. Le message donne le numéro de ligne, mais la cause se trouve parfois sur la ligne du dessus. Si tu écris `=` au lieu de `==` dans une condition, le message te met sur la piste : `Maybe you meant '=='`.",
+  "example": {
+    "code": "# if total > 100       -> SyntaxError: expected ':'\n# if total > 100:\n# print(\"Big order\")   -> IndentationError: expected an indented block\ntotal = 120\nif total > 100:\n    print(\"Big order\")",
+    "explanation": "Les commentaires montrent les versions fautives et leurs messages. En dessous, le code corrigé : un deux-points à la fin de la condition et quatre espaces devant la ligne du bloc."
+  },
+  "task": "Le programme lit les points d'un test. S'ils sont **50 ou plus**, il affiche `Passed`, sinon `Failed`, et à la fin, il affiche toujours `Points: ...` avec le nombre lu. Il contient deux erreurs. Clique sur **Exécuter**, lis le message, corrige la ligne et relance, jusqu'à obtenir, pour `75` :\n\n```\nPassed\nPoints: 75\n```",
+  "hints": [
+    "Le premier message est une `SyntaxError` : regarde la fin de la ligne avec `if`. Le deuxième est une `IndentationError` : regarde la ligne sous `else`.",
+    "Ajoute `:` après `points >= 50`, et mets quatre espaces devant `print(\"Failed\")`. La dernière ligne reste sans indentation."
+  ],
+  "solutionExplanation": "Le deux-points indique à Python qu'un bloc commence, et l'indentation montre quelles lignes en font partie. `Points` n'a pas d'indentation, donc il s'affiche avec `Passed` comme avec `Failed`.",
+  "whyItMatters": "En Python, l'indentation n'est pas une décoration, elle fait partie du sens du code. Si tu lis ces messages calmement, tu corriges ce genre d'erreur en quelques secondes dans n'importe quel fichier."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Plus de deux choix : elif",
+  "theory": "Quand il y a plus de deux possibilités, tu ajoutes `elif` entre `if` et `else`. C'est l'abréviation de « else if » (sinon si). Python vérifie les conditions de haut en bas et n'exécute **que le premier** bloc dont la condition est vraie. Les suivants sont sautés, même si leurs conditions sont vraies aussi. C'est pourquoi l'ordre compte : écris la condition la plus étroite avant la plus large. Le `else` final est facultatif et prend tout ce qui reste.",
+  "analogy": "Comme le tri du courrier : chaque lettre va dans la première case dont l'étiquette lui correspond, et ne continue pas vers les suivantes.",
+  "example": {
+    "code": "temperature = 14\nif temperature < 5:\n    print(\"Cold\")\nelif temperature < 20:\n    print(\"Mild\")\nelse:\n    print(\"Warm\")",
+    "explanation": "`14 < 5` vaut `False`, donc Python vérifie la condition suivante. `14 < 20` vaut `True`, et `Mild` s'affiche. Le `else` n'est jamais atteint, car un bloc vrai a déjà été trouvé."
+  },
+  "task": "Le programme lit un âge. Affiche le prix d'un billet de musée :\n\n- moins de 7 ans : `Free`;\n- moins de 18 ans : `5 €`;\n- 65 ans ou plus : `4 €`;\n- tous les autres : `10 €`.\n\nPour `12`, le programme affiche `5 €`, et pour `3`, il affiche seulement `Free`.",
+  "hints": [
+    "Un enfant de trois ans a aussi moins de 18 ans. Quelle condition dois-tu vérifier en premier pour qu'il obtienne `Free`?",
+    "Commence par `if age < 7:`, puis `elif age < 18:`, puis `elif age >= 65:` et enfin `else:`. Sous chacun, affiche le prix."
+  ],
+  "solutionExplanation": "Les enfants de moins de 7 ans s'arrêtent dès la première condition et n'atteignent jamais `age < 18`. Pour 30 ans, aucune condition n'est vraie, donc c'est le `else` qui s'exécute.",
+  "whyItMatters": "Les tarifs, les rabais par palier et les notes selon les points s'écrivent exactement ainsi : une suite de seuils vérifiés dans le bon ordre."
+}

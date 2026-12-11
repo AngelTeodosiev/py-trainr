@@ -1,0 +1,16 @@
+{
+  "title": "More than two choices: elif",
+  "theory": "When there are more than two possibilities, you add `elif` between `if` and `else`. It is short for \"else if\". Python checks the conditions from top to bottom and runs **only the first** block whose condition is true. The ones after it are skipped, even if their conditions are true as well. That is why the order matters: write the narrower condition before the wider one. The `else` at the end is optional and takes everything that is left.",
+  "analogy": "Like sorting letters: each letter goes into the first box whose label fits it and does not move on to the next ones.",
+  "example": {
+    "code": "temperature = 14\nif temperature < 5:\n    print(\"Cold\")\nelif temperature < 20:\n    print(\"Mild\")\nelse:\n    print(\"Warm\")",
+    "explanation": "`14 < 5` is `False`, so Python checks the next condition. `14 < 20` is `True` and `Mild` is printed. The `else` is never reached, because a true block has already been found."
+  },
+  "task": "The program reads an age. Print the price of a museum ticket:\n\n- under 7 years: `Free`;\n- under 18 years: `5 €`;\n- 65 years or more: `4 €`;\n- everyone else: `10 €`.\n\nFor `12` it prints `5 €`, and for `3` it prints only `Free`.",
+  "hints": [
+    "A three-year-old is also under 18. Which condition do you have to check first so that they get `Free`?",
+    "Start with `if age < 7:`, then `elif age < 18:`, then `elif age >= 65:` and finally `else:`. Under each one print the price."
+  ],
+  "solutionExplanation": "Children under 7 stop at the first condition and never reach `age < 18`. For 30 years none of the conditions is true, so the `else` runs.",
+  "whyItMatters": "Rates, tiered discounts and grades by points are written exactly like this: a series of thresholds checked in the right order."
+}
