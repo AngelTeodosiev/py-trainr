@@ -1,0 +1,23 @@
+{
+  "id": "08-errors/03-else-finally",
+  "concept": "else and finally in a try block; KeyError",
+  "starterCode": "prices = {\"bread\": 2.5, \"milk\": 1.2, \"tea\": 3.0}\nitem = input()\n\n# Look up the price here\n",
+  "stdin": "bread\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "bread\n", "expected": "bread: 2.50 €\nThank you!\n" },
+      { "stdin": "coffee\n", "expected": "Unknown product: coffee\nThank you!\n" },
+      { "stdin": "tea\n", "expected": "tea: 3.00 €\nThank you!\n", "hidden": true },
+      { "stdin": "Milk\n", "expected": "Unknown product: Milk\nThank you!\n", "hidden": true }
+    ]
+  },
+  "solution": "prices = {\"bread\": 2.5, \"milk\": 1.2, \"tea\": 3.0}\nitem = input()\n\ntry:\n    price = prices[item]\nexcept KeyError:\n    print(f\"Unknown product: {item}\")\nelse:\n    print(f\"{item}: {price:.2f} €\")\nfinally:\n    print(\"Thank you!\")\n",
+  "mistakes": [
+    "ages = {\"Ana\": 31}\ntry:\n    age = ages[\"Ana\"]\nexcept KeyError:\n    print(\"No such name\")\nelse:\n    print(f\"Ana is {age}\")\nfinally:\n    print(\"Search finished\")\n",
+    "prices = {\"bread\": 2.5, \"milk\": 1.2, \"tea\": 3.0}\nitem = input()\n\nprice = prices[item]\nprint(f\"{item}: {price:.2f} €\")\nprint(\"Thank you!\")\n",
+    "prices = {\"bread\": 2.5, \"milk\": 1.2, \"tea\": 3.0}\nitem = input()\n\ntry:\n    price = prices[item]\nexcept KeyError:\n    print(f\"Unknown product: {item}\")\nelse:\n    print(f\"{item}: {price:.2f} €\")\n    print(\"Thank you!\")\n",
+    "prices = {\"bread\": 2.5, \"milk\": 1.2, \"tea\": 3.0}\nitem = input()\n\ntry:\n    price = prices[item]\nexcept ValueError:\n    print(f\"Unknown product: {item}\")\nelse:\n    print(f\"{item}: {price:.2f} €\")\nfinally:\n    print(\"Thank you!\")\n",
+    "prices = {\"bread\": 2.5, \"milk\": 1.2, \"tea\": 3.0}\nitem = input()\n\ntry:\n    price = prices[item]\nexcept KeyError:\n    print(\"Unknown product\")\nelse:\n    print(f\"{item}: {price:.2f} €\")\nfinally:\n    print(\"Thank you!\")\n"
+  ]
+}

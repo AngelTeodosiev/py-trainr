@@ -1,0 +1,15 @@
+{
+  "title": "Exercise: Ask again",
+  "theory": "Often it is not enough to just catch the error: you want to ask the user again until they type something sensible. For that you combine `while True:` with `try` and `except`. On an error, `continue` starts a new round without reaching the code below it. On a correct answer, `break` leaves the loop. Besides the kind, check the value too: the number `42` is fine for `int()`, but it may be outside the allowed range.",
+  "example": {
+    "code": "attempts = [\"x\", \"3\"]\nfor text in attempts:\n    try:\n        print(int(text) * 2)\n    except ValueError:\n        print(f\"Skipped {text}\")",
+    "explanation": "For `\"x\"`, `int()` raises a `ValueError` and `Skipped x` is printed. For `\"3\"` everything is fine and `6` is printed. The loop goes on even after the error."
+  },
+  "task": "Write a program that asks for a number from 1 to 10 until it gets one. For each line it reads:\n\n- if it is not a whole number: `Not a number, try again`;\n- if it is a number outside 1–10: `Choose from 1 to 10`;\n- if it is fine: `You chose 7` and the program stops.\n\nFor `abc`, `42` and `7`:\n\n```\nNot a number, try again\nChoose from 1 to 10\nYou chose 7\n```",
+  "hints": [
+    "The loop is `while True:`, and the only way out is a correct answer. After the message for wrong text, you have to go back to the start of the loop before checking the range.",
+    "In `except ValueError:`, print the message and `continue`. Then `if number >= 1 and number <= 10:` prints the choice and `break`s, and otherwise `Choose from 1 to 10` is printed."
+  ],
+  "solutionExplanation": "`continue` in `except` skips the range check, because `number` has no value there yet. `break` is only in the successful branch, so the loop asks again both for text and for a number outside 1–10.",
+  "whyItMatters": "Website forms, cash machines and terminals do exactly this: they ask again until the input is right instead of crashing."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Attraper une erreur : try et except",
+  "theory": "Jusqu'ici, chaque erreur pendant l'exécution arrêtait le programme. Certaines erreurs sont pourtant prévisibles : la personne peut taper `abc` là où tu attends un nombre. Tu mets les lignes risquées dans un bloc `try:`. Si une erreur s'y produit, Python ne s'arrête pas : il saute le reste du `try` et exécute le bloc `except ValueError:`. Une telle erreur s'appelle aussi une **exception**, et ce que tu fais, c'est l'**attraper**. Après `except`, tu écris le type d'erreur que tu attends. Si un autre type se produit, le programme s'arrête comme avant.",
+  "analogy": "`try`, c'est comme une corde en escalade : si tu glisses, tu ne tombes pas par terre, tu restes suspendu là où tu l'avais prévu.",
+  "example": {
+    "code": "try:\n    number = int(\"seven\")\n    print(\"This line is skipped\")\nexcept ValueError:\n    print(\"That was not a number\")\nprint(\"The program goes on\")",
+    "explanation": "`int(\"seven\")` provoque une `ValueError`, donc la deuxième ligne du `try` est sautée et `except` s'exécute. Ensuite, le programme continue normalement et affiche la dernière ligne."
+  },
+  "task": "Le programme lit un âge et te dit quel âge tu auras l'an prochain. Si tu tapes du texte, il s'arrête avec une `ValueError`. Corrige-le : pour un texte qui n'est pas un nombre entier, affiche `Please enter a whole number`.\n\nAppuie sur **Exécuter** avec `abc` dans le champ d'entrée pour voir l'erreur avant de commencer.",
+  "hints": [
+    "Mets dans le `try` la ligne qui peut échouer et la ligne qui utilise son résultat. Quel type d'erreur le message indique-t-il?",
+    "`try:`, puis en dessous, en retrait, `age = int(text)` et `print(...)`. Ensuite `except ValueError:` et `print(\"Please enter a whole number\")`."
+  ],
+  "solutionExplanation": "`int(text)` est dans le `try`, donc avec `abc` ou `12.5` l'erreur est attrapée et le message s'affiche. Avec un nombre, la ligne `print` du `try` s'exécute normalement et `except` est sauté.",
+  "whyItMatters": "Les gens tapent toutes sortes de choses. Personne ne veut d'un programme qui s'arrête à la première lettre de travers."
+}

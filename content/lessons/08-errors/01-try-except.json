@@ -1,0 +1,23 @@
+{
+  "id": "08-errors/01-try-except",
+  "concept": "catching an error with try and except",
+  "starterCode": "text = input()\nage = int(text)\nprint(f\"Next year you will be {age + 1}\")\n",
+  "stdin": "30\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "30\n", "expected": "Next year you will be 31\n" },
+      { "stdin": "abc\n", "expected": "Please enter a whole number\n" },
+      { "stdin": "12.5\n", "expected": "Please enter a whole number\n", "hidden": true },
+      { "stdin": "-1\n", "expected": "Next year you will be 0\n", "hidden": true }
+    ]
+  },
+  "solution": "text = input()\ntry:\n    age = int(text)\n    print(f\"Next year you will be {age + 1}\")\nexcept ValueError:\n    print(\"Please enter a whole number\")\n",
+  "mistakes": [
+    "try:\n    number = int(\"seven\")\n    print(\"This line is skipped\")\nexcept ValueError:\n    print(\"That was not a number\")\nprint(\"The program goes on\")\n",
+    "text = input()\ntry:\n    age = int(text)\n    print(f\"Next year you will be {age + 1}\")\nexcept TypeError:\n    print(\"Please enter a whole number\")\n",
+    "text = input()\nage = int(text)\ntry:\n    print(f\"Next year you will be {age + 1}\")\nexcept ValueError:\n    print(\"Please enter a whole number\")\n",
+    "text = input()\ntry:\n    age = int(text)\n    print(f\"Next year you will be {age + 1}\")\nexcept ValueError:\n    print(\"Error\")\n",
+    "text = input()\ntry:\n    age = int(text)\n    print(f\"Next year you will be {age + 1}\")\nexcept ValueError:\n    pass\nprint(\"Please enter a whole number\")\n"
+  ]
+}

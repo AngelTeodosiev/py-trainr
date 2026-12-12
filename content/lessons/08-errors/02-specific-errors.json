@@ -1,0 +1,24 @@
+{
+  "id": "08-errors/02-specific-errors",
+  "concept": "several except blocks for different kinds of errors",
+  "starterCode": "total = int(input())\npeople = int(input())\nprint(f\"Each gets: {total // people}\")\n",
+  "stdin": "10\n3\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      { "stdin": "10\n3\n", "expected": "Each gets: 3\n" },
+      { "stdin": "10\n0\n", "expected": "No people to share with\n" },
+      { "stdin": "ten\n2\n", "expected": "Numbers only\n" },
+      { "stdin": "7\nx\n", "expected": "Numbers only\n", "hidden": true },
+      { "stdin": "0\n5\n", "expected": "Each gets: 0\n", "hidden": true }
+    ]
+  },
+  "solution": "try:\n    total = int(input())\n    people = int(input())\n    print(f\"Each gets: {total // people}\")\nexcept ValueError:\n    print(\"Numbers only\")\nexcept ZeroDivisionError:\n    print(\"No people to share with\")\n",
+  "mistakes": [
+    "numbers = [10, 20]\ntry:\n    print(numbers[5])\nexcept ValueError:\n    print(\"Not a number\")\nexcept IndexError:\n    print(\"No such position\")\n",
+    "try:\n    total = int(input())\n    people = int(input())\n    print(f\"Each gets: {total // people}\")\nexcept:\n    print(\"Numbers only\")\n",
+    "try:\n    total = int(input())\n    people = int(input())\n    print(f\"Each gets: {total // people}\")\nexcept ValueError:\n    print(\"Numbers only\")\n",
+    "try:\n    total = int(input())\n    people = int(input())\n    print(f\"Each gets: {total // people}\")\nexcept ValueError:\n    print(\"No people to share with\")\nexcept ZeroDivisionError:\n    print(\"Numbers only\")\n",
+    "print(\"Each gets: 3\")\n"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Exercice : Redemande",
+  "theory": "Souvent, attraper l'erreur ne suffit pas : tu veux redemander jusqu'à ce que la personne tape quelque chose de sensé. Pour ça, tu combines `while True:` avec `try` et `except`. En cas d'erreur, `continue` lance un nouveau tour sans atteindre le code en dessous. Avec une bonne réponse, `break` sort de la boucle. En plus du type, vérifie aussi la valeur : le nombre `42` convient à `int()`, mais il peut être hors des limites permises.",
+  "example": {
+    "code": "attempts = [\"x\", \"3\"]\nfor text in attempts:\n    try:\n        print(int(text) * 2)\n    except ValueError:\n        print(f\"Skipped {text}\")",
+    "explanation": "Pour `\"x\"`, `int()` provoque une `ValueError` et `Skipped x` s'affiche. Pour `\"3\"`, tout va bien et `6` s'affiche. La boucle continue même après l'erreur."
+  },
+  "task": "Écris un programme qui demande un nombre de 1 à 10 jusqu'à en obtenir un. Pour chaque ligne lue :\n\n- si ce n'est pas un nombre entier : `Not a number, try again`;\n- si c'est un nombre hors de 1 à 10 : `Choose from 1 to 10`;\n- si c'est bon : `You chose 7` et le programme s'arrête.\n\nPour `abc`, `42` et `7` :\n\n```\nNot a number, try again\nChoose from 1 to 10\nYou chose 7\n```",
+  "hints": [
+    "La boucle est `while True:`, et la seule sortie est une bonne réponse. Après le message pour un mauvais texte, tu dois revenir au début de la boucle avant de vérifier les limites.",
+    "Dans `except ValueError:`, affiche le message puis `continue`. Ensuite, `if number >= 1 and number <= 10:` affiche le choix et fait `break`, sinon `Choose from 1 to 10` s'affiche."
+  ],
+  "solutionExplanation": "`continue` dans `except` saute la vérification des limites, parce que `number` n'a pas encore de valeur à ce moment-là. `break` n'est que dans la branche réussie, donc la boucle redemande pour du texte comme pour un nombre hors de 1 à 10.",
+  "whyItMatters": "Les formulaires des sites, les guichets automatiques et les terminaux font exactement ça : ils redemandent jusqu'à ce que l'entrée soit bonne, au lieu de planter."
+}

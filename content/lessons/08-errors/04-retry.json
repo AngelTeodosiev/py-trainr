@@ -1,0 +1,31 @@
+{
+  "id": "08-errors/04-retry",
+  "concept": "capstone: asking again until the input is valid",
+  "starterCode": "# Ask for a number from 1 to 10 until the answer is valid\n",
+  "stdin": "abc\n42\n7\n",
+  "check": {
+    "type": "output",
+    "cases": [
+      {
+        "stdin": "abc\n42\n7\n",
+        "expected": "Not a number, try again\nChoose from 1 to 10\nYou chose 7\n"
+      },
+      { "stdin": "5\n", "expected": "You chose 5\n" },
+      { "stdin": "0\n10\n", "expected": "Choose from 1 to 10\nYou chose 10\n", "hidden": true },
+      {
+        "stdin": "x\n2.5\n-3\n1\n",
+        "expected": "Not a number, try again\nNot a number, try again\nChoose from 1 to 10\nYou chose 1\n",
+        "hidden": true
+      }
+    ]
+  },
+  "solution": "while True:\n    text = input()\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"Not a number, try again\")\n        continue\n    if number >= 1 and number <= 10:\n        print(f\"You chose {number}\")\n        break\n    print(\"Choose from 1 to 10\")\n",
+  "mistakes": [
+    "attempts = [\"x\", \"3\"]\nfor text in attempts:\n    try:\n        print(int(text) * 2)\n    except ValueError:\n        print(f\"Skipped {text}\")\n",
+    "while True:\n    text = input()\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"Not a number, try again\")\n    if number >= 1 and number <= 10:\n        print(f\"You chose {number}\")\n        break\n    print(\"Choose from 1 to 10\")\n",
+    "while True:\n    text = input()\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"Not a number, try again\")\n        continue\n    if number >= 1 and number < 10:\n        print(f\"You chose {number}\")\n        break\n    print(\"Choose from 1 to 10\")\n",
+    "while True:\n    text = input()\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"Not a number, try again\")\n        continue\n    if number >= 1 and number <= 10:\n        print(f\"You chose {number}\")\n    print(\"Choose from 1 to 10\")\n",
+    "text = input()\ntry:\n    number = int(text)\n    print(f\"You chose {number}\")\nexcept ValueError:\n    print(\"Not a number, try again\")\n",
+    "while True:\n    text = input()\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"Not a number, try again\")\n        continue\n    print(f\"You chose {number}\")\n    break\n"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Different errors",
+  "theory": "One `try` block can have several `except` blocks, one for each kind of error. Python checks them from top to bottom and runs the first one whose kind matches. That way each problem gets its own clear message. `ZeroDivisionError` is the error for dividing by zero, and `ValueError` is the error for `int()` with text. You can also write `except:` with no kind, but then you catch everything, even your own mistakes in the code, and they stay hidden. It is better to name exactly what you expect.",
+  "example": {
+    "code": "numbers = [10, 20]\ntry:\n    print(numbers[5])\nexcept ValueError:\n    print(\"Not a number\")\nexcept IndexError:\n    print(\"No such position\")",
+    "explanation": "`numbers[5]` raises an `IndexError`. The first `except` is for `ValueError` and does not match; the second matches and prints `No such position`."
+  },
+  "task": "The program reads a total and a number of people and shows how much each person gets. Add two different messages:\n\n- for text instead of a number: `Numbers only`;\n- for 0 people: `No people to share with`.\n\nUse a separate `except` for each case.",
+  "hints": [
+    "The whole program can be in one `try`. You need two `except` blocks, one for each of the two errors.",
+    "`except ValueError:` prints `Numbers only`, and `except ZeroDivisionError:` prints `No people to share with`."
+  ],
+  "solutionExplanation": "Both errors come from lines in `try`, but they are of different kinds, so each goes to its own `except`. With a single `except:` and no kind, the two messages cannot be told apart.",
+  "whyItMatters": "\"Wrong format\" and \"nobody to share with\" call for different answers to the user. The kind of error tells you exactly what happened."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "else and finally",
+  "theory": "A `try` block can have two more parts. `else:` runs only if **no** error happened in `try`. That is the place for the code that uses the successful result. `finally:` runs **always**, with or without an error, so it is for things like wrapping up and saying goodbye. This keeps `try` short, holding only the risky line. The order is always `try`, `except`, `else`, `finally`. If you look up a key that is not in a dictionary, you get a `KeyError`, which you also catch with `except`.",
+  "example": {
+    "code": "ages = {\"Ana\": 31}\ntry:\n    age = ages[\"Ana\"]\nexcept KeyError:\n    print(\"No such name\")\nelse:\n    print(f\"Ana is {age}\")\nfinally:\n    print(\"Search finished\")",
+    "explanation": "The key `\"Ana\"` is there, so `except` is skipped, `else` prints `Ana is 31` and `finally` prints `Search finished`. Without `Ana` in the dictionary, it would print `No such name` and still `Search finished`."
+  },
+  "task": "The program reads the name of a product. Look up its price in the dictionary `prices` with `try`:\n\n- if the product is not there: `Unknown product: coffee`;\n- if it is there: `bread: 2.50 €`;\n- in both cases, at the end: `Thank you!`.\n\nPut only the dictionary lookup in `try`.",
+  "hints": [
+    "The dictionary lookup can raise a `KeyError`. Printing the price is for the case without an error, and the thanks is for every case.",
+    "`try:` with `price = prices[item]`, then `except KeyError:`, `else:` with the price and `finally:` with `print(\"Thank you!\")`."
+  ],
+  "solutionExplanation": "Only `prices[item]` is in `try`, the one line that can raise a `KeyError`. `else` prints the price only when the lookup worked, and `finally` says thanks in both cases.",
+  "whyItMatters": "Closing a file, ending a connection to a server, a \"done\" message: `finally` makes sure these things happen even when something goes wrong."
+}

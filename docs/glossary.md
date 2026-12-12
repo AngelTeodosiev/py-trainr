@@ -136,6 +136,9 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | наследявам, наследяване | inherit, inheritance | hériter, héritage | |
 | родителски / дъщерен клас | parent / child class | classe parente / classe enfant | |
 | заменям (метод) | override (a method) | redéfinir (une méthode) | |
+| изключение (грешка по време на изпълнение) | exception | exception | |
+| прихващам (грешка), `try` / `except` | catch (an error) | attraper (une erreur) | |
+| `else` / `finally` в `try` | `else` / `finally` in a `try` | `else` / `finally` dans un `try` | |
 
 ## Interface terms
 
