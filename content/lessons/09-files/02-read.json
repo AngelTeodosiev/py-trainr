@@ -1,0 +1,17 @@
+{
+  "id": "09-files/02-read",
+  "concept": "reading a file with with open(...) as ...",
+  "starterCode": "def count_words(path):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "with open(\"story.txt\", \"w\") as f:\n    f.write(\"one two three\\nfour five\\n\")\nassert count_words(\"story.txt\") == 5, 'msg.words'\nwith open(\"story.txt\", \"w\") as f:\n    f.write(\"\")\nassert count_words(\"story.txt\") == 0, 'msg.empty'\nwith open(\"story.txt\", \"w\") as f:\n    f.write(\"  hello   world  \")\nassert count_words(\"story.txt\") == 2, 'msg.spaces'"
+  },
+  "solution": "def count_words(path):\n    with open(path) as file:\n        text = file.read()\n    return len(text.split())\n",
+  "mistakes": [
+    "with open(\"poem.txt\", \"w\") as file:\n    file.write(\"Roses are red\\n\")\n\nwith open(\"poem.txt\") as file:\n    text = file.read()\n\nprint(text.upper())\n",
+    "def count_words(path):\n    with open(path) as file:\n        text = file.read()\n    return len(text)\n",
+    "def count_words(path):\n    with open(path) as file:\n        text = file.read()\n    return len(text.splitlines())\n",
+    "def count_words(path):\n    with open(path) as file:\n        text = file.read()\n    return len(text.split(\" \"))\n",
+    "def count_words(path):\n    with open(path) as file:\n        text = file.read()\n    return text\n"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "09-files/05-folders",
+  "concept": "folders with os.listdir, os.path.join and os.path.exists",
+  "starterCode": "import os\n\n\ndef list_text_files(folder):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "import os, shutil\nif os.path.exists(\"docs\"):\n    shutil.rmtree(\"docs\")\nos.makedirs(\"docs\")\nfor name in [\"plan.txt\", \"photo.png\", \"notes.txt\", \"draft.txt.bak\", \"readme.md\"]:\n    with open(os.path.join(\"docs\", name), \"w\") as f:\n        f.write(\"x\")\nassert list_text_files(\"docs\") == [\"notes.txt\", \"plan.txt\"], 'msg.only_txt'\nos.makedirs(\"empty_folder\", exist_ok=True)\nfor name in os.listdir(\"empty_folder\"):\n    os.remove(os.path.join(\"empty_folder\", name))\nassert list_text_files(\"empty_folder\") == [], 'msg.empty'\nassert list_text_files(\"no_such_folder\") == [], 'msg.missing'"
+  },
+  "solution": "import os\n\n\ndef list_text_files(folder):\n    if not os.path.exists(folder):\n        return []\n    result = []\n    for name in os.listdir(folder):\n        if name.endswith(\".txt\"):\n            result.append(name)\n    return sorted(result)\n",
+  "mistakes": [
+    "import os\n\nos.makedirs(\"photos\", exist_ok=True)\nwith open(os.path.join(\"photos\", \"sea.jpg\"), \"w\") as file:\n    file.write(\"\")\n\nfor name in os.listdir(\"photos\"):\n    print(name, os.path.exists(os.path.join(\"photos\", name)))\n",
+    "import os\n\n\ndef list_text_files(folder):\n    if not os.path.exists(folder):\n        return []\n    result = []\n    for name in os.listdir(folder):\n        if name.endswith(\".txt\"):\n            result.append(name)\n    return result\n",
+    "import os\n\n\ndef list_text_files(folder):\n    if not os.path.exists(folder):\n        return []\n    result = []\n    for name in os.listdir(folder):\n        if \".txt\" in name:\n            result.append(name)\n    return sorted(result)\n",
+    "import os\n\n\ndef list_text_files(folder):\n    result = []\n    for name in os.listdir(folder):\n        if name.endswith(\".txt\"):\n            result.append(name)\n    return sorted(result)\n",
+    "import os\n\n\ndef list_text_files(folder):\n    if not os.path.exists(folder):\n        return []\n    result = []\n    for name in os.listdir(folder):\n        if name.endswith(\".txt\"):\n            result.append(os.path.join(folder, name))\n    return sorted(result)\n"
+  ]
+}

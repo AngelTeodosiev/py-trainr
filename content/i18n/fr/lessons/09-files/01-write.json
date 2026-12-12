@@ -1,0 +1,21 @@
+{
+  "title": "Écrire dans un fichier",
+  "theory": "Jusqu'ici, tout ce que le programme sait disparaît quand il se termine. Un fichier garde le texte après. `open(\"notes.txt\", \"w\")` ouvre un fichier en **écriture** : s'il n'existe pas, il le crée, et s'il existe, il efface son ancien contenu. La méthode `write()` écrit du texte, mais n'ajoute pas de retour à la ligne toute seule, donc tu mets `\"\\n\"` à la fin de chaque ligne. Enfin, `close()` ferme le fichier pour que tout soit bien écrit. Sans deuxième argument, `open()` ouvre le fichier en **lecture**, et `read()` renvoie tout le texte. Dans le navigateur, Python travaille dans un dossier virtuel en mémoire, pas sur ton ordinateur : les fichiers de ces leçons disparaissent dès que tu recharges la page.",
+  "analogy": "`open`, c'est comme prendre un cahier sur l'étagère. Avec `\"w\"`, tu le prends à une page blanche, et avec `close()`, tu le remets à sa place.",
+  "example": {
+    "code": "file = open(\"greeting.txt\", \"w\")\nfile.write(\"Hello!\\n\")\nfile.write(\"See you soon.\\n\")\nfile.close()\n\nfile = open(\"greeting.txt\")\nprint(file.read())\nfile.close()",
+    "explanation": "Le premier `open` crée `greeting.txt` et y écrit deux lignes. Le deuxième l'ouvre en lecture, et `print(file.read())` affiche les deux lignes."
+  },
+  "task": "Écris la fonction `save_list(path, items)`. Elle écrit chaque élément de la liste `items` sur sa propre ligne dans le fichier `path`. L'ancien contenu du fichier ne doit pas rester.\n\nPour `save_list(\"shopping.txt\", [\"milk\", \"bread\"])`, le fichier contient :\n\n```\nmilk\nbread\n```\n\nLa vérification appelle elle-même la fonction, puis lit le fichier.",
+  "hints": [
+    "Ouvre le fichier une seule fois, avant la boucle, dans un mode qui efface l'ancien contenu. Dans la boucle, écris une ligne à la fois.",
+    "`file = open(path, \"w\")`, puis `for item in items:` avec `file.write(item + \"\\n\")`, et enfin `file.close()`."
+  ],
+  "solutionExplanation": "Le mode `\"w\"` recommence le fichier à zéro, donc le deuxième appel ne laisse que la nouvelle liste. `\"\\n\"` après chaque élément place les lignes les unes sous les autres.",
+  "whyItMatters": "Paramètres enregistrés, scores d'un jeu, liste de tâches : tout ce qui doit survivre à la fin du programme va dans un fichier.",
+  "assertMessages": {
+    "msg.lines": "Chaque élément est sur sa propre ligne, et chaque ligne se termine par un retour à la ligne",
+    "msg.overwrite": "Un deuxième appel remplace l'ancien contenu au lieu de s'y ajouter",
+    "msg.empty": "Pour une liste vide, le fichier reste vide"
+  }
+}

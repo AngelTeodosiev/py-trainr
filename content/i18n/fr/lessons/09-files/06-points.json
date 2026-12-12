@@ -1,0 +1,20 @@
+{
+  "title": "Exercice : Des points dans un fichier",
+  "theory": "Cet exercice réunit presque tout ce que tu as vu : la lecture ligne par ligne, `split()`, un dictionnaire pour additionner et la gestion des erreurs. Les vrais fichiers ont souvent des lignes abîmées, donc le programme doit les sauter au lieu de s'arrêter. `name, value = line.split(\",\")` provoque une `ValueError` si la ligne n'a pas exactement une virgule, et `int(value)` provoque une `ValueError` si la valeur n'est pas un nombre. Si le fichier n'existe pas du tout, `open()` provoque une `FileNotFoundError`. Dans le navigateur, Python travaille dans un dossier virtuel en mémoire, pas sur ton ordinateur : les fichiers de ces leçons disparaissent dès que tu recharges la page.",
+  "example": {
+    "code": "stock = {}\nfor line in [\"apple,3\", \"pear,2\", \"apple,1\"]:\n    fruit, count = line.split(\",\")\n    stock[fruit] = stock.get(fruit, 0) + int(count)\nprint(stock)",
+    "explanation": "Chaque ligne est coupée à la virgule en un fruit et un nombre. `stock.get(fruit, 0)` donne le nombre accumulé ou `0`, donc `{'apple': 4, 'pear': 2}` s'affiche à la fin."
+  },
+  "task": "Écris la fonction `read_points(path)`. Chaque ligne du fichier est un nom et des points séparés par une virgule, par exemple `Ana,5`. La fonction renvoie un dictionnaire avec le total des points de chaque nom.\n\n- Une ligne qui n'a pas la forme `nom,nombre` (ligne vide, ligne sans virgule, points qui ne sont pas un nombre) est sautée.\n- Si le fichier n'existe pas, la fonction renvoie un dictionnaire vide.\n\nPour les lignes `Ana,5`, `Ivo,3` et `Ana,2`, le résultat est `{\"Ana\": 7, \"Ivo\": 3}`.",
+  "hints": [
+    "Il te faut deux `try` : un autour de tout le `with` pour un fichier manquant, et un dans la boucle pour chaque ligne. Pour une mauvaise ligne, tu passes à la suivante.",
+    "Le `except FileNotFoundError:` extérieur renvoie `{}`. À l'intérieur : `name, value = line.strip().split(\",\")` et `number = int(value)` dans un `try`, `except ValueError: continue`, puis `points[name] = points.get(name, 0) + number`."
+  ],
+  "solutionExplanation": "Le `try` intérieur attrape les deux sortes de mauvaise ligne, parce que le découpage comme `int()` provoquent une `ValueError`, et `continue` passe à la suivante. `points.get(name, 0)` additionne les points d'un même nom, et le `try` extérieur renvoie `{}` quand le fichier manque.",
+  "whyItMatters": "Données de sondages, notes, rapports d'appareils : les vrais fichiers sont rarement parfaits, et un bon programme continue malgré les mauvaises lignes.",
+  "assertMessages": {
+    "msg.sum": "Additionne les points de chaque nom sur toutes ses lignes",
+    "msg.skip": "Saute les lignes vides et abîmées et continue avec les suivantes",
+    "msg.missing": "Quand le fichier n'existe pas, renvoie un dictionnaire vide"
+  }
+}

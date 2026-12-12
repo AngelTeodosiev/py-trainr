@@ -1,0 +1,21 @@
+{
+  "title": "Writing to a file",
+  "theory": "Until now, everything a program knows disappears when it ends. A file keeps text after that. `open(\"notes.txt\", \"w\")` opens a file for **writing**: if it does not exist, it creates it, and if it does, it erases its old content. The `write()` method writes text but does not add a new line by itself, so you put `\"\\n\"` at the end of each line. Finally, `close()` closes the file so that everything is written completely. Without a second argument, `open()` opens the file for **reading**, and `read()` returns the whole text. In the browser, Python works in a virtual folder in memory, not on your computer, so the files from these lessons disappear as soon as you reload the page.",
+  "analogy": "`open` is like taking a notebook from the shelf. With `\"w\"` you take it with a fresh blank page, and with `close()` you put it back in its place.",
+  "example": {
+    "code": "file = open(\"greeting.txt\", \"w\")\nfile.write(\"Hello!\\n\")\nfile.write(\"See you soon.\\n\")\nfile.close()\n\nfile = open(\"greeting.txt\")\nprint(file.read())\nfile.close()",
+    "explanation": "The first `open` creates `greeting.txt` and writes two lines. The second opens it for reading, and `print(file.read())` shows the two lines."
+  },
+  "task": "Write the function `save_list(path, items)`. It writes each element of the list `items` on its own line in the file `path`. The old content of the file must not remain.\n\nFor `save_list(\"shopping.txt\", [\"milk\", \"bread\"])` the file contains:\n\n```\nmilk\nbread\n```\n\nThe check calls the function itself and then reads the file.",
+  "hints": [
+    "Open the file once, before the loop, in a mode that erases the old content. In the loop, write one line at a time.",
+    "`file = open(path, \"w\")`, then `for item in items:` with `file.write(item + \"\\n\")`, and finally `file.close()`."
+  ],
+  "solutionExplanation": "The mode `\"w\"` starts the file over, so the second call leaves only the new list. `\"\\n\"` after each element puts the lines one under another.",
+  "whyItMatters": "Saved settings, game scores, a to-do list: everything that has to survive the end of the program goes into a file.",
+  "assertMessages": {
+    "msg.lines": "Each element is on its own line, and each line ends with a new line",
+    "msg.overwrite": "A second call replaces the old content instead of adding to it",
+    "msg.empty": "For an empty list the file stays empty"
+  }
+}

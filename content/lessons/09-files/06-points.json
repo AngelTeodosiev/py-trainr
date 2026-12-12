@@ -1,0 +1,18 @@
+{
+  "id": "09-files/06-points",
+  "concept": "capstone: a file, a dictionary and error handling together",
+  "starterCode": "def read_points(path):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "import os\nwith open(\"points.txt\", \"w\") as f:\n    f.write(\"Ana,5\\nIvo,3\\nAna,2\\n\")\nassert read_points(\"points.txt\") == {\"Ana\": 7, \"Ivo\": 3}, 'msg.sum'\nwith open(\"points.txt\", \"w\") as f:\n    f.write(\"Ana,5\\nbad line\\n\\nMia,x\\nIvo,4\\n\")\nassert read_points(\"points.txt\") == {\"Ana\": 5, \"Ivo\": 4}, 'msg.skip'\nif os.path.exists(\"missing.txt\"):\n    os.remove(\"missing.txt\")\nassert read_points(\"missing.txt\") == {}, 'msg.missing'"
+  },
+  "solution": "def read_points(path):\n    points = {}\n    try:\n        with open(path) as file:\n            for line in file:\n                try:\n                    name, value = line.strip().split(\",\")\n                    number = int(value)\n                except ValueError:\n                    continue\n                points[name] = points.get(name, 0) + number\n    except FileNotFoundError:\n        return {}\n    return points\n",
+  "mistakes": [
+    "stock = {}\nfor line in [\"apple,3\", \"pear,2\", \"apple,1\"]:\n    fruit, count = line.split(\",\")\n    stock[fruit] = stock.get(fruit, 0) + int(count)\nprint(stock)\n",
+    "def read_points(path):\n    points = {}\n    try:\n        with open(path) as file:\n            for line in file:\n                try:\n                    name, value = line.strip().split(\",\")\n                    number = int(value)\n                except ValueError:\n                    continue\n                points[name] = number\n    except FileNotFoundError:\n        return {}\n    return points\n",
+    "def read_points(path):\n    points = {}\n    with open(path) as file:\n        for line in file:\n            try:\n                name, value = line.strip().split(\",\")\n                number = int(value)\n            except ValueError:\n                continue\n            points[name] = points.get(name, 0) + number\n    return points\n",
+    "def read_points(path):\n    points = {}\n    try:\n        with open(path) as file:\n            for line in file:\n                name, value = line.strip().split(\",\")\n                points[name] = points.get(name, 0) + int(value)\n    except FileNotFoundError:\n        return {}\n    return points\n",
+    "def read_points(path):\n    points = {}\n    try:\n        with open(path) as file:\n            for line in file:\n                try:\n                    name, value = line.strip().split(\",\")\n                except ValueError:\n                    continue\n                points[name] = points.get(name, \"\") + value\n    except FileNotFoundError:\n        return {}\n    return points\n",
+    "def read_points(path):\n    points = {}\n    try:\n        with open(path) as file:\n            for line in file:\n                try:\n                    name, value = line.strip().split(\",\")\n                    number = int(value)\n                except ValueError:\n                    break\n                points[name] = points.get(name, 0) + number\n    except FileNotFoundError:\n        return {}\n    return points\n"
+  ]
+}

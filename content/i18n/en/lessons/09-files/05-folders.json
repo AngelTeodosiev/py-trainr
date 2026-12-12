@@ -1,0 +1,20 @@
+{
+  "title": "Folders: the os module",
+  "theory": "The `os` module gives you access to folders. `os.listdir(\"docs\")` returns a list with the names of everything in the folder, in no particular order, so you sort it with `sorted()` when needed. `os.path.join(\"docs\", \"plan.txt\")` joins a folder and a name into a **path** with the right separator. `os.path.exists(path)` tells you whether such a file or folder exists, and `os.makedirs(\"docs\", exist_ok=True)` creates a folder if it is missing. Before all this comes `import os`. In the browser, Python works in a virtual folder in memory, not on your computer, so the files from these lessons disappear as soon as you reload the page.",
+  "example": {
+    "code": "import os\n\nos.makedirs(\"photos\", exist_ok=True)\nwith open(os.path.join(\"photos\", \"sea.jpg\"), \"w\") as file:\n    file.write(\"\")\n\nfor name in os.listdir(\"photos\"):\n    print(name, os.path.exists(os.path.join(\"photos\", name)))",
+    "explanation": "`os.makedirs` creates the folder `photos`, and `os.path.join` makes the path `photos/sea.jpg`. The loop prints each name and `True`, because the file exists."
+  },
+  "task": "Write the function `list_text_files(folder)`. It returns an alphabetically sorted list with the names of the files in the folder `folder` that end in `.txt`. If the folder does not exist, it returns an empty list.\n\nThe check creates folders with different files itself and calls the function.",
+  "hints": [
+    "First check whether the folder exists. Then loop over the names and keep only those that **end** in `.txt`. Which string method checks the end of a string?",
+    "`if not os.path.exists(folder): return []`. In the loop over `os.listdir(folder)`, use `name.endswith(\".txt\")`, and at the end return `sorted(result)`."
+  ],
+  "solutionExplanation": "`endswith(\".txt\")` rejects `draft.txt.bak`, which has `.txt` in the middle of its name. `sorted()` gives the same order every time, and the `os.path.exists` check protects against a `FileNotFoundError` for a missing folder.",
+  "whyItMatters": "Sorting photos, finding documents, processing every file in a folder: `os` is the first step to automating boring work.",
+  "assertMessages": {
+    "msg.only_txt": "Returns only the names that end in .txt, in alphabetical order",
+    "msg.empty": "For an empty folder it returns an empty list",
+    "msg.missing": "For a folder that does not exist it returns an empty list instead of an error"
+  }
+}

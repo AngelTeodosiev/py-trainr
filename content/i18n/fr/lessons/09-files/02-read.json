@@ -1,0 +1,20 @@
+{
+  "title": "Lire avec with",
+  "theory": "C'est facile d'oublier `close()`, et si une erreur survient au milieu, la ligne avec `close()` ne s'exécute jamais. C'est pourquoi on ouvre en général les fichiers avec `with` : `with open(\"notes.txt\") as file:`. En dessous, en retrait, tu travailles avec le fichier, et quand le bloc se termine, Python le ferme tout seul, même en cas d'erreur. Le nom après `as` est la variable qui te donne accès au fichier. Le résultat de `read()` est une chaîne ordinaire, donc toutes les méthodes connues, comme `split()` et `upper()`, fonctionnent dessus. Dans le navigateur, Python travaille dans un dossier virtuel en mémoire, pas sur ton ordinateur : les fichiers de ces leçons disparaissent dès que tu recharges la page.",
+  "example": {
+    "code": "with open(\"poem.txt\", \"w\") as file:\n    file.write(\"Roses are red\\n\")\n\nwith open(\"poem.txt\") as file:\n    text = file.read()\n\nprint(text.upper())",
+    "explanation": "Le premier `with` écrit une ligne et ferme le fichier. Le deuxième le lit dans `text` et le ferme à nouveau. Ensuite, `upper()` agit sur le texte comme sur n'importe quelle chaîne."
+  },
+  "task": "Écris la fonction `count_words(path)`. Elle lit le fichier `path` et renvoie le nombre de mots qu'il contient. Les mots sont séparés par des espaces ou des retours à la ligne, et un fichier vide contient 0 mot.\n\nLa vérification crée elle-même des fichiers avec différents textes et appelle la fonction.",
+  "hints": [
+    "Lis tout le texte avec `read()` dans le `with`. Quelle méthode de chaîne découpe un texte en mots, peu importe le nombre d'espaces entre eux?",
+    "`with open(path) as file:` et `text = file.read()`. Ensuite, `return len(text.split())`."
+  ],
+  "solutionExplanation": "`split()` sans argument découpe selon tous les espaces et retours à la ligne et ignore les vides, donc les doubles espaces n'ajoutent pas de mots. `with` ferme le fichier avant que la fonction renvoie le résultat.",
+  "whyItMatters": "Compteurs de mots, recherche dans des documents, traitement de texte : tout commence par la lecture du fichier.",
+  "assertMessages": {
+    "msg.words": "Compte les mots de toutes les lignes du fichier",
+    "msg.empty": "Un fichier vide contient 0 mot",
+    "msg.spaces": "Plusieurs espaces de suite ne font pas un nouveau mot"
+  }
+}

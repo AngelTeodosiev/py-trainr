@@ -1,0 +1,17 @@
+{
+  "id": "09-files/03-lines",
+  "concept": "reading a file line by line with for and strip",
+  "starterCode": "def total_from_file(path):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "with open(\"prices.txt\", \"w\") as f:\n    f.write(\"2.5\\n1.2\\n3\\n\")\nassert abs(total_from_file(\"prices.txt\") - 6.7) < 1e-9, 'msg.sum'\nwith open(\"prices.txt\", \"w\") as f:\n    f.write(\"10\\n\\n5\\n\\n\")\nassert total_from_file(\"prices.txt\") == 15, 'msg.blank'\nwith open(\"prices.txt\", \"w\") as f:\n    f.write(\"\")\nassert total_from_file(\"prices.txt\") == 0, 'msg.empty'"
+  },
+  "solution": "def total_from_file(path):\n    total = 0\n    with open(path) as file:\n        for line in file:\n            line = line.strip()\n            if line != \"\":\n                total += float(line)\n    return total\n",
+  "mistakes": [
+    "with open(\"names.txt\", \"w\") as file:\n    file.write(\"Ana\\nIvo\\nMia\\n\")\n\nwith open(\"names.txt\") as file:\n    for line in file:\n        print(\"Hi, \" + line.strip())\n",
+    "def total_from_file(path):\n    total = 0\n    with open(path) as file:\n        for line in file:\n            line = line.strip()\n            if line != \"\":\n                total += int(line)\n    return total\n",
+    "def total_from_file(path):\n    total = 0\n    with open(path) as file:\n        for line in file:\n            total += float(line)\n    return total\n",
+    "def total_from_file(path):\n    with open(path) as file:\n        return float(file.read())\n",
+    "def total_from_file(path):\n    total = 0\n    with open(path) as file:\n        for line in file:\n            line = line.strip()\n            if line != \"\":\n                total += float(line)\n                return total\n"
+  ]
+}

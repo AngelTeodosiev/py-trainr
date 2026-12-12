@@ -1,0 +1,20 @@
+{
+  "title": "Exercise: Points from a file",
+  "theory": "This exercise brings together almost everything so far: reading line by line, `split()`, a dictionary for adding up, and catching errors. Real files often have broken lines, so the program has to skip them instead of stopping. `name, value = line.split(\",\")` raises a `ValueError` if the line does not have exactly one comma, and `int(value)` raises a `ValueError` if the value is not a number. If the file does not exist at all, `open()` raises a `FileNotFoundError`. In the browser, Python works in a virtual folder in memory, not on your computer, so the files from these lessons disappear as soon as you reload the page.",
+  "example": {
+    "code": "stock = {}\nfor line in [\"apple,3\", \"pear,2\", \"apple,1\"]:\n    fruit, count = line.split(\",\")\n    stock[fruit] = stock.get(fruit, 0) + int(count)\nprint(stock)",
+    "explanation": "Each line is split at the comma into a fruit and a count. `stock.get(fruit, 0)` gives the count so far or `0`, so `{'apple': 4, 'pear': 2}` is printed at the end."
+  },
+  "task": "Write the function `read_points(path)`. Each line of the file is a name and points separated by a comma, for example `Ana,5`. The function returns a dictionary with the total points for each name.\n\n- A line that is not in the form `name,number` (a blank line, a line without a comma, points that are not a number) is skipped.\n- If the file does not exist, the function returns an empty dictionary.\n\nFor the lines `Ana,5`, `Ivo,3` and `Ana,2` the result is `{\"Ana\": 7, \"Ivo\": 3}`.",
+  "hints": [
+    "You need two `try` blocks: one around the whole `with` for a missing file, and one in the loop for each line. On a bad line, you move on to the next one.",
+    "The outer `except FileNotFoundError:` returns `{}`. Inside: `name, value = line.strip().split(\",\")` and `number = int(value)` in a `try`, `except ValueError: continue`, then `points[name] = points.get(name, 0) + number`."
+  ],
+  "solutionExplanation": "The inner `try` catches both kinds of bad line, because both the split and `int()` raise a `ValueError`, and `continue` moves on to the next one. `points.get(name, 0)` adds up the points of one name, and the outer `try` returns `{}` when the file is missing.",
+  "whyItMatters": "Survey data, grades, reports from devices: real files are rarely perfect, and a good program keeps going despite the bad lines.",
+  "assertMessages": {
+    "msg.sum": "Adds up each name's points from all of its lines",
+    "msg.skip": "Skips blank and broken lines and goes on with the next ones",
+    "msg.missing": "When the file does not exist, it returns an empty dictionary"
+  }
+}

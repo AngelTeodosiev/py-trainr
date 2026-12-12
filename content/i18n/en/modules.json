@@ -6,5 +6,6 @@
   "05-lists-dicts": "Lists and dictionaries",
   "06-functions": "Functions",
   "07-oop": "Objects and classes",
-  "08-errors": "Errors"
+  "08-errors": "Errors",
+  "09-files": "Files and folders"
 }

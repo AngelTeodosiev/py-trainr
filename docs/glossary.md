@@ -139,6 +139,11 @@ are. `npm run validate` checks every `content/i18n/fr` file and fails on a break
 | изключение (грешка по време на изпълнение) | exception | exception | |
 | прихващам (грешка), `try` / `except` | catch (an error) | attraper (une erreur) | |
 | `else` / `finally` в `try` | `else` / `finally` in a `try` | `else` / `finally` dans un `try` | |
+| файл | file | fichier | |
+| запис / четене / добавяне (режим на `open`) | write / read / append (mode of `open`) | écriture / lecture / ajout (mode de `open`) | `"w"`, `"r"`, `"a"` |
+| папка | folder | dossier | |
+| път (до файл) | path | chemin | |
+| виртуална папка в паметта | virtual folder in memory | dossier virtuel en mémoire | Pyodide's file system; gone after a reload |
 
 ## Interface terms
 

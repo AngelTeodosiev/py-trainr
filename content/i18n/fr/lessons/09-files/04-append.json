@@ -1,0 +1,20 @@
+{
+  "title": "Ajouter à la fin",
+  "theory": "Le mode `\"w\"` recommence le fichier à zéro, mais souvent tu veux garder l'ancien texte et ajouter une ligne à la fin. C'est le rôle du mode `\"a\"` (de l'anglais *append*, ajouter) : `open(\"log.txt\", \"a\")`. Si le fichier n'existe pas, `\"a\"` le crée, exactement comme `\"w\"`. S'il existe, tout ce que tu écris va après le texte existant. Les journaux fonctionnent ainsi : chaque événement est une nouvelle ligne à la fin. Dans le navigateur, Python travaille dans un dossier virtuel en mémoire, pas sur ton ordinateur : les fichiers de ces leçons disparaissent dès que tu recharges la page.",
+  "example": {
+    "code": "with open(\"log.txt\", \"w\") as file:\n    file.write(\"start\\n\")\n\nwith open(\"log.txt\", \"a\") as file:\n    file.write(\"step 1\\n\")\n\nwith open(\"log.txt\") as file:\n    print(file.read())",
+    "explanation": "`\"w\"` crée le fichier avec `start`. `\"a\"` ajoute `step 1` après, sans rien effacer, donc deux lignes s'affichent à la fin."
+  },
+  "task": "Écris la fonction `add_entry(path, text)`. Elle ajoute `text` comme nouvelle ligne à la fin du fichier `path`, sans effacer les anciennes lignes. Si le fichier n'existe pas, elle le crée.\n\nAprès `add_entry(\"training.txt\", \"Mon: 5 km\")` et `add_entry(\"training.txt\", \"Tue: 3 km\")`, le fichier contient :\n\n```\nMon: 5 km\nTue: 3 km\n```",
+  "hints": [
+    "Il te faut un mode qui n'efface pas le contenu. Chaque entrée doit se terminer par un retour à la ligne pour que la suivante aille en dessous.",
+    "`with open(path, \"a\") as file:` et à l'intérieur `file.write(text + \"\\n\")`."
+  ],
+  "solutionExplanation": "`\"a\"` écrit après le texte existant, donc chaque appel ajoute une ligne. `\"\\n\"` est à la fin de l'entrée, donc l'entrée suivante commence sur une nouvelle ligne.",
+  "whyItMatters": "Un journal d'entraînement, un historique de commandes, le journal d'erreurs d'un serveur : tous grandissent d'une ligne à la fin.",
+  "assertMessages": {
+    "msg.create": "Crée le fichier s'il manque et écrit la ligne avec un retour à la ligne à la fin",
+    "msg.append": "Le deuxième appel ajoute une ligne à la fin sans effacer la première",
+    "msg.order": "Les lignes restent dans l'ordre où elles ont été ajoutées"
+  }
+}

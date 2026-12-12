@@ -1,0 +1,20 @@
+{
+  "title": "Reading with with",
+  "theory": "It is easy to forget `close()`, and if an error happens halfway, the line with `close()` never runs at all. That is why files are usually opened with `with`: `with open(\"notes.txt\") as file:`. Below it, indented, you work with the file, and when the block ends, Python closes it by itself, even on an error. The name after `as` is the variable you reach the file through. The result of `read()` is an ordinary string, so all the familiar methods like `split()` and `upper()` work on it. In the browser, Python works in a virtual folder in memory, not on your computer, so the files from these lessons disappear as soon as you reload the page.",
+  "example": {
+    "code": "with open(\"poem.txt\", \"w\") as file:\n    file.write(\"Roses are red\\n\")\n\nwith open(\"poem.txt\") as file:\n    text = file.read()\n\nprint(text.upper())",
+    "explanation": "The first `with` writes a line and closes the file. The second reads it into `text` and closes it again. Then `upper()` works on the text like on any string."
+  },
+  "task": "Write the function `count_words(path)`. It reads the file `path` and returns how many words it contains. Words are separated by spaces or new lines, and an empty file has 0 words.\n\nThe check creates files with different text itself and calls the function.",
+  "hints": [
+    "Read the whole text with `read()` inside `with`. Which string method splits text into words no matter how many spaces are between them?",
+    "`with open(path) as file:` and `text = file.read()`. Then `return len(text.split())`."
+  ],
+  "solutionExplanation": "`split()` with no argument splits on any spaces and new lines and skips the empty gaps, so double spaces do not add words. `with` closes the file before the function returns the result.",
+  "whyItMatters": "Word counters, searching documents, text processing: it all starts with reading the file.",
+  "assertMessages": {
+    "msg.words": "Counts the words on all lines of the file",
+    "msg.empty": "An empty file has 0 words",
+    "msg.spaces": "Several spaces in a row do not make a new word"
+  }
+}
