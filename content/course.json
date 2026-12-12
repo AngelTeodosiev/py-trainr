@@ -113,6 +113,17 @@
         "08-errors/03-else-finally",
         "08-errors/04-retry"
       ]
+    },
+    {
+      "id": "09-files",
+      "lessons": [
+        "09-files/01-write",
+        "09-files/02-read",
+        "09-files/03-lines",
+        "09-files/04-append",
+        "09-files/05-folders",
+        "09-files/06-points"
+      ]
     }
   ]
 }

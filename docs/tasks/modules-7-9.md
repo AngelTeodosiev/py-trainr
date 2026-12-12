@@ -35,14 +35,21 @@ names the class-attribute trap only as the reason to create the list in `__init_
 
 `raise` and custom exceptions are left out: they did not fit without crowding the module.
 
-## Module 9 — Files and folders (`09-files`, batch K, about 6 lessons, plan only)
+## Module 9 — Files and folders (`09-files`, batch K, 6 lessons)
 
-Writing and reading a text file; `with open(...)`; reading line by line; appending; `os.listdir` and
-`os.path` to walk a folder; a capstone that combines files, a dictionary and error handling.
+| # | Lesson | New idea | Check |
+|---|---|---|---|
+| 1 | `01-write` | `open(path, "w")`, `write`, `close`; reading back with `read()` | `custom`: the test calls `save_list` and reads the file |
+| 2 | `02-read` | `with open(...) as file`, `read()` | `custom`: the test writes its own files |
+| 3 | `03-lines` | `for line in file`, `strip()`, skipping blank lines | `custom` |
+| 4 | `04-append` | mode `"a"` | `custom`: the test deletes the file first |
+| 5 | `05-folders` | `os.listdir`, `os.path.join`, `os.path.exists`, `os.makedirs` | `custom`: the test builds its own folder |
+| 6 | `06-points` | capstone: a file, a dictionary, `ValueError` and `FileNotFoundError` | `custom` |
 
 In the browser, Python works in a virtual folder in memory (Pyodide's file system), not on the
 learner's computer. Every lesson of this module says so in one plain sentence, and nothing it writes
-survives a page reload. Each check prepares the files it needs.
+survives a page reload. Every lesson asks for a function, and each check prepares the files it needs
+before it calls that function, so files left from an earlier run never decide the result.
 
 ## Then
 

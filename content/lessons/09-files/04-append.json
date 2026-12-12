@@ -1,0 +1,17 @@
+{
+  "id": "09-files/04-append",
+  "concept": "appending to a file with mode \"a\"",
+  "starterCode": "def add_entry(path, text):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "import os\nif os.path.exists(\"training.txt\"):\n    os.remove(\"training.txt\")\nadd_entry(\"training.txt\", \"Mon: 5 km\")\nassert open(\"training.txt\").read() == \"Mon: 5 km\\n\", 'msg.create'\nadd_entry(\"training.txt\", \"Tue: 3 km\")\nassert open(\"training.txt\").read() == \"Mon: 5 km\\nTue: 3 km\\n\", 'msg.append'\nadd_entry(\"training.txt\", \"Wed: rest\")\nassert open(\"training.txt\").read().splitlines() == [\"Mon: 5 km\", \"Tue: 3 km\", \"Wed: rest\"], 'msg.order'"
+  },
+  "solution": "def add_entry(path, text):\n    with open(path, \"a\") as file:\n        file.write(text + \"\\n\")\n",
+  "mistakes": [
+    "with open(\"log.txt\", \"w\") as file:\n    file.write(\"start\\n\")\n\nwith open(\"log.txt\", \"a\") as file:\n    file.write(\"step 1\\n\")\n\nwith open(\"log.txt\") as file:\n    print(file.read())\n",
+    "def add_entry(path, text):\n    with open(path, \"w\") as file:\n        file.write(text + \"\\n\")\n",
+    "def add_entry(path, text):\n    with open(path, \"a\") as file:\n        file.write(text)\n",
+    "def add_entry(path, text):\n    with open(path, \"a\") as file:\n        file.write(\"\\n\" + text)\n",
+    "def add_entry(path, text):\n    with open(path, \"a\") as file:\n        file.write(\"text\\n\")\n"
+  ]
+}

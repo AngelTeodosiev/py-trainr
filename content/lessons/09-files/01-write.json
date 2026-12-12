@@ -1,0 +1,17 @@
+{
+  "id": "09-files/01-write",
+  "concept": "writing a text file with open, write and close",
+  "starterCode": "def save_list(path, items):\n    pass\n",
+  "check": {
+    "type": "custom",
+    "test": "import os\nif os.path.exists(\"shopping.txt\"):\n    os.remove(\"shopping.txt\")\nsave_list(\"shopping.txt\", [\"milk\", \"bread\", \"eggs\"])\nassert open(\"shopping.txt\").read() == \"milk\\nbread\\neggs\\n\", 'msg.lines'\nsave_list(\"shopping.txt\", [\"tea\"])\nassert open(\"shopping.txt\").read() == \"tea\\n\", 'msg.overwrite'\nsave_list(\"shopping.txt\", [])\nassert open(\"shopping.txt\").read() == \"\", 'msg.empty'"
+  },
+  "solution": "def save_list(path, items):\n    file = open(path, \"w\")\n    for item in items:\n        file.write(item + \"\\n\")\n    file.close()\n",
+  "mistakes": [
+    "file = open(\"greeting.txt\", \"w\")\nfile.write(\"Hello!\\n\")\nfile.write(\"See you soon.\\n\")\nfile.close()\n\nfile = open(\"greeting.txt\")\nprint(file.read())\nfile.close()\n",
+    "def save_list(path, items):\n    file = open(path, \"w\")\n    for item in items:\n        file.write(item)\n    file.close()\n",
+    "def save_list(path, items):\n    file = open(path, \"a\")\n    for item in items:\n        file.write(item + \"\\n\")\n    file.close()\n",
+    "def save_list(path, items):\n    file = open(path, \"w\")\n    file.write(str(items))\n    file.close()\n",
+    "def save_list(path, items):\n    for item in items:\n        file = open(path, \"w\")\n        file.write(item + \"\\n\")\n        file.close()\n"
+  ]
+}
