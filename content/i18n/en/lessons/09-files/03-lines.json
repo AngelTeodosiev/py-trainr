@@ -1,0 +1,20 @@
+{
+  "title": "Line by line",
+  "theory": "You can loop over a file with `for` like over a list: `for line in file:` gives you one line on each pass. Each line ends with the invisible new-line character `\"\\n\"`, so you almost always remove it with `line.strip()`. This way you do not have to read the whole file at once, which matters for big files. Blank lines become empty strings after `strip()`, and an empty string cannot be turned into a number, so you skip them. In the browser, Python works in a virtual folder in memory, not on your computer, so the files from these lessons disappear as soon as you reload the page.",
+  "example": {
+    "code": "with open(\"names.txt\", \"w\") as file:\n    file.write(\"Ana\\nIvo\\nMia\\n\")\n\nwith open(\"names.txt\") as file:\n    for line in file:\n        print(\"Hi, \" + line.strip())",
+    "explanation": "The loop goes through the three lines one by one. `strip()` removes `\"\\n\"`, so each greeting is on one line: `Hi, Ana`, `Hi, Ivo`, `Hi, Mia`."
+  },
+  "task": "Write the function `total_from_file(path)`. Each line of the file holds a price, for example `2.5` or `3`. The function returns the sum of all prices. Blank lines are skipped, and an empty file gives `0`.\n\nThe check creates files itself and calls the function.",
+  "hints": [
+    "Start from `total = 0` and loop over the file with `for`. Prices can be decimals, and a blank line is not a number.",
+    "In the loop: `line = line.strip()`, then `if line != \"\":` add `float(line)` to `total`. Return `total` after the loop."
+  ],
+  "solutionExplanation": "`float()` accepts both `2.5` and `3`. The check `if line != \"\":` skips blank lines, which would otherwise raise a `ValueError`. `return` is after the loop, so all lines are added.",
+  "whyItMatters": "Logs, reports and tables from other programs often come as a file with one record per line.",
+  "assertMessages": {
+    "msg.sum": "Adds up all prices in the file, decimals included",
+    "msg.blank": "Skips blank lines",
+    "msg.empty": "An empty file gives 0"
+  }
+}

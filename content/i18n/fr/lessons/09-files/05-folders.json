@@ -1,0 +1,20 @@
+{
+  "title": "Dossiers : le module os",
+  "theory": "Le module `os` donne accès aux dossiers. `os.listdir(\"docs\")` renvoie une liste avec les noms de tout ce qu'il y a dans le dossier, dans un ordre quelconque, donc tu la tries avec `sorted()` au besoin. `os.path.join(\"docs\", \"plan.txt\")` assemble un dossier et un nom en un **chemin** avec le bon séparateur. `os.path.exists(path)` dit si un tel fichier ou dossier existe, et `os.makedirs(\"docs\", exist_ok=True)` crée un dossier s'il manque. Avant tout ça vient `import os`. Dans le navigateur, Python travaille dans un dossier virtuel en mémoire, pas sur ton ordinateur : les fichiers de ces leçons disparaissent dès que tu recharges la page.",
+  "example": {
+    "code": "import os\n\nos.makedirs(\"photos\", exist_ok=True)\nwith open(os.path.join(\"photos\", \"sea.jpg\"), \"w\") as file:\n    file.write(\"\")\n\nfor name in os.listdir(\"photos\"):\n    print(name, os.path.exists(os.path.join(\"photos\", name)))",
+    "explanation": "`os.makedirs` crée le dossier `photos`, et `os.path.join` fabrique le chemin `photos/sea.jpg`. La boucle affiche chaque nom et `True`, parce que le fichier existe."
+  },
+  "task": "Écris la fonction `list_text_files(folder)`. Elle renvoie une liste triée par ordre alphabétique avec les noms des fichiers du dossier `folder` qui se terminent par `.txt`. Si le dossier n'existe pas, elle renvoie une liste vide.\n\nLa vérification crée elle-même des dossiers avec différents fichiers et appelle la fonction.",
+  "hints": [
+    "Vérifie d'abord si le dossier existe. Ensuite, parcours les noms et garde seulement ceux qui **se terminent** par `.txt`. Quelle méthode de chaîne vérifie la fin d'une chaîne?",
+    "`if not os.path.exists(folder): return []`. Dans la boucle sur `os.listdir(folder)`, utilise `name.endswith(\".txt\")`, et à la fin renvoie `sorted(result)`."
+  ],
+  "solutionExplanation": "`endswith(\".txt\")` rejette `draft.txt.bak`, qui a `.txt` au milieu de son nom. `sorted()` donne le même ordre à chaque fois, et la vérification avec `os.path.exists` évite une `FileNotFoundError` pour un dossier manquant.",
+  "whyItMatters": "Trier des photos, trouver des documents, traiter tous les fichiers d'un dossier : `os` est le premier pas pour automatiser le travail ennuyeux.",
+  "assertMessages": {
+    "msg.only_txt": "Renvoie seulement les noms qui se terminent par .txt, par ordre alphabétique",
+    "msg.empty": "Pour un dossier vide, renvoie une liste vide",
+    "msg.missing": "Pour un dossier qui n'existe pas, renvoie une liste vide au lieu d'une erreur"
+  }
+}

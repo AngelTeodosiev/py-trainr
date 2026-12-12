@@ -1,0 +1,20 @@
+{
+  "title": "Ligne par ligne",
+  "theory": "Tu peux parcourir un fichier avec `for` comme une liste : `for line in file:` te donne une ligne à chaque tour. Chaque ligne se termine par le caractère invisible de retour à la ligne `\"\\n\"`, donc tu l'enlèves presque toujours avec `line.strip()`. Ainsi, tu n'as pas à lire tout le fichier d'un coup, ce qui compte pour les gros fichiers. Les lignes vides deviennent des chaînes vides après `strip()`, et une chaîne vide ne peut pas devenir un nombre, donc tu les sautes. Dans le navigateur, Python travaille dans un dossier virtuel en mémoire, pas sur ton ordinateur : les fichiers de ces leçons disparaissent dès que tu recharges la page.",
+  "example": {
+    "code": "with open(\"names.txt\", \"w\") as file:\n    file.write(\"Ana\\nIvo\\nMia\\n\")\n\nwith open(\"names.txt\") as file:\n    for line in file:\n        print(\"Hi, \" + line.strip())",
+    "explanation": "La boucle parcourt les trois lignes une par une. `strip()` enlève `\"\\n\"`, donc chaque salutation tient sur une ligne : `Hi, Ana`, `Hi, Ivo`, `Hi, Mia`."
+  },
+  "task": "Écris la fonction `total_from_file(path)`. Chaque ligne du fichier contient un prix, par exemple `2.5` ou `3`. La fonction renvoie la somme de tous les prix. Les lignes vides sont sautées, et un fichier vide donne `0`.\n\nLa vérification crée elle-même des fichiers et appelle la fonction.",
+  "hints": [
+    "Commence avec `total = 0` et parcours le fichier avec `for`. Les prix peuvent être décimaux, et une ligne vide n'est pas un nombre.",
+    "Dans la boucle : `line = line.strip()`, puis `if line != \"\":` ajoute `float(line)` à `total`. Renvoie `total` après la boucle."
+  ],
+  "solutionExplanation": "`float()` accepte `2.5` comme `3`. La condition `if line != \"\":` saute les lignes vides, qui provoqueraient sinon une `ValueError`. `return` est après la boucle, donc toutes les lignes sont additionnées.",
+  "whyItMatters": "Journaux, rapports et tableaux venant d'autres programmes arrivent souvent sous forme de fichier avec un enregistrement par ligne.",
+  "assertMessages": {
+    "msg.sum": "Additionne tous les prix du fichier, décimaux compris",
+    "msg.blank": "Saute les lignes vides",
+    "msg.empty": "Un fichier vide donne 0"
+  }
+}
